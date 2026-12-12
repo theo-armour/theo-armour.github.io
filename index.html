@@ -1,13 +1,13 @@
 <!doctype html>
-<!-- TooToo r6, built 2026-11-26. Generated from https://github.com/pushme-pullyou/tootoo. Edit only the settings block below: updates replace everything else. -->
+<!-- TooToo r7, built 2026-12-12 12:25. Generated from https://github.com/pushme-pullyou/tootoo. Edit only the settings block below: updates replace everything else. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>TooToo</title>
 <meta name="description" content="Content brought to you by TooToo, the single-file GitHub repository viewer.">
-<meta name="tootoo-release" content="r6">
-<meta name="tootoo-built" content="2026-11-26">
+<meta name="tootoo-release" content="r7">
+<meta name="tootoo-built" content="2026-12-12 12:25">
 
 <!-- TOOTOO-CONFIG-START: your settings. Updates carry this block forward unchanged. -->
 <script>
@@ -1283,12 +1283,13 @@ const HtmlLoader = {
   sandbox: 'allow-scripts allow-forms allow-popups',   // for a blob copy: everything but this page's storage
 
   // The published page, when this app runs on the repo's own <owner>.github.io site.
-  pagesUrl: ( path ) => {
+  // here: this page's address (a test passes its own).
+  pagesUrl: ( path, here = location ) => {
     const host = `${ state.owner.toLowerCase() }.github.io`;
-    if ( ! state.source || state.source.name !== 'github' || location.hostname !== host ) { return ''; }
-    if ( state.repo.toLowerCase() === host ) { return `${ location.origin }/${ Router.encodePath( path ) }`; }
-    const first = location.pathname.split( '/' ).filter( Boolean )[ 0 ] || '';
-    return first.toLowerCase() === state.repo.toLowerCase() ? `${ location.origin }/${ first }/${ Router.encodePath( path ) }` : '';
+    if ( ! state.source || state.source.name !== 'github' || here.hostname !== host ) { return ''; }
+    if ( state.repo.toLowerCase() === host ) { return `${ here.origin }/${ Router.encodePath( path ) }`; }
+    const first = here.pathname.split( '/' ).filter( Boolean )[ 0 ] || '';
+    return first.toLowerCase() === state.repo.toLowerCase() ? `${ here.origin }/${ first }/${ Router.encodePath( path ) }` : '';
   },
 
   // On file://, the picked folder is often the folder this page sits in: use the real file if it matches.
@@ -1301,13 +1302,31 @@ const HtmlLoader = {
     } catch ( error ) { return ''; }
   },
 
+  // The file's real address when there is one, else ''. It is the app's address with the # dropped:
+  // …/tootoo/#docs/a.html → …/tootoo/docs/a.html. Used for the frame here, and by ↗ New tab for every type.
+  realUrl: async ( file ) => HtmlLoader.pagesUrl( file.path ) || HtmlLoader.localUrl( file ),
+
+  // A page for a new tab: the copy in a full-window frame, behind the same sandbox as in the pane.
+  // The copy sits in srcdoc, so only & and " need escaping.
+  wrapper: ( name, text ) => `<!DOCTYPE html><meta charset="UTF-8"><title>${ Shell.escape( name ) }</title>
+<style>html, body { height: 100%; margin: 0; } iframe { display: block; width: 100%; height: 100%; border: 0; }</style>
+<iframe sandbox="${ HtmlLoader.sandbox }" srcdoc="${ text.replace( /&/g, '&amp;' ).replace( /"/g, '&quot;' ) }"></iframe>`,
+
+  // What ↗ New tab opens for a page with no real address: a sandboxed copy (SPEC.md §6 New tab).
+  // '' for a TooToo page: a copy of it can't run, so the caller opens the file itself.
+  tabUrl: async ( file ) => {
+    const text = await file.source.readText( file.path );
+    if ( HtmlLoader.isTooToo( text ) ) { return ''; }
+    return URL.createObjectURL( new Blob( [ HtmlLoader.wrapper( file.name, text ) ], { type: 'text/html' } ) );
+  },
+
   render: async ( file, element ) => {
     const text = await file.source.readText( file.path );
     if ( HtmlLoader.isTooToo( text ) ) {
       element.innerHTML = '<p class="message">This is a TooToo page, so it isn\'t previewed inside TooToo. Use ↗ New tab, or Raw for its source.</p>';
       return;
     }
-    const real = HtmlLoader.pagesUrl( file.path ) || await HtmlLoader.localUrl( file );
+    const real = await HtmlLoader.realUrl( file );
     const frame = document.createElement( 'iframe' );
     frame.className = 'html-view';
     frame.title = file.name;
@@ -1400,6 +1419,10 @@ const Loaders = {
   types: { svg: 'image/svg+xml', pdf: 'application/pdf', mp3: 'audio/mpeg', wav: 'audio/wav', ogg: 'audio/ogg',
     m4a: 'audio/mp4', flac: 'audio/flac', mp4: 'video/mp4', webm: 'video/webm', ogv: 'video/ogg', mov: 'video/quicktime' },
 
+  // Image types, for ↗ New tab: a tab has only the label to go by (an <img> doesn't need one).
+  imageTypes: { png: 'image/png', jpg: 'image/jpeg', jpeg: 'image/jpeg', gif: 'image/gif', webp: 'image/webp',
+    avif: 'image/avif', bmp: 'image/bmp', ico: 'image/x-icon' },
+
   urls: [],   // blob URLs made for the open file, freed when the next one opens
   track: ( url ) => { Loaders.urls.push( url ); return url; },
 
@@ -1461,9 +1484,10 @@ const Shell = {
   // Where TooToo itself lives: About's "source and updates" link. Not a setting: an install's own repo is in the header.
   tootooUrl: 'https://github.com/pushme-pullyou/tootoo',
 
-  // The build date assemble.ps1 stamps, e.g. '2026-11-23'. 'dev' when src/ runs unbuilt.
+  // The build date and time assemble.ps1 stamps, e.g. '2026-12-12 20:15' (Pacific). 'dev' when src/ runs unbuilt.
+  // Releases up to r6 stamped the date alone.
   built: () => ( document.querySelector( 'meta[name="tootoo-built"]' ) || {} ).content || 'dev',
-  builtText: ( built ) => ( /^\d{4}-\d\d-\d\d$/.test( built ) ? ` · built ${ built }` : '' ),
+  builtText: ( built ) => ( /^\d{4}-\d\d-\d\d( \d\d:\d\d)?$/.test( built ) ? ` · built ${ built }` : '' ),
 
   // The install's own description, else the one written in the page (TooToo's).
   description: ( own = CONFIG.description ) => own || ( document.querySelector( 'meta[name="description"]' ) || {} ).content || '',
@@ -2065,7 +2089,32 @@ const Content = {
   // Raw or rendered, remembered per file type.
   isRaw: ( path ) => Shell.load( `raw:${ Loaders.extOf( path ) }` ) === true,
 
-  open: async ( path, heading = '' ) => {
+  // A folder named in the address (e.g. from a GitHub folder link) opens its README.
+  fileFor: ( path, items = state.tree || [] ) => ( items.some( ( entry ) => entry.path === path && entry.type === 'folder' )
+    ? Tree.readmeIn( path, items ) || path : path ),
+
+  // What a loader is given: a tree item, plus its name, type and source.
+  describe: ( item ) => ( { path: item.path, name: item.path.split( '/' ).pop(), ext: Loaders.extOf( item.path ), size: item.size, source: state.source } ),
+
+  // ↗ New tab opens the file's real address when it has one: a permanent link, the app's address without the #.
+  // Otherwise a copy, shown as the pane shows it: an HTML file as a page, an image as an image, a PDF as a PDF.
+  // Text types, and anything with Raw on, are copied as plain text.
+  tabUrl: async ( path ) => {
+    const item = ( state.tree || [] ).find( ( entry ) => entry.path === path && entry.type === 'file' );
+    const real = item && await HtmlLoader.realUrl( Content.describe( item ) );
+    if ( real ) { return real; }
+    const ext = Loaders.extOf( path );
+    const raw = Content.isRaw( path );
+    const page = item && ! raw && HtmlLoader.extensions.includes( ext ) && await HtmlLoader.tabUrl( Content.describe( item ) );
+    if ( page ) { return page; }
+    // The tab gets a copy labelled with its type. GitHub labels a token's files all alike, and
+    // its raw address labels many as plain bytes: either way the tab would show source, or download.
+    const type = raw || Loaders.isText( path ) ? 'text/plain;charset=utf-8' : { ...Loaders.imageTypes, ...Loaders.types }[ ext ];
+    return type ? URL.createObjectURL( new Blob( [ await state.source.readBlob( path ) ], { type } ) ) : state.source.fileUrl( path );
+  },
+
+  open: async ( requested, heading = '' ) => {
+    const path = Content.fileFor( requested );
     const item = ( state.tree || [] ).find( ( entry ) => entry.path === path && entry.type === 'file' );
     if ( ! item ) {
       Content.showMessage( path ? `Not found: ${ path }` : 'No README here. Choose a file from the list.' );
@@ -2082,7 +2131,7 @@ const Content = {
 
     // Drawn off-page, then swapped in, so a slower earlier file never lands on top.
     const fresh = document.createElement( 'div' );
-    const file = { path, name: path.split( '/' ).pop(), ext: Loaders.extOf( path ), size: item.size, source: state.source };
+    const file = Content.describe( item );
     const notice = ( text ) => { if ( ticket === Content.ticket ) { body.innerHTML = `<p class="message">${ Shell.escape( text ) }</p>`; } };
     try {
       await Loaders.render( file, fresh, { raw: Content.isRaw( path ), notice } );
@@ -2148,7 +2197,7 @@ const Content = {
         button.textContent = '✔ Copied';
         setTimeout( () => { button.textContent = '📋 Copy'; }, 1500 );
       }
-      if ( action === 'tab' ) { window.open( await state.source.fileUrl( path ), '_blank', 'noopener' ); }
+      if ( action === 'tab' ) { window.open( await Content.tabUrl( path ), '_blank', 'noopener' ); }
       if ( action === 'download' ) {
         const link = document.createElement( 'a' );
         link.href = URL.createObjectURL( await state.source.readBlob( path ) );
