@@ -4,8 +4,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>TooToo</title>
-<meta name="description" content="Content brought to you by TooToo, the single-file GitHub repository viewer.">
+<title>Theo Armour</title>
+<meta name="description" content="Former architect, perpetual software developer, budding ancestor and lifelong learner.">
 <meta name="tootoo-release" content="r7">
 <meta name="tootoo-built" content="2026-12-12 12:25">
 
@@ -22,6 +22,7 @@ window.TOOTOO_CONFIG = {
   // Branding
   appName: 'Theo Armour',       // name in the header and the page title
   subtitle: 'home page',        // short line beside the name
+  description: 'Former architect, perpetual software developer, budding ancestor and lifelong learner.',
   // description: '',            // a sentence about this repo, for About and search engines
   themeColor: '#2874a6',        // highlight color, e.g. '#3a8856'; empty = the built-in color
   headingFontUrl: 'https://fonts.googleapis.com/css2?family=Patua+One&display=swap', // stylesheet URL for a heading font, e.g. a Google Fonts link
