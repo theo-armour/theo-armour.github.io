@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang=en >
+<head>
+<meta charset=utf-8 >
+<title>404 Error Page</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=contain">
+<meta name="description"
+	content="HTML file displayed by the host when the requested page is not found">
+<meta name="keywords" content="HTTP, protocol">
+<meta name="version" content="2026-12-13">
+<meta name=author content="Theo Armour" >
+<meta name=creator content="https://github.com/pushme-pullyou/assets/tree/main/templates">
+</head>
+<body>
+<script>
+// Welcome. Anybody who looks at the source code of other people's error pages must be wonderful!
+
+// Written in 'everything-JavaScript' style
+
+// The same file works in every repo: the owner and the repo come from the address of the missing page.
+//   https://<user>.github.io/<repo>/missing-page
+
+	document.body.style.cssText = `font: bold 12pt monospace; height: ${ window.innerHeight }px; overflow: hidden;`;
+
+	const info = document.body.appendChild( document.createElement( "div" ) );
+
+	toggleBackgroundGradient();
+	showInfo();
+
+
+	async function showInfo() {
+
+		const user = location.hostname.split( "." )[ 0 ];
+		const first = location.pathname.split( "/" )[ 1 ];
+
+		// A repo with its own site answers at /<repo>/404.html (this file).
+		// If nothing is there, this is the owner's site repo, named <user>.github.io.
+		const isRepo = Boolean( first ) && await fetch( `/${ first }/404.html`, { method: "HEAD" } ).then( ( response ) => response.ok, () => false );
+		const repo = isRepo ? first : `${ user }.github.io`;
+		const website = isRepo ? `${ user }.github.io/${ repo }` : repo;
+
+		document.title = `404 for ${ user }/${ repo }`;
+		info.innerHTML = `
+<div style=background-color:white;left:0;margin:auto;max-width:50%;opacity:0.5;padding:1rem;right:0;text-align:center; >
+	<h1 title="This is the 404 error page" >Oops</h1>
+	<h2>Website: <a href="https://${ website }" title="Go to the app" >${ website }</a></h2>
+	<h2>Source code: <a href=https://github.com/${ user }/${ repo } title="Go to the source code" >github.com/${ user }/${ repo }</a></h2>
+	<p><i>Stuff here is rarely deleted, but it does get moved around. The page you are looking for is probably here somewhere.</i></p>
+	<h1>❦</h1>
+</div>`;
+
+	}
+
+
+	function toggleBackgroundGradient() {
+
+// 2020-12-26
+
+		const col = () => ( 0.5 + 0.5 * Math.random() ).toString( 16 ).slice( 2, 8 );
+		const pt = () => ( Math.random() * window.innerWidth ).toFixed( 0 );
+
+		document.body.style.backgroundImage = `radial-gradient( circle farthest-corner at ${ pt() }px
+		${ pt() }px, #${ col() } 0%, #${ col() } 50%, #${ col() } 100% )`;
+
+	}
+
+</script>
+</body>
+</html>
