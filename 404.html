@@ -19,6 +19,7 @@
 
 // The same file works in every repo: the owner and the repo come from the address of the missing page.
 //   https://<user>.github.io/<repo>/missing-page
+// Seen anywhere else (from disk, or as a file inside a viewer), it has no address to read, so it shows no links.
 
 	document.body.style.cssText = `font: bold 12pt monospace; height: ${ window.innerHeight }px; overflow: hidden;`;
 
@@ -30,21 +31,25 @@
 
 	async function showInfo() {
 
+		const onPages = location.hostname.endsWith( ".github.io" );
 		const user = location.hostname.split( "." )[ 0 ];
 		const first = location.pathname.split( "/" )[ 1 ];
 
 		// A repo with its own site answers at /<repo>/404.html (this file).
 		// If nothing is there, this is the owner's site repo, named <user>.github.io.
-		const isRepo = Boolean( first ) && await fetch( `/${ first }/404.html`, { method: "HEAD" } ).then( ( response ) => response.ok, () => false );
+		const isRepo = onPages && Boolean( first ) && await fetch( `/${ first }/404.html`, { method: "HEAD" } ).then( ( response ) => response.ok, () => false );
 		const repo = isRepo ? first : `${ user }.github.io`;
 		const website = isRepo ? `${ user }.github.io/${ repo }` : repo;
 
-		document.title = `404 for ${ user }/${ repo }`;
+		const links = `
+	<h2>Website: <a href="https://${ website }" title="Go to the app" >${ website }</a></h2>
+	<h2>Source code: <a href=https://github.com/${ user }/${ repo } title="Go to the source code" >github.com/${ user }/${ repo }</a></h2>`;
+
+		document.title = onPages ? `404 for ${ user }/${ repo }` : "404 Error Page";
 		info.innerHTML = `
 <div style=background-color:white;left:0;margin:auto;max-width:50%;opacity:0.5;padding:1rem;right:0;text-align:center; >
 	<h1 title="This is the 404 error page" >Oops</h1>
-	<h2>Website: <a href="https://${ website }" title="Go to the app" >${ website }</a></h2>
-	<h2>Source code: <a href=https://github.com/${ user }/${ repo } title="Go to the source code" >github.com/${ user }/${ repo }</a></h2>
+${ onPages ? links : "" }
 	<p><i>Stuff here is rarely deleted, but it does get moved around. The page you are looking for is probably here somewhere.</i></p>
 	<h1>❦</h1>
 </div>`;
