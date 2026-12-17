@@ -1,64 +1,54 @@
 <!doctype html>
-<!-- TooToo r9, built 2026-12-13 23:01. Generated from https://github.com/pushme-pullyou/tootoo. Edit only the settings block below: updates replace everything else. -->
+<!-- GubGub r2, built 2026-12-16 21:00. Generated from https://github.com/pushme-pullyou/gubgub. Edit only the settings block below: updates replace everything else. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Theo Armour</title>
 <meta name="description" content="Former architect, perpetual software developer, budding ancestor and lifelong learner.">
-<meta name="tootoo-release" content="r9">
-<meta name="tootoo-built" content="2026-12-13 23:01">
+<link rel="icon" href="favicon.ico">
+<meta name="gubgub-release" content="r2">
+<meta name="gubgub-built" content="2026-12-16 21:00">
 
-<!-- TOOTOO-CONFIG-START: your settings. Updates carry this block forward unchanged. -->
+<!-- GUBGUB-CONFIG-START: your settings, all optional. Updates carry this block forward unchanged. -->
 <script>
-window.TOOTOO_CONFIG = {
+window.GUBGUB_CONFIG = {
 
-  // Which repo to show. Empty = detect from ?owner=&repo=, then the *.github.io address
+  // Whose GubGub this is. At name.github.io it can tell, so nothing is needed
   owner: 'theo-armour',         // GitHub user or organization, e.g. 'theo-armour'
-  repo: 'theo-armour.github.io', // repository name, e.g. 'pages'
-  // branch: '',                 // empty = the repo's default branch
-  // startFile: '',              // the file to open first, e.g. '0-agenda.md' or a folder; empty = the README
+  // repo: '',                   // the repo whose README is the welcome; empty = name.github.io
 
-  // Branding
-  appName: 'Theo Armour',       // name in the header and the page title
-  subtitle: 'home page',        // short line beside the name
-  description: 'Former architect, perpetual software developer, budding ancestor and lifelong learner.',
-  // description: '',            // a sentence about this repo, for About and search engines
-  themeColor: '#2874a6',        // highlight color, e.g. '#3a8856'; empty = the built-in color
-  headingFontUrl: 'https://fonts.googleapis.com/css2?family=Patua+One&display=swap', // stylesheet URL for a heading font, e.g. a Google Fonts link
+  // What shows
+  // featured: [],               // repos to show first, e.g. [ 'tootoo', 'gubgub' ]
+  // hiddenRepos: [],            // repos to leave out of the list; they are still public on GitHub
+  hiddenFolders: [ 'ignore', 'Images' ], // folders to leave out of your repos' file lists, e.g. [ 'Images' ]; also still public
+  // organizations: [],          // your organizations that GitHub doesn't show, e.g. [ 'my-club' ]; everyone will see them here
+  // show: [],                   // which lists, in this order; empty = [ 'orgs', 'people', 'repos', 'projects', 'packages', 'welcome', 'commits' ]
+
+  // Looks
+  appName: 'Theo Armour',       // name in the header; empty = the full name on GitHub
+  // subtitle: '',               // short line beside the name; empty = the description
+  description: 'Former architect, perpetual software developer, budding ancestor and lifelong learner.', // a sentence about you; empty = the one on GitHub
+  themeColor: '#2874a6',        // highlight color, e.g. '#3a8856'
+  headingFontUrl: 'https://fonts.googleapis.com/css2?family=Patua+One&display=swap', // stylesheet or font file for headings, e.g. a Google Fonts link
   headingFont: '"Patua One", serif', // CSS font-family for headings, e.g. '"Patua One", serif'
-  // bodyFont: '',               // CSS font-family for the text, e.g. 'Georgia, serif'; headings follow unless headingFont is set
+  // bodyFont: '',               // CSS font-family for the text, e.g. 'Georgia, serif'
   // darkMode: 'auto',           // how the page starts: 'auto' follows the device, or 'light' or 'dark'
-  faviconFile: 'favicon.ico',   // icon file name or URL; empty = no icon
-  // homeUrl: '',                // when set, the header shows a ⌂ link to this page
+  faviconFile: 'favicon.ico',   // icon file name or URL
+  // links: [],                  // links in the footer, e.g. [ { label: 'Blog', url: 'https://example.com/' } ]
 
-  storagePrefix: 'ta-theo-armour.github.io', // prefix for saved settings; give each install its own
-
-  // What the tree hides
-  hiddenFolders: [ 'ignore', 'Images' ], // folder names to hide, at any depth, e.g. [ 'Images' ]
-  // hiddenFiles: [],            // file names to hide, at any depth (index.bak is always hidden)
-  // hideDatedBackups: true,     // hide backups named like "name-2026-11-21-08-30.md"
-  // autoOpenFolderReadme: true, // opening a folder shows its README the first time
-
-  // Footer
-  // rightsText: 'No rights reserved', // shown after "© <year> <owner>"
-  // rightsOwners: null,         // null = every repo; [ 'login' ] = only these owners; [] = never
-  // links: [],                  // links in the footer and About, e.g. [ { label: 'Pages', url: 'https://example.com/' } ]
-
-  // Search engines
+  // Other
+  storagePrefix: 'ta-theo-armour.github.io', // prefix for what is saved in the browser
+  // checkForUpdates: true,      // tell you when there is a newer GubGub, at most once a day
   // noindex: false,             // true asks search engines not to list this site
-
-  // Updates
-  // checkForUpdates: true,      // tell the maintainer when a newer release exists (at most once a day)
-  // updateUrl: 'https://pushme-pullyou.github.io/tootoo/releases/latest.json', // where to look
 
 };
 </script>
-<!-- TOOTOO-CONFIG-END -->
+<!-- GUBGUB-CONFIG-END -->
 
 <script src="https://cdn.jsdelivr.net/npm/marked@12.0.2/marked.min.js"></script>
 <script src="https://cdn.jsdelivr.net/npm/dompurify@3.4.1/dist/purify.min.js"></script>
-<style>/* src/styles.css */
+<style>/* src/shared/styles.css */
 /* styles.css: design tokens first, then one section per part. */
 
 /* The built-in heading face. It downloads only when used: CONFIG.headingFont or bodyFont replace it. */
@@ -344,13 +334,201 @@ body.dark-mode .hljs-title, body.dark-mode .hljs-section, body.dark-mode .hljs-n
   .file-body { padding: 0 0.75em 2em; }
 }
 </style>
+<style>/* src/styles.css */
+/* styles.css: GubGub's own styles, on top of TooToo's (shared/styles.css). */
+
+/* Which repo is open, above its files: the account, then the repo. */
+.repo-links { padding: 0.5em 0.5em 0; font-size: 1em; white-space: normal; overflow-wrap: anywhere; }
+.repo-links a { text-decoration: none; }
+.repo-links a:hover { text-decoration: underline; }
+
+/* The owner's name in the text color. */
+.app-header .brand { color: var(--color-text); margin-right: 0.5em; }
+
+/* Dark boxes, lists and scrollbars in dark mode. */
+body.dark-mode { color-scheme: dark; }
+
+/* ── The Account page ── */
+
+.account-view { display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); height: 100vh; height: 100dvh; }
+.account-view .sidebar-toggle { display: none; }   /* no file tree here */
+.account { display: flex; flex-direction: column; min-height: 0; }
+.profile { padding: var(--space) var(--space) 0; }
+.jump { padding: 0 var(--space); }
+
+/* Collections and Activity side by side, each scrolling by itself, with a bar to drag between them.
+   On a narrow screen one after the other, scrolling together, with buttons to jump. */
+.columns { flex: 1; min-height: 0; margin-top: var(--space); border-top: 1px solid var(--color-border);
+  display: grid; grid-template: minmax(0, 1fr) / var(--list-width, 40%) auto minmax(0, 1fr); }
+.collections, .activity { overflow: auto; min-width: 0; padding: 0 var(--space) var(--space); }
+.jump { display: none; gap: 0.5em; margin-top: var(--space); }
+@media (max-width: 800px) {
+  .account { display: block; overflow: auto; }
+  .columns { display: flex; flex-direction: column; }
+  .columns .resizer { display: none; }
+  .collections, .activity { overflow: visible; scroll-margin-top: 3em; }
+  .jump { display: flex; position: sticky; top: 0; z-index: 1; padding-block: 0.5em; background: var(--color-background); }   /* the way back from a long README */
+  .columns:has( .markdown-body ) .activity { order: -1; }   /* the welcome says who this is, so it comes first */
+}
+
+.profile { display: flex; gap: var(--space); align-items: flex-start; }
+.profile[hidden] { display: none; }   /* on the front page */
+.profile[hidden] ~ .columns { margin-top: 0; border-top: 0; }
+.profile h1, .profile p { margin: 0 0 0.25em; overflow-wrap: anywhere; }
+.profile h1 a { text-decoration: none; }
+.profile h1 a:hover { text-decoration: underline; }
+.avatar { width: 5em; height: 5em; border-radius: var(--radius); flex: none; background: #fff; }   /* for see-through pictures in dark mode */
+.facts { color: var(--color-muted); font-size: 0.9em; }
+
+.list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; margin-top: var(--space); }
+.list-tools h2 { margin: 0; }
+.list-tools input, .list-tools select { font: inherit; padding: 0.2em 0.4em; }
+.list-filter { flex: 1; min-width: 8em; }
+.list-count { color: var(--color-muted); }
+.list-status { margin: 0; padding: 0.5em 0; font-size: 0.9em; }
+.narrow p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25em; margin: 0 0 0.5em; }
+.narrow button { padding: 0.05em 0.5em; font-size: 0.85em; }
+.narrow small { color: inherit; opacity: 0.7; }
+.narrow [aria-pressed=true] { color: var(--color-on-accent); background: var(--color-accent); border-color: var(--color-accent); }
+.list ul { list-style: none; margin: 0; padding: 0; }
+.list h3 { margin: var(--space) 0 0.25em; }
+.list .commits { padding-left: 1em; }
+.commits a { color: var(--color-text); text-decoration: none; overflow-wrap: anywhere; }
+.commits a:hover { text-decoration: underline; }
+.item { padding: 0.5em 0; border-top: 1px solid var(--color-border); }
+.item p { margin: 0.15em 0 0; overflow-wrap: anywhere; }
+.item-name { font-weight: bold; text-decoration: none; }
+.item-name:hover { text-decoration: underline; }
+.item:has( [data-repo][aria-current] ) { background: var(--color-active); }
+.mark { padding: 0 0.4em; font-size: 0.8em; color: var(--color-muted); border: 1px solid var(--color-border); border-radius: var(--radius); }
+
+.activity .markdown-body { overflow-wrap: anywhere; }
+
+/* ── The name box, in About ── */
+
+.name-form { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; margin-bottom: var(--space); }
+.name-box { position: relative; flex: 1 1 8em; max-width: 24em; }
+.name-box input { width: 100%; font: inherit; padding: 0.35em 2.5em 0.35em 0.5em; }   /* room for the ✕ */
+.name-box input::-webkit-calendar-picker-indicator { display: none !important; }       /* the browser's ▾ would sit under the ✕ */
+.name-clear { position: absolute; top: 0; right: 0; bottom: 0; border-color: transparent; background: none; }
+.name-message { flex-basis: 100%; margin: 0; }
+.name-message:empty { display: none; }
+
+/* ── Type buttons, organizations and people ── */
+
+.types:not(:empty) { margin-top: var(--space); }
+.types [aria-current] { color: var(--color-on-accent); background: var(--color-accent); border-color: var(--color-accent); }
+.org { display: flex; gap: 0.75em; align-items: flex-start; }
+.org .avatar { width: 2.5em; height: 2.5em; }
+</style>
 </head>
 <body>
 
 <div id="app"></div>
 
 <!-- App scripts in load order. tests/index.html loads the same list. -->
-<script>/* src/core/config.js */
+<script>/* src/settings.js */
+// settings.js: whose GubGub this is, and how they like it (SPEC.md §4 "Settings").
+// It reads the settings block in index.html (window.GUBGUB_CONFIG), and passes the settings
+// that TooToo's files know on to them. So it loads before every other file.
+
+const Settings = {
+
+  maker: 'pushme-pullyou',   // shown when the page can't tell whose it is
+
+  // 'theo-armour.github.io' → 'theo-armour'. Any other address gives ''.
+  ownerOf: ( href ) => ( new URL( href ).hostname.match( /^([\w-]+)\.github\.io$/i ) || [] )[ 1 ] || '',
+
+  // Trying GubGub without installing it: '#owner=nasa' shows it as if nasa owned it.
+  // The hash is needed for files, so the name moves to ?for=nasa, which every link carries along.
+  isTrial: ( hash ) => /^#\??(owner|for)=/i.test( hash ),
+  tried: ( href ) => new URL( Settings.tidy( href ) ).searchParams.get( 'for' ) || '',
+
+  // People type addresses by hand, so '#?for=nasa', '#owner=@nasa' and a second '?' are understood too.
+  tidy: ( href ) => {
+    const [ , page, query, hash ] = href.match( /^([^?#]*)\??([^#]*)(.*)$/ );
+    const isTrial = Settings.isTrial( hash );
+    const params = new URLSearchParams( ( isTrial ? hash.replace( /^#\??\w+=/, 'for=' ) : query ).replace( /\?/g, '&' ) );
+    if ( ! params.has( 'for' ) && ! query.includes( '?' ) ) { return href; }
+    const name = ( params.get( 'for' ) || '' ).trim().replace( /^(https?:\/\/)?(www\.)?github\.com\//i, '' ).replace( /^@|\/.*$/g, '' );
+    if ( /^[\w-]+$/.test( name ) ) { params.set( 'for', name ); } else { params.delete( 'for' ); }
+    return `${ page }${ params.size ? `?${ params }` : '' }${ isTrial ? '' : hash }`;
+  },
+
+  // The block, with every gap filled in. known: false when the owner had to be guessed.
+  // Someone trying GubGub gets a fresh one, without the settings of whoever owns this copy.
+  read: ( block = window.GUBGUB_CONFIG || {}, href = location.href ) => {
+    const trying = Settings.tried( href );
+    const found = trying || block.owner || Settings.ownerOf( href );
+    const owner = found || Settings.maker;
+    const own = trying ? { storagePrefix: block.storagePrefix } : block;
+    return { featured: [], hiddenRepos: [], hiddenFolders: [], organizations: [], show: [], description: '', ...own,
+      owner, trying, known: Boolean( found ), repo: own.repo || `${ owner }.github.io` };
+  },
+
+  // What TooToo's files get. Its other settings are about one repo, so they don't belong here.
+  shared: [ 'subtitle', 'description', 'themeColor', 'headingFontUrl', 'headingFont', 'bodyFont', 'darkMode',
+    'faviconFile', 'links', 'noindex' ],
+  forTooToo: ( settings, href = location.href ) => ( {
+    ...Object.fromEntries( Settings.shared.filter( ( key ) => key in settings ).map( ( key ) => [ key, settings[ key ] ] ) ),
+    appName: settings.appName || settings.owner,
+    hiddenFolders: Settings.same( new URL( href ).searchParams.get( 'owner' ) || settings.owner, settings.owner ) ? settings.hiddenFolders : [],   // not in a guest's repos
+    storagePrefix: settings.storagePrefix || 'gubgub',
+    updateUrl: settings.updateUrl || 'https://pushme-pullyou.github.io/gubgub/releases/latest.json',
+    checkForUpdates: settings.checkForUpdates !== false && ! settings.trying,   // a trial has no copy to update
+  } ),
+
+  // GitHub names ignore case.
+  same: ( a, b ) => a.toLowerCase() === b.toLowerCase(),
+  isHome: ( owner ) => Settings.same( owner, SETTINGS.owner ),
+  position: ( names, name ) => names.findIndex( ( each ) => Settings.same( each, name ) ),   // -1 when it isn't there
+
+  // ── What an address shows ──
+
+  // No ?owner= means this GubGub's owner: their Account page, or with '#blog/x.md' that file in their home repo.
+  // '?repo=pages' without an owner is the owner's too, as in TooToo.
+  pageFor: ( href = location.href ) => {
+    const { owner, repo, branch, path } = Router.parse( href );
+    if ( owner || repo ) { return { owner: owner || SETTINGS.owner, repo, branch }; }
+    return path ? { owner: SETTINGS.owner, repo: SETTINGS.repo, branch: 'HEAD' } : { owner: SETTINGS.owner, repo: '', branch: '' };
+  },
+
+  // Going between the front page and '#blog/x.md' changes only the hash, so the page has to load again.
+  // So does a typed '#owner=nasa'.
+  onHashChange: ( event ) => {
+    if ( ! Settings.isTrial( location.hash ) && Boolean( Settings.pageFor( event.oldURL ).repo ) === Boolean( Settings.pageFor( event.newURL ).repo ) ) { return; }
+    event.stopImmediatePropagation();
+    location.reload();
+  },
+
+  // ── Looks ──
+
+  // Set on <body>, so the owner's color also wins in dark mode.
+  applyLooks: () => {
+    const set = ( name, value ) => { if ( value ) { document.body.style.setProperty( name, value ); } };
+    const addToHead = ( html ) => document.head.insertAdjacentHTML( 'beforeend', html );
+    const { themeColor, bodyFont, headingFont, headingFontUrl: url, faviconFile, description, noindex } = CONFIG;
+    set( '--color-accent', themeColor );
+    set( '--font-body', bodyFont );
+    set( '--font-heading', headingFont || bodyFont );
+    if ( /\.(woff2?|ttf|otf)([?#]|$)/i.test( url ) ) {
+      // A font file is named after the first family in headingFont; anything else is a stylesheet.
+      const style = document.createElement( 'style' );
+      style.textContent = `@font-face { font-family: ${ headingFont.split( ',' )[ 0 ] || 'Heading' }; src: url("${ url }"); font-display: swap; }`;
+      document.head.append( style );
+    } else if ( url ) { addToHead( `<link rel="stylesheet" href="${ Shell.escape( url ) }">` ); }
+    if ( faviconFile ) { document.querySelector( 'link[rel=icon]' ).href = faviconFile; }
+    if ( description ) { document.querySelector( 'meta[name=description]' ).content = description; }
+    if ( noindex ) { addToHead( '<meta name="robots" content="noindex">' ); }
+  },
+
+};
+
+if ( Settings.tidy( location.href ) !== location.href ) { history.replaceState( null, '', Settings.tidy( location.href ) ); }
+const SETTINGS = Settings.read();
+window.TOOTOO_CONFIG = Settings.forTooToo( SETTINGS );
+</script>
+<script>/* src/shared/core/config.js */
 // config.js: the built-in defaults, merged with the page's config block (window.TOOTOO_CONFIG).
 //
 // - A missing key uses the default.
@@ -396,7 +574,7 @@ const Config = {
 // The settings every part reads.
 const CONFIG = Config.merge( window.TOOTOO_CONFIG );
 </script>
-<script>/* src/core/state.js */
+<script>/* src/shared/core/state.js */
 // state.js: the one shared state object, plus a tiny on / off / emit.
 //
 // One writer per field. Only the owner changes a field; every other part reads it
@@ -455,7 +633,7 @@ const Events = {
 
 };
 </script>
-<script>/* src/core/router.js */
+<script>/* src/shared/core/router.js */
 // router.js: the address bar.
 //
 //   index.html?owner=theo-armour&repo=pages&branch=main#docs/read%20me.md#getting-started
@@ -525,7 +703,146 @@ const Router = {
 
 };
 </script>
-<script>/* src/core/update.js */
+<script>/* src/shared/sources/github.js */
+// github.js: the GitHub source. The four-function contract (SPEC.md §4) over the REST API,
+// reading the repo from state.owner / repo / branch.
+//
+// Errors carry a `kind`, so the UI can say the right thing:
+//   rate-limit, private, bad-token   → error.needsToken is true: open the token panel
+//   missing-branch                   → the repo is readable, the branch isn't there
+//   too-large                        → the tree is over GitHub's listing limit
+//   not-found, http                  → a single file failed
+//
+// Without a token, files come from raw.githubusercontent.com (no API quota). With one,
+// they come through the Contents API, which also serves private repos.
+
+const GitHub = {
+
+  name: 'github',
+
+  messages: {
+    'rate-limit': 'GitHub\'s limit of 60 requests an hour without a token is used up. Add a token for 5,000 an hour.',
+    'bad-token': 'GitHub refused the saved token. Replace it or remove it.',
+    private: 'Repository not found. Check the owner and repository names. If it\'s private, add a token with read access.',
+    'missing-branch': 'Branch "{branch}" not found in {repo}.',
+    'too-large': '{repo} is over GitHub\'s limit for one tree listing (100,000 files or 7 MB), so it can\'t be browsed here.',
+  },
+
+  // A clear error. `detail` fills the {branch} and {repo} blanks.
+  errorFor: ( kind, message = GitHub.messages[ kind ], detail = {} ) => Object.assign(
+    new Error( message.replace( /\{(\w+)\}/g, ( blank, name ) => detail[ name ] || '' ) ),
+    { kind, needsToken: [ 'rate-limit', 'private', 'bad-token' ].includes( kind ) } ),
+
+  // ── The token: optional, saved in this browser under storagePrefix ──
+
+  storage: () => window.localStorage,   // tests swap in a fake
+  tokenKey: () => `${ CONFIG.storagePrefix }:githubToken`,
+
+  getToken: () => {
+    try { return GitHub.storage().getItem( GitHub.tokenKey() ) || ''; } catch ( error ) { return ''; }
+  },
+
+  setToken: ( token ) => {
+    try {
+      if ( token ) { GitHub.storage().setItem( GitHub.tokenKey(), token ); } else { GitHub.storage().removeItem( GitHub.tokenKey() ); }
+    } catch ( error ) { /* storage blocked: the token lasts until the page closes */ }
+  },
+
+  // ── Requests ──
+
+  request: ( url, options ) => fetch( url, options ),   // tests swap in canned responses
+
+  headers: () => {
+    const token = GitHub.getToken();
+    return token ? { Accept: 'application/vnd.github+json', Authorization: `token ${ token }` } : { Accept: 'application/vnd.github+json' };
+  },
+
+  // Passes an OK response through; anything else becomes a clear error.
+  check: ( response, what ) => {
+    if ( response.ok ) { return response; }
+    if ( response.status === 401 ) { throw GitHub.errorFor( 'bad-token' ); }
+    if ( response.status === 403 || response.status === 429 ) { throw GitHub.errorFor( 'rate-limit' ); }
+    if ( response.status === 404 ) { throw GitHub.errorFor( 'not-found', `Not found: ${ what }` ); }
+    throw GitHub.errorFor( 'http', `GitHub error ${ response.status } for ${ what }` );
+  },
+
+  repoName: () => `${ state.owner }/${ state.repo }`,
+  apiUrl: ( rest = '' ) => `https://api.github.com/repos/${ encodeURIComponent( state.owner ) }/${ encodeURIComponent( state.repo ) }${ rest }`,
+  rawUrl: ( path ) => `https://raw.githubusercontent.com/${ encodeURIComponent( state.owner ) }/${ encodeURIComponent( state.repo ) }/${ encodeURIComponent( state.branch ) }/${ Router.encodePath( path ) }`,
+
+  api: async ( rest = '' ) => {
+    const response = await GitHub.request( GitHub.apiUrl( rest ), { headers: GitHub.headers() } );
+    return GitHub.check( response, GitHub.repoName() ).json();
+  },
+
+  // ── The four functions ──
+
+  // The whole tree in one call. An empty branch is first set to the repo's default branch.
+  listTree: async () => {
+    const detail = { repo: GitHub.repoName(), branch: state.branch };
+    try {
+      if ( ! state.branch ) { state.branch = ( await GitHub.api() ).default_branch; }
+      const data = await GitHub.api( `/git/trees/${ encodeURIComponent( state.branch ) }?recursive=1` );
+      if ( data.truncated ) { throw GitHub.errorFor( 'too-large', undefined, detail ); }
+      return data.tree
+        .filter( ( item ) => item.type === 'blob' || item.type === 'tree' )   // skip submodules
+        .map( ( item ) => ( { path: item.path, type: item.type === 'tree' ? 'folder' : 'file', size: item.size || 0 } ) );
+    } catch ( error ) {
+      if ( error.kind !== 'not-found' ) { throw error; }
+      // A tree 404 means a missing or private repo, or only a bad branch in a readable repo.
+      const readable = await GitHub.api().then( () => true, () => false );
+      throw GitHub.errorFor( readable ? 'missing-branch' : 'private', undefined, detail );
+    }
+  },
+
+  fetchFile: async ( path ) => {
+    const token = GitHub.getToken();
+    const response = token
+      ? await GitHub.request( GitHub.apiUrl( `/contents/${ Router.encodePath( path ) }?ref=${ encodeURIComponent( state.branch ) }` ),
+        { headers: { ...GitHub.headers(), Accept: 'application/vnd.github.raw+json' } } )
+      : await GitHub.request( GitHub.rawUrl( path ) );
+    return GitHub.check( response, path );
+  },
+
+  // Text is cached for the session: the last 50 files, per owner / repo / branch.
+  cache: new Map(),
+
+  readText: async ( path ) => {
+    const key = `${ GitHub.repoName() }/${ state.branch }/${ path }`;
+    if ( ! GitHub.cache.has( key ) ) {
+      GitHub.cache.set( key, await ( await GitHub.fetchFile( path ) ).text() );
+      if ( GitHub.cache.size > 50 ) { GitHub.cache.delete( GitHub.cache.keys().next().value ); }
+    }
+    return GitHub.cache.get( key );
+  },
+
+  readBlob: async ( path ) => ( await GitHub.fetchFile( path ) ).blob(),
+
+  // A public raw URL, or with a token (maybe a private repo) a blob URL of the file.
+  fileUrl: async ( path ) => GitHub.getToken() ? URL.createObjectURL( await GitHub.readBlob( path ) ) : GitHub.rawUrl( path ),
+
+  // ── Which repo to show ──
+
+  // ?owner=&repo= first, then CONFIG, then the *.github.io address it's served from.
+  // ?branch= applies to any of them.
+  detectRepo: ( href = location.href, config = CONFIG ) => {
+    const url = new URL( href );
+    const param = ( name ) => url.searchParams.get( name ) || '';
+    const branch = param( 'branch' );
+    if ( param( 'owner' ) && param( 'repo' ) ) { return { owner: param( 'owner' ), repo: param( 'repo' ), branch }; }
+    if ( config.owner && config.repo ) { return { owner: config.owner, repo: config.repo, branch: branch || config.branch }; }
+    if ( url.hostname.endsWith( '.github.io' ) ) {
+      // theo-armour.github.io/pages/… → theo-armour/pages; the root site → theo-armour/theo-armour.github.io
+      const owner = url.hostname.split( '.' )[ 0 ];
+      const first = url.pathname.split( '/' ).filter( Boolean )[ 0 ] || '';
+      return { owner, repo: first && ! /\.html?$/i.test( first ) ? first : url.hostname, branch };
+    }
+    return { owner: '', repo: '', branch: '' };
+  },
+
+};
+</script>
+<script>/* src/shared/core/update.js */
 // update.js: "rN available" (SPEC.md §5, decisions 3, 13, 16–19).
 //
 // The check: on a numbered release, for a likely maintainer (the page is opened via file://,
@@ -704,343 +1021,33 @@ const Update = {
 
 };
 </script>
-<script>/* src/sources/github.js */
-// github.js: the GitHub source. The four-function contract (SPEC.md §4) over the REST API,
-// reading the repo from state.owner / repo / branch.
-//
-// Errors carry a `kind`, so the UI can say the right thing:
-//   rate-limit, private, bad-token   → error.needsToken is true: open the token panel
-//   missing-branch                   → the repo is readable, the branch isn't there
-//   too-large                        → the tree is over GitHub's listing limit
-//   not-found, http                  → a single file failed
-//
-// Without a token, files come from raw.githubusercontent.com (no API quota). With one,
-// they come through the Contents API, which also serves private repos.
+<script>/* src/releases.js */
+// releases.js: GubGub's names for TooToo's update code (shared/core/update.js), which finds a newer
+// release and builds the new file with this page's settings in it.
 
-const GitHub = {
+const Releases = {
 
-  name: 'github',
+  // Built from parts, so this file never holds a whole marker (assemble.ps1 checks for that).
+  START: '<!-- GUBGUB-CONFIG-' + 'START',
+  END: '<!-- GUBGUB-CONFIG-' + 'END -->',
+  release: () => document.querySelector( 'meta[name="gubgub-release"]' )?.content || 'dev',
 
-  messages: {
-    'rate-limit': 'GitHub\'s limit of 60 requests an hour without a token is used up. Add a token for 5,000 an hour.',
-    'bad-token': 'GitHub refused the saved token. Replace it or remove it.',
-    private: 'Repository not found. Check the owner and repository names. If it\'s private, add a token with read access.',
-    'missing-branch': 'Branch "{branch}" not found in {repo}.',
-    'too-large': '{repo} is over GitHub\'s limit for one tree listing (100,000 files or 7 MB), so it can\'t be browsed here.',
-  },
-
-  // A clear error. `detail` fills the {branch} and {repo} blanks.
-  errorFor: ( kind, message = GitHub.messages[ kind ], detail = {} ) => Object.assign(
-    new Error( message.replace( /\{(\w+)\}/g, ( blank, name ) => detail[ name ] || '' ) ),
-    { kind, needsToken: [ 'rate-limit', 'private', 'bad-token' ].includes( kind ) } ),
-
-  // ── The token: optional, saved in this browser under storagePrefix ──
-
-  storage: () => window.localStorage,   // tests swap in a fake
-  tokenKey: () => `${ CONFIG.storagePrefix }:githubToken`,
-
-  getToken: () => {
-    try { return GitHub.storage().getItem( GitHub.tokenKey() ) || ''; } catch ( error ) { return ''; }
-  },
-
-  setToken: ( token ) => {
-    try {
-      if ( token ) { GitHub.storage().setItem( GitHub.tokenKey(), token ); } else { GitHub.storage().removeItem( GitHub.tokenKey() ); }
-    } catch ( error ) { /* storage blocked: the token lasts until the page closes */ }
-  },
-
-  // ── Requests ──
-
-  request: ( url, options ) => fetch( url, options ),   // tests swap in canned responses
-
-  headers: () => {
-    const token = GitHub.getToken();
-    return token ? { Accept: 'application/vnd.github+json', Authorization: `token ${ token }` } : { Accept: 'application/vnd.github+json' };
-  },
-
-  // Passes an OK response through; anything else becomes a clear error.
-  check: ( response, what ) => {
-    if ( response.ok ) { return response; }
-    if ( response.status === 401 ) { throw GitHub.errorFor( 'bad-token' ); }
-    if ( response.status === 403 || response.status === 429 ) { throw GitHub.errorFor( 'rate-limit' ); }
-    if ( response.status === 404 ) { throw GitHub.errorFor( 'not-found', `Not found: ${ what }` ); }
-    throw GitHub.errorFor( 'http', `GitHub error ${ response.status } for ${ what }` );
-  },
-
-  repoName: () => `${ state.owner }/${ state.repo }`,
-  apiUrl: ( rest = '' ) => `https://api.github.com/repos/${ encodeURIComponent( state.owner ) }/${ encodeURIComponent( state.repo ) }${ rest }`,
-  rawUrl: ( path ) => `https://raw.githubusercontent.com/${ encodeURIComponent( state.owner ) }/${ encodeURIComponent( state.repo ) }/${ encodeURIComponent( state.branch ) }/${ Router.encodePath( path ) }`,
-
-  api: async ( rest = '' ) => {
-    const response = await GitHub.request( GitHub.apiUrl( rest ), { headers: GitHub.headers() } );
-    return GitHub.check( response, GitHub.repoName() ).json();
-  },
-
-  // ── The four functions ──
-
-  // The whole tree in one call. An empty branch is first set to the repo's default branch.
-  listTree: async () => {
-    const detail = { repo: GitHub.repoName(), branch: state.branch };
-    try {
-      if ( ! state.branch ) { state.branch = ( await GitHub.api() ).default_branch; }
-      const data = await GitHub.api( `/git/trees/${ encodeURIComponent( state.branch ) }?recursive=1` );
-      if ( data.truncated ) { throw GitHub.errorFor( 'too-large', undefined, detail ); }
-      return data.tree
-        .filter( ( item ) => item.type === 'blob' || item.type === 'tree' )   // skip submodules
-        .map( ( item ) => ( { path: item.path, type: item.type === 'tree' ? 'folder' : 'file', size: item.size || 0 } ) );
-    } catch ( error ) {
-      if ( error.kind !== 'not-found' ) { throw error; }
-      // A tree 404 means a missing or private repo, or only a bad branch in a readable repo.
-      const readable = await GitHub.api().then( () => true, () => false );
-      throw GitHub.errorFor( readable ? 'missing-branch' : 'private', undefined, detail );
-    }
-  },
-
-  fetchFile: async ( path ) => {
-    const token = GitHub.getToken();
-    const response = token
-      ? await GitHub.request( GitHub.apiUrl( `/contents/${ Router.encodePath( path ) }?ref=${ encodeURIComponent( state.branch ) }` ),
-        { headers: { ...GitHub.headers(), Accept: 'application/vnd.github.raw+json' } } )
-      : await GitHub.request( GitHub.rawUrl( path ) );
-    return GitHub.check( response, path );
-  },
-
-  // Text is cached for the session: the last 50 files, per owner / repo / branch.
-  cache: new Map(),
-
-  readText: async ( path ) => {
-    const key = `${ GitHub.repoName() }/${ state.branch }/${ path }`;
-    if ( ! GitHub.cache.has( key ) ) {
-      GitHub.cache.set( key, await ( await GitHub.fetchFile( path ) ).text() );
-      if ( GitHub.cache.size > 50 ) { GitHub.cache.delete( GitHub.cache.keys().next().value ); }
-    }
-    return GitHub.cache.get( key );
-  },
-
-  readBlob: async ( path ) => ( await GitHub.fetchFile( path ) ).blob(),
-
-  // A public raw URL, or with a token (maybe a private repo) a blob URL of the file.
-  fileUrl: async ( path ) => GitHub.getToken() ? URL.createObjectURL( await GitHub.readBlob( path ) ) : GitHub.rawUrl( path ),
-
-  // ── Which repo to show ──
-
-  // ?owner=&repo= first, then CONFIG, then the *.github.io address it's served from.
-  // ?branch= applies to any of them.
-  detectRepo: ( href = location.href, config = CONFIG ) => {
-    const url = new URL( href );
-    const param = ( name ) => url.searchParams.get( name ) || '';
-    const branch = param( 'branch' );
-    if ( param( 'owner' ) && param( 'repo' ) ) { return { owner: param( 'owner' ), repo: param( 'repo' ), branch }; }
-    if ( config.owner && config.repo ) { return { owner: config.owner, repo: config.repo, branch: branch || config.branch }; }
-    if ( url.hostname.endsWith( '.github.io' ) ) {
-      // theo-armour.github.io/pages/… → theo-armour/pages; the root site → theo-armour/theo-armour.github.io
-      const owner = url.hostname.split( '.' )[ 0 ];
-      const first = url.pathname.split( '/' ).filter( Boolean )[ 0 ] || '';
-      return { owner, repo: first && ! /\.html?$/i.test( first ) ? first : url.hostname, branch };
-    }
-    return { owner: '', repo: '', branch: '' };
+  // TooToo's words, with GubGub's name.
+  rename: ( html ) => html.replace( /TooToo/g, 'GubGub' ).replace( /TOOTOO/g, 'GUBGUB' ),
+  theirs: { noticeHtml: Update.noticeHtml, onClick: Update.onClick },
+  noticeHtml: ( latest ) => Releases.rename( Releases.theirs.noticeHtml( latest ) ),
+  onClick: async ( event ) => {
+    const notice = event.currentTarget;
+    await Releases.theirs.onClick( event );
+    const status = notice.querySelector( '.update-status' );
+    if ( status.textContent.includes( 'TOOTOO' ) ) { status.innerHTML = Releases.rename( status.innerHTML ); }
   },
 
 };
+
+[ 'START', 'END', 'release', 'noticeHtml', 'onClick' ].forEach( ( name ) => { Update[ name ] = Releases[ name ]; } );
 </script>
-<script>/* src/sources/local.js */
-// local.js: the local source. The same four functions over a folder on disk (decision 10):
-//   - the File System Access picker (Chrome, Edge), whose folder can be reopened next visit;
-//   - or, when the picker is missing or fails, <input type="file" webkitdirectory>: same tree, no memory.
-//
-// Also the file:// start panel (decision 32): Reopen <folder> / Open folder / Browse GitHub instead.
-// The folder handle and the choice are saved in IndexedDB, keyed by the page's path,
-// because every file:// page shares one IndexedDB.
-
-const Local = {
-
-  // ── A source from a list of entries: path → { type, size, getFile } ──
-
-  // .git is never shown in the tree; only .git/config and .git/HEAD are read, to find the repo.
-  isGitPath: ( path ) => path === '.git' || path.startsWith( '.git/' ),
-
-  makeSource: ( folderName, entries ) => {
-    const fileAt = async ( path ) => {
-      const entry = entries.get( path );
-      if ( ! entry || entry.type !== 'file' ) { throw Object.assign( new Error( `Not found: ${ path }` ), { kind: 'not-found' } ); }
-      return entry.getFile();
-    };
-    return {
-      name: 'local',
-      folderName,
-      listTree: async () => [ ...entries ]
-        .filter( ( [ path ] ) => ! Local.isGitPath( path ) )
-        .map( ( [ path, entry ] ) => ( { path, type: entry.type, size: entry.size || 0 } ) ),
-      readText: async ( path ) => ( await fileAt( path ) ).text(),
-      readBlob: fileAt,   // a File is a Blob, with its type already set
-      fileUrl: async ( path ) => URL.createObjectURL( await fileAt( path ) ),
-    };
-  },
-
-  // Walks a folder handle. Inside .git it keeps only config and HEAD, and doesn't go deeper.
-  walk: async ( folder, prefix, entries ) => {
-    for await ( const handle of folder.values() ) {
-      const path = prefix + handle.name;
-      const inGit = prefix === '.git/';
-      if ( handle.kind === 'directory' && ! inGit ) {
-        entries.set( path, { type: 'folder' } );
-        await Local.walk( handle, `${ path }/`, entries );
-      } else if ( handle.kind === 'file' && ( ! inGit || [ 'config', 'HEAD' ].includes( handle.name ) ) ) {
-        const file = await handle.getFile();
-        entries.set( path, { type: 'file', size: file.size, getFile: () => handle.getFile() } );   // fresh on each read
-      }
-    }
-    return entries;
-  },
-
-  fromHandle: async ( folder ) => Local.makeSource( folder.name, await Local.walk( folder, '', new Map() ) ),
-
-  // From the upload input: each file's webkitRelativePath starts with the folder's own name.
-  fromFiles: ( files ) => {
-    const entries = new Map();
-    let folderName = '';
-    for ( const file of files ) {
-      const [ top, ...rest ] = file.webkitRelativePath.split( '/' );
-      folderName = top;
-      rest.slice( 0, -1 ).forEach( ( name, i ) => entries.set( rest.slice( 0, i + 1 ).join( '/' ), { type: 'folder' } ) );
-      entries.set( rest.join( '/' ), { type: 'file', size: file.size, getFile: async () => file } );
-    }
-    return Local.makeSource( folderName, entries );
-  },
-
-  // ── Which GitHub repo the folder is a clone of ──
-
-  // The [remote "origin"] url (https or ssh, optional .git), else any GitHub url. null if none.
-  parseGitConfig: ( text ) => {
-    const origin = text.match( /\[remote "origin"\]([^[]*)/ );
-    const match = ( origin ? origin[ 1 ] : text ).match( /url\s*=\s*\S*github\.com[:/]+([\w.-]+)\/([\w.-]+?)(?:\.git)?\/?\s*$/im );
-    return match ? { owner: match[ 1 ], repo: match[ 2 ] } : null;
-  },
-
-  // 'ref: refs/heads/main' → 'main'. A detached HEAD gives '' (the default branch).
-  parseGitHead: ( text ) => ( text.trim().match( /^ref: refs\/heads\/(.+)$/ ) || [] )[ 1 ] || '',
-
-  readGitRepo: async ( source ) => {
-    try {
-      const repo = Local.parseGitConfig( await source.readText( '.git/config' ) );
-      const head = await source.readText( '.git/HEAD' ).catch( () => '' );
-      return repo ? { ...repo, branch: Local.parseGitHead( head ) } : null;
-    } catch ( error ) { return null; }
-  },
-
-  // ── Remembered per page path, in IndexedDB: { choice: 'local' | 'github', handle, folderName, gitRepo } ──
-
-  // One IndexedDB call. Storage can be blocked, or never answer at all (headless Chrome on
-  // file://), so each call gives up after 2 s: the panel still appears, just without memory.
-  idb: ( mode, action ) => new Promise( ( resolve, reject ) => {
-    setTimeout( () => reject( new Error( 'IndexedDB did not answer' ) ), 2000 );
-    const open = indexedDB.open( 'tootoo', 1 );
-    open.onupgradeneeded = () => open.result.createObjectStore( 'pages' );
-    open.onerror = () => reject( open.error );
-    open.onsuccess = () => {
-      const db = open.result;
-      const request = action( db.transaction( 'pages', mode ).objectStore( 'pages' ) );
-      request.onsuccess = () => { db.close(); resolve( request.result ); };
-      request.onerror = () => { db.close(); reject( request.error ); };
-    };
-  } ),
-
-  db: {   // tests swap in an in-memory store
-    get: ( key ) => Local.idb( 'readonly', ( store ) => store.get( key ) ),
-    put: ( key, record ) => Local.idb( 'readwrite', ( store ) => store.put( record, key ) ),
-  },
-
-  // When storage fails, nothing is remembered, and nothing breaks.
-  recall: ( key = location.pathname ) => Local.db.get( key ).catch( () => null ),
-  remember: ( record, key = location.pathname ) => Local.db.put( key, record ).catch( () => null ),
-
-  // ── The start panel ──
-
-  // 'picker' where the browser has one, else 'upload'.
-  pickMethod: ( win = window ) => typeof win.showDirectoryPicker === 'function' ? 'picker' : 'upload',
-
-  button: ( label, onClick ) => {
-    const button = document.createElement( 'button' );
-    button.type = 'button';
-    button.textContent = label;
-    button.addEventListener( 'click', onClick );
-    return button;
-  },
-
-  // Shows the panel in `element` and resolves to { choice: 'local', source } or
-  // { choice: 'github', repo } (repo is null when the folder's .git/config gave none).
-  showStartPanel: async ( element, win = window ) => {
-    const saved = ( await Local.recall() ) || {};
-    element.innerHTML = `<section class="start-panel">
-      <h2>📂 Open this repo from disk?</h2>
-      <p>Choose the folder to browse its files, including edits not yet pushed. Nothing is fetched from GitHub until you choose.</p>
-      <div class="start-actions"></div>
-      <p class="start-message" role="status"></p>
-    </section>`;
-    const actions = element.querySelector( '.start-actions' );
-    const message = element.querySelector( '.start-message' );
-
-    return new Promise( ( resolve ) => {
-      const openLocal = async ( source, handle ) => {
-        const gitRepo = await Local.readGitRepo( source );
-        const record = handle ? { choice: 'local', handle, folderName: source.folderName, gitRepo }
-          : { ...saved, choice: 'local', gitRepo: gitRepo || saved.gitRepo };
-        await Local.remember( record );
-        resolve( { choice: 'local', source } );
-      };
-
-      // The fallback: a label around the hidden input, so the click opens the browser's folder upload.
-      const upload = document.createElement( 'label' );
-      upload.className = 'button';
-      upload.innerHTML = '📤 Choose folder (upload)<input type="file" webkitdirectory hidden>';
-      upload.querySelector( 'input' ).addEventListener( 'change', ( event ) => {
-        if ( event.target.files.length ) { openLocal( Local.fromFiles( event.target.files ) ); }
-      } );
-
-      const showUpload = ( text ) => {
-        message.textContent = text;
-        if ( ! upload.isConnected ) { actions.prepend( upload ); }
-      };
-
-      const reopen = Local.button( `📂 Reopen ${ saved.folderName }`, async () => {
-        try {
-          const handle = saved.handle;
-          const allowed = ( await handle.queryPermission( { mode: 'read' } ) ) === 'granted'
-            || ( await handle.requestPermission( { mode: 'read' } ) ) === 'granted';
-          if ( ! allowed ) { message.textContent = 'Permission not given. Try again, or open another folder.'; return; }
-          openLocal( await Local.fromHandle( handle ), handle );
-        } catch ( error ) {
-          message.textContent = `Couldn't reopen ${ saved.folderName } (${ error.message }). Open the folder again.`;
-        }
-      } );
-
-      const pick = Local.button( '📂 Open folder', async () => {
-        try {
-          const handle = await win.showDirectoryPicker( { mode: 'read' } );
-          message.textContent = `Reading ${ handle.name }…`;
-          openLocal( await Local.fromHandle( handle ), handle );
-        } catch ( error ) {
-          // A cancel and a broken picker (Chrome 157) both throw AbortError, so offer the fallback either way.
-          showUpload( 'No folder opened. Try again, or choose the folder with the upload button.' );
-        }
-      } );
-
-      const repo = saved.gitRepo;
-      const github = Local.button( repo ? `Browse ${ repo.owner }/${ repo.repo } on GitHub instead` : 'Browse GitHub instead', async () => {
-        await Local.remember( { ...saved, choice: 'github' } );
-        resolve( { choice: 'github', repo: repo || null } );
-      } );
-
-      const local = [ saved.handle && saved.folderName ? reopen : null, Local.pickMethod( win ) === 'picker' ? pick : upload ];
-      const ordered = saved.choice === 'github' ? [ github, ...local ] : [ ...local, github ];
-      actions.append( ...ordered.filter( Boolean ) );
-      ordered.filter( Boolean )[ 0 ].classList.add( 'primary' );   // the remembered choice comes first
-    } );
-  },
-
-};
-</script>
-<script>/* src/loaders/markdown.js */
+<script>/* src/shared/loaders/markdown.js */
 // markdown.js: Markdown → safe HTML (marked, then DOMPurify; both load at startup).
 // Headings get GitHub-style ids, for '#file#heading' links. Relative links open the
 // file inside the app; relative images, video and audio load through the source.
@@ -1136,7 +1143,7 @@ const MarkdownLoader = {
 
 };
 </script>
-<script>/* src/loaders/code.js */
+<script>/* src/shared/loaders/code.js */
 // code.js: source code, highlighted by highlight.js (loaded the first time it's needed).
 // Also the Raw view of Markdown, HTML, CSV and SVG. Colors come from styles.css, so they follow dark mode.
 
@@ -1173,7 +1180,7 @@ const CodeLoader = {
 
 };
 </script>
-<script>/* src/loaders/media.js */
+<script>/* src/shared/loaders/media.js */
 // media.js: images, SVG (with a Raw view of its source), audio and video.
 
 const MediaLoader = {
@@ -1197,7 +1204,7 @@ const MediaLoader = {
 
 };
 </script>
-<script>/* src/loaders/text.js */
+<script>/* src/shared/loaders/text.js */
 // text.js: plain text, and any unknown type that turns out to be text.
 
 const TextLoader = {
@@ -1213,7 +1220,7 @@ const TextLoader = {
 
 };
 </script>
-<script>/* src/loaders/pdf.js */
+<script>/* src/shared/loaders/pdf.js */
 // pdf.js: PDF in the browser's own viewer, in a frame.
 
 const PdfLoader = {
@@ -1230,7 +1237,7 @@ const PdfLoader = {
 
 };
 </script>
-<script>/* src/loaders/csv.js */
+<script>/* src/shared/loaders/csv.js */
 // csv.js: CSV and TSV as a table (the first row is the header), with a Raw view.
 
 const CsvLoader = {
@@ -1274,7 +1281,7 @@ const CsvLoader = {
 
 };
 </script>
-<script>/* src/loaders/html.js */
+<script>/* src/shared/loaders/html.js */
 // html.js: an HTML page, running in a frame, with a Raw view of its source.
 //
 // Where it can, the frame loads the real page, so its own scripts, styles and images work:
@@ -1350,7 +1357,7 @@ const HtmlLoader = {
 
 };
 </script>
-<script>/* src/loaders/index.js */
+<script>/* src/shared/loaders/index.js */
 // index.js: picks the loader for a file and runs it (SPEC.md §4).
 // A loader is { extensions, library?, toggle?( ext ), render( file, element ) }:
 //   library: pinned CDN URLs, loaded once per page, the first time a file needs them;
@@ -1472,17 +1479,67 @@ const Loaders = {
 
 };
 </script>
-<script>/* src/ui/shell.js */
-// shell.js: the header, the footer, and the panels (About, GitHub token; get.js fills the third).
-// Also the branding from CONFIG (theme color, heading font, icon, title) and the
-// per-page preferences (dark mode, text size), saved in localStorage.
+<script>/* src/limits.js */
+// limits.js: how many GitHub requests are left this hour, in the ⚙️ button's tooltip and in the token box.
+// GitHub sends the number along with every answer, so showing it costs nothing.
+
+const Limits = {
+
+  latest: null,   // { remaining, limit, reset }, with reset in seconds, as GitHub gives it
+
+  // Reads every answer on its way through. The first question is free, for a page that asks nothing else.
+  start: () => {
+    const ask = GitHub.request;
+    GitHub.request = async ( url, options ) => {
+      const response = await ask( url, options );
+      Limits.read( url, options, response );
+      return response;
+    };
+    GitHub.request( 'https://api.github.com/rate_limit', { headers: GitHub.headers() } ).catch( () => {} );   // offline: no number
+  },
+
+  // Searches have a limit of their own, and so does a request made without the saved token.
+  read: ( url, options, { headers } ) => {
+    const [ remaining, limit, reset ] = [ 'remaining', 'limit', 'reset' ].map( ( name ) => headers.get( `x-ratelimit-${ name }` ) );
+    if ( remaining === null || url.includes( '/search/' ) || ( GitHub.getToken() && ! options?.headers?.Authorization ) ) { return; }
+    const now = { remaining: Number( remaining ), limit: Number( limit ), reset: Number( reset ) };
+    // Answers can arrive out of order; within the hour the number only goes down.
+    if ( Limits.latest?.reset === now.reset && Limits.latest.remaining < now.remaining ) { return; }
+    Limits.latest = now;
+    Limits.draw();
+  },
+
+  // In words, or '' before the first answer.
+  text: () => {
+    if ( ! Limits.latest ) { return ''; }
+    const { remaining, limit, reset } = Limits.latest;
+    const time = new Date( reset * 1000 ).toLocaleTimeString( [], { hour: 'numeric', minute: '2-digit' } );
+    return `${ remaining.toLocaleString() } of ${ limit.toLocaleString() } requests are left until ${ time }.`;
+  },
+
+  draw: () => {
+    const button = document.querySelector( '[data-action=token]' );
+    if ( button && Limits.latest ) { button.title = `GitHub token: ${ Limits.text() }`; }
+  },
+
+};
+</script>
+<script>/* src/shell.js */
+// shell.js: the header, the footer, and the pop-up panels (About, GitHub token).
+// Also the reader's preferences (dark mode, text size), saved in localStorage.
+//
+// Adapted from TooToo's ui/shell.js. The shared files use four parts of it,
+// so keep their names: escape, githubMark, load, save.
 
 const Shell = {
 
   escape: ( text ) => String( text ).replace( /&/g, '&amp;' ).replace( /</g, '&lt;' )
     .replace( />/g, '&gt;' ).replace( /"/g, '&quot;' ),
 
-  // ── Saved preferences, per page: '<storagePrefix>:<page path>:<name>'. Storage can be blocked. ──
+  // The GitHub mark (Octicons, MIT), drawn in the text color: the icon when faviconFile isn't set.
+  githubMark: `<svg class="brand-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`,
+
+  // ── Saved preferences: 'gubgub:<page path>:<name>'. Storage can be blocked. ──
 
   key: ( name ) => `${ CONFIG.storagePrefix }:${ location.pathname }:${ name }`,
   load: ( name ) => {
@@ -1492,192 +1549,98 @@ const Shell = {
     try { localStorage.setItem( Shell.key( name ), JSON.stringify( value ) ); } catch ( error ) { /* not saved */ }
   },
 
-  // Where TooToo itself lives: About's "source and updates" link. Not a setting: an install's own repo is in the header.
-  tootooUrl: 'https://github.com/pushme-pullyou/tootoo',
-
-  // The build date and time assemble.ps1 stamps, e.g. '2026-12-12 20:15' (Pacific). 'dev' when src/ runs unbuilt.
-  // Releases up to r6 stamped the date alone.
-  built: () => ( document.querySelector( 'meta[name="tootoo-built"]' ) || {} ).content || 'dev',
-  builtText: ( built ) => ( /^\d{4}-\d\d-\d\d( \d\d:\d\d)?$/.test( built ) ? ` · built ${ built }` : '' ),
-
-  // The install's own description, else the one written in the page (TooToo's).
-  description: ( own = CONFIG.description ) => own || ( document.querySelector( 'meta[name="description"]' ) || {} ).content || '',
-
   // ── Mount ──
 
-  // elements: { header, footer, panel }. Returns the unmount function.
+  // elements: { header, footer, panel, notice, where }. where: the line above the file tree, on the repo page only.
+  // Returns the unmount function.
   mount: ( elements ) => {
     Shell.el = elements;
-    Shell.applyBranding();
     elements.header.innerHTML = Shell.headerHtml();
+    elements.footer.innerHTML = `<span>Files belong to their owners</span>
+      <span>${ [ ...Shell.links(), `<a href="${ Shell.sourceUrl }">Made with GubGub</a>` ].join( ' · ' ) }</span>`;
     elements.header.addEventListener( 'click', Shell.onClick );
     elements.panel.addEventListener( 'click', Shell.onClick );
     document.addEventListener( 'keydown', Shell.onPanelKey );
     document.addEventListener( 'click', Shell.onOutsideClick );
     Events.on( 'repo-changed', Shell.showRepo );
     Events.on( 'file-selected', Shell.showTitle );
-    Events.on( 'tree-loaded', Shell.showFooter );   // the License link needs the tree
+    Limits.draw();
     Shell.restorePrefs();
     Shell.showRepo();
+    const unmountUpdate = Update.mount( elements.notice );
     return () => {
-      elements.header.removeEventListener( 'click', Shell.onClick );
-      elements.panel.removeEventListener( 'click', Shell.onClick );
+      unmountUpdate();
       document.removeEventListener( 'keydown', Shell.onPanelKey );
       document.removeEventListener( 'click', Shell.onOutsideClick );
       Events.off( 'repo-changed', Shell.showRepo );
       Events.off( 'file-selected', Shell.showTitle );
-      Events.off( 'tree-loaded', Shell.showFooter );
     };
   },
 
-  // The GitHub mark (Octicons, MIT), drawn in the text color: the icon when faviconFile isn't set.
-  githubMark: `<svg class="brand-icon" viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27.68 0 1.36.09 2 .27 1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.013 8.013 0 0016 8c0-4.42-3.58-8-8-8z"/></svg>`,
+  sourceUrl: 'https://github.com/pushme-pullyou/gubgub',
 
-  // The title, left to right (SPEC §6 Header): icon → the repo on GitHub, owner → their home page,
-  // repo → its Pages site, app name → back to the start, subtitle. The links are filled in by showRepo.
-  headerHtml: () => {
-    const esc = Shell.escape;
-    const icon = CONFIG.faviconFile ? `<img class="brand-icon" src="${ esc( CONFIG.faviconFile ) }" alt="">` : Shell.githubMark;
-    const home = CONFIG.homeUrl ? `<a class="button" href="${ esc( CONFIG.homeUrl ) }" title="Home">⌂</a>` : '';
-    return `
-      <button class="sidebar-toggle" type="button" title="Show or hide the files (Ctrl+B)" aria-label="Show or hide the files">☰</button>
-      <a class="icon-link">${ icon }</a>
-      <span class="repo-links"></span>
-      <a class="brand" href="${ esc( location.pathname ) }" title="Back to the start"><span class="app-name">${ esc( CONFIG.appName ) }</span></a>
-      <span class="subtitle">${ esc( CONFIG.subtitle ) }</span>
-      <span class="header-actions">
-        ${ home }
-        <button type="button" data-action="theme" title="Dark mode" aria-label="Dark mode">🌓</button>
-        <button type="button" data-action="smaller" title="Smaller text" aria-label="Smaller text">A−</button>
-        <button type="button" data-action="larger" title="Larger text" aria-label="Larger text">A+</button>
-        <button type="button" data-action="token" title="GitHub token" aria-label="GitHub token">⚙️</button>
-        <button type="button" data-action="about" title="About" aria-label="About">?</button>
-      </span>`;
+  // The owner's own links. One without a label or a web address is skipped.
+  links: () => CONFIG.links.filter( ( link ) => link.label && /^(https?:|mailto:|[\w./?#-]+$)/i.test( link.url ) )
+    .map( ( link ) => `<a href="${ Shell.escape( link.url ) }">${ Shell.escape( link.label ) }</a>` ),
+
+  headerHtml: () => `
+    <button class="sidebar-toggle" type="button" title="Show or hide the files (Ctrl+B)" aria-label="Show or hide the files">☰</button>
+    <a class="icon-link" href="https://github.com/${ Shell.escape( SETTINGS.owner ) }" title="${ Shell.escape( SETTINGS.owner ) } on GitHub">${ CONFIG.faviconFile ? `<img class="brand-icon" src="${ Shell.escape( CONFIG.faviconFile ) }" alt="">` : Shell.githubMark }</a>
+    <a class="brand" href="${ Shell.escape( Shell.pageUrl( SETTINGS.owner ) ) }" title="Home"></a>
+    <span class="subtitle"></span>
+    <span class="header-actions">
+      <button type="button" data-action="theme" title="Dark mode" aria-label="Dark mode">🌓</button>
+      <button type="button" data-action="smaller" title="Smaller text" aria-label="Smaller text">A−</button>
+      <button type="button" data-action="larger" title="Larger text" aria-label="Larger text">A+</button>
+      <button type="button" data-action="token" title="GitHub token" aria-label="GitHub token">⚙️</button>
+      <button type="button" data-action="about" title="About" aria-label="About">?</button>
+    </span>`,
+
+  // This page's address for an account, or for one of its repos.
+  // Built from the bare page address, so the open file is left behind. The owner's own account is that bare address.
+  pageUrl: ( owner, repo = '', branch = '' ) => Router.build( { owner: repo || ! Settings.isHome( owner ) ? owner : '', repo, branch },
+    location.href.split( /[?#]/ )[ 0 ] + ( SETTINGS.trying ? `?for=${ SETTINGS.trying }` : '' ) ),
+
+  // 'notes.txt · pages · Theo Armour', without empty parts or repeats.
+  setTitle: ( ...parts ) => { document.title = [ ...new Set( [ ...parts, Shell.ownerName() ].filter( Boolean ) ) ].join( ' · ' ); },
+
+  // The owner's name and description: the settings' words, else GitHub's, once the front page has fetched them.
+  ownerProfile: () => Saved.read( `profile:${ SETTINGS.owner }` )?.data || {},
+  ownerName: () => SETTINGS.appName || Shell.ownerProfile().name || SETTINGS.owner,
+  showOwner: () => {
+    Shell.el.header.querySelector( '.brand' ).textContent = Shell.ownerName();
+    const element = Shell.el.header.querySelector( '.subtitle' );
+    element.textContent = CONFIG.subtitle || SETTINGS.description || Shell.ownerProfile().about || '';
+    element.title = element.textContent;   // a long one is cut short
   },
 
-  // ── Branding from CONFIG ──
-
-  // Set on <body>, so an explicit theme color also wins over the dark-mode colors.
-  applyBranding: () => {
-    const body = document.body.style;
-    if ( CONFIG.themeColor ) { body.setProperty( '--color-accent', CONFIG.themeColor ); }
-    if ( CONFIG.bodyFont ) {
-      // Headings follow the text font unless the install names a heading font of its own.
-      body.setProperty( '--font-body', CONFIG.bodyFont );
-      body.setProperty( '--font-heading', CONFIG.bodyFont );
-    }
-    if ( CONFIG.headingFont ) { body.setProperty( '--font-heading', CONFIG.headingFont ); }
-    const url = CONFIG.headingFontUrl;
-    if ( url && /\.(woff2?|ttf|otf)([?#]|$)/i.test( url ) ) {
-      // A font file: name it after the first family in headingFont.
-      const family = ( CONFIG.headingFont || 'Heading' ).split( ',' )[ 0 ].trim().replace( /^["']|["']$/g, '' );
-      const style = document.createElement( 'style' );
-      style.textContent = `@font-face { font-family: "${ family }"; src: url("${ url }"); font-display: swap; }`;
-      document.head.append( style );
-    } else if ( url ) {
-      document.head.insertAdjacentHTML( 'beforeend', `<link rel="stylesheet" href="${ Shell.escape( url ) }">` );
-    }
-    if ( CONFIG.faviconFile ) {
-      document.head.insertAdjacentHTML( 'beforeend', `<link rel="icon" href="${ Shell.escape( CONFIG.faviconFile ) }">` );
-    }
-    document.head.insertAdjacentHTML( 'beforeend', Shell.robotsHtml() );
-    const meta = document.querySelector( 'meta[name="description"]' );
-    if ( meta && CONFIG.description ) { meta.content = CONFIG.description; }
-    document.title = CONFIG.appName;
-  },
-
-  // noindex: true asks search engines not to list the site. Only crawlers that run scripts see it.
-  robotsHtml: ( config = CONFIG ) => ( config.noindex ? '<meta name="robots" content="noindex">' : '' ),
-
-  // CONFIG.links as links: [ { label, url } ]. An entry without both, or with a script address, is skipped.
-  linksHtml: ( links = CONFIG.links ) => ( Array.isArray( links ) ? links : [] )
-    .filter( ( link ) => link && link.label && link.url && ! /^\s*javascript:/i.test( link.url ) )
-    .map( ( link ) => `<a href="${ Shell.escape( link.url ) }">${ Shell.escape( link.label ) }</a>` ).join( ' · ' ),
-
-  showTitle: ( { path } ) => { document.title = `${ path.split( '/' ).pop() } · ${ CONFIG.appName }`; },
-
-  // The three links for owner / repo. The owner's own site repo (<owner>.github.io) has no repo link.
-  // Always the Pages addresses: checking whether a repo has Pages is for later.
-  titleLinks: ( owner, repo ) => {
-    if ( ! ( owner && repo ) ) { return { github: '', home: '', pages: '' }; }
-    const home = `https://${ owner.toLowerCase() }.github.io/`;
-    const isSiteRepo = repo.toLowerCase() === `${ owner.toLowerCase() }.github.io`;
-    return {
-      github: `https://github.com/${ encodeURIComponent( owner ) }/${ encodeURIComponent( repo ) }`,
-      home,
-      pages: isSiteRepo ? '' : `${ home }${ encodeURIComponent( repo ) }/`,
-    };
-  },
-
-  // True when two names differ only in case, spaces or punctuation: 'TooToo Next' = 'tootoo-next'.
-  sameName: ( a, b ) => {
-    const plain = ( name ) => String( name || '' ).toLowerCase().replace( /[^a-z0-9]/g, '' );
-    return plain( a ) !== '' && plain( a ) === plain( b );
-  },
-
-  // The header shows the app name only when the install names itself (not the default) and it isn't a repeat.
-  showsAppName: ( ownName, shownName ) => Boolean( ownName ) && ! Shell.sameName( ownName, shownName ),
-
-  // The icon's link, owner / repo links (a local folder without a repo: its name), then the footer.
-  // The app name is left out when it only repeats the name just before it.
+  // The header belongs to this GubGub's owner alone, so the repo page says above the files which repo is open:
+  // account → their account page, repo → its start, icon → the repo on GitHub.
   showRepo: () => {
     const esc = Shell.escape;
-    const header = Shell.el.header;
-    const links = Shell.titleLinks( state.owner, state.repo );
-    const iconLink = header.querySelector( '.icon-link' );
-    if ( links.github ) {
-      iconLink.href = links.github;
-      iconLink.title = `${ state.owner }/${ state.repo } on GitHub`;
-    } else {
-      iconLink.removeAttribute( 'href' );   // no repo known: the icon links nowhere
-      iconLink.removeAttribute( 'title' );
+    const { owner, repo, branch } = state;
+    if ( Shell.el.where ) {
+      Shell.el.where.innerHTML = `<a href="${ esc( Shell.pageUrl( owner ) ) }" title="All of ${ esc( owner ) }'s repos">${ esc( owner ) }</a> /
+        <a href="${ esc( Shell.pageUrl( owner, repo, branch ) ) }" title="Back to the repo's README">${ esc( repo ) }</a>
+        <a class="github-link" href="https://github.com/${ esc( Router.encodePath( `${ owner }/${ repo }` ) ) }" title="This repo on GitHub" aria-label="This repo on GitHub">${ Shell.githubMark }</a>`;
     }
-    const local = ( state.source || {} ).name === 'local';
-    let html = '';
-    if ( links.home ) {
-      html = `<a href="${ esc( links.home ) }">${ esc( state.owner ) }</a>`;
-      if ( links.pages ) { html += ` / <a href="${ esc( links.pages ) }">${ esc( state.repo ) }</a>`; }
-    } else if ( local ) {
-      html = esc( state.source.folderName );
-    }
-    header.querySelector( '.repo-links' ).innerHTML = html;
-    const shownName = links.pages ? state.repo : links.home ? state.owner : '';
-    header.querySelector( '.brand' ).hidden = ! Shell.showsAppName( ( window.TOOTOO_CONFIG || {} ).appName, shownName );
-    Shell.showFooter();
+    Shell.showOwner();
+    Shell.setTitle( repo || ( Settings.isHome( owner ) ? '' : owner ) );
   },
 
-  // The repo's license file at the top level (LICENSE, LICENSE.md, COPYING …), or ''.
-  licensePath: ( items = state.tree || [] ) => ( items.find( ( item ) => item.type === 'file'
-    && /^(licen[cs]e|copying)(\.\w+)?$/i.test( item.path ) ) || {} ).path || '',
-
-  // '© 2026 owner · License' (plus rightsText when set), then CONFIG.links. Drawn again once the tree is known.
-  showFooter: () => {
-    const esc = Shell.escape;
-    const license = Shell.licensePath();
-    const rights = [ esc( Shell.rightsLine( state.owner ) ), license ? `<a href="#${ esc( Router.encodePath( license ) ) }">License</a>` : '' ];
-    Shell.el.footer.innerHTML = `<span>${ rights.filter( Boolean ).join( ' · ' ) }</span><span class="footer-links">${ Shell.linksHtml() }</span>`;
-  },
-
-  // '© 2026 owner', plus ' · <rightsText>' when set. rightsOwners: null = every owner, a list = only those, [] = none.
-  rightsLine: ( owner, config = CONFIG, year = new Date().getFullYear() ) => {
-    if ( ! owner ) { return ''; }
-    const owns = ! config.rightsOwners || config.rightsOwners.some( ( name ) => name.toLowerCase() === owner.toLowerCase() );
-    return `© ${ year } ${ owner }${ config.rightsText && owns ? ` · ${ config.rightsText }` : '' }`;
-  },
+  showTitle: ( { path } ) => Shell.setTitle( path.split( '/' ).pop(), state.repo ),
 
   // ── Preferences ──
 
   fontSize: 16,
 
+  // Until the reader uses 🌓, the darkMode setting decides: 'dark', 'light', or like the device.
   restorePrefs: () => {
     const dark = Shell.load( 'darkMode' );
-    Shell.setDark( dark === null ? Shell.startsDark( CONFIG.darkMode, window.matchMedia( '(prefers-color-scheme: dark)' ).matches ) : dark, false );
-    const size = Shell.load( 'fontSize' );
-    if ( size ) { Shell.setFontSize( size, false ); }
+    const starts = { dark: true, light: false }[ CONFIG.darkMode ] ?? window.matchMedia( '(prefers-color-scheme: dark)' ).matches;
+    Shell.setDark( dark === null ? starts : dark, false );
+    Shell.setFontSize( Shell.load( 'fontSize' ) || 16, false );
   },
-
-  // Before the reader has used 🌓: darkMode 'dark' or 'light' decides; anything else follows the device.
-  startsDark: ( mode, deviceIsDark ) => mode === 'dark' || ( mode !== 'light' && deviceIsDark ),
 
   setDark: ( dark, save = true ) => {
     document.body.classList.toggle( 'dark-mode', dark );
@@ -1697,32 +1660,25 @@ const Shell = {
     if ( action === 'theme' ) { Shell.setDark( ! document.body.classList.contains( 'dark-mode' ) ); }
     if ( action === 'smaller' ) { Shell.setFontSize( Shell.fontSize - 1 ); }
     if ( action === 'larger' ) { Shell.setFontSize( Shell.fontSize + 1 ); }
-    if ( action === 'about' || action === 'token' || action === 'get' ) { Shell.togglePanel( action ); }
-    if ( action === 'get-download' ) { Get.onDownload( Shell.el.panel ); }
+    if ( action === 'about' || action === 'token' ) { Shell.togglePanel( action ); }
     if ( action === 'close' ) { Shell.closePanel(); }
     if ( action === 'save-token' || action === 'remove-token' ) {
       const input = Shell.el.panel.querySelector( '.token-input' );
       GitHub.setToken( action === 'save-token' ? input.value.trim() : '' );
+      Saved.clear();      // the copies may name private repos
       location.reload();   // start again with the new token
     }
   },
 
-  // ── Panels: About and the GitHub token, as a pop-up over the page (SPEC §6 Pop-up panels) ──
+  // ── Panels: a pop-up over the page ──
 
   openPanel: ( name, reason = '' ) => {
     const panel = Shell.el.panel;
-    panel.innerHTML = name === 'about' ? Shell.aboutHtml() : name === 'get' ? Get.html() : Shell.tokenHtml( reason );
+    panel.innerHTML = name === 'about' ? Shell.aboutHtml() : Shell.tokenHtml( reason );
+    if ( name === 'about' ) { NameBox.mount( panel.querySelector( '.names' ) ); }
     panel.dataset.open = name;
     panel.hidden = false;
     ( panel.querySelector( 'input' ) || panel.querySelector( '.panel-close' ) ).focus();
-  },
-
-  // Escape closes the pop-up, and so does a click outside it (the header's own buttons toggle it themselves).
-  onPanelKey: ( event ) => { if ( event.key === 'Escape' && ! Shell.el.panel.hidden ) { Shell.closePanel(); } },
-  onOutsideClick: ( event ) => {
-    const { panel, header } = Shell.el;
-    // The path, not contains(): a button that swapped the pop-up's contents is no longer inside it.
-    if ( ! panel.hidden && ! event.composedPath().includes( panel ) && ! header.contains( event.target ) ) { Shell.closePanel(); }
   },
 
   closePanel: () => {
@@ -1732,31 +1688,37 @@ const Shell = {
 
   togglePanel: ( name ) => ( Shell.el.panel.dataset.open === name ? Shell.closePanel() : Shell.openPanel( name ) ),
 
+  // Escape closes the pop-up, and so does a click outside it (the header's own buttons toggle it themselves).
+  onPanelKey: ( event ) => { if ( event.key === 'Escape' && ! Shell.el.panel.hidden ) { Shell.closePanel(); } },
+  onOutsideClick: ( event ) => {
+    if ( event.target.closest?.( '.open-token' ) ) { Shell.openPanel( 'token' ); return; }   // offered beside a limit message
+    const { panel, header } = Shell.el;
+    if ( ! panel.hidden && ! panel.contains( event.target ) && ! header.contains( event.target ) ) { Shell.closePanel(); }
+  },
+
+  // The build date and time assemble.ps1 stamps (Pacific). 'dev' when src/ runs unbuilt.
+  built: () => document.querySelector( 'meta[name="gubgub-built"]' )?.content || 'dev',
+
   aboutHtml: () => {
-    const esc = Shell.escape;
     const files = ( state.tree || [] ).filter( ( item ) => item.type === 'file' ).length;
-    const source = state.source || {};
-    const where = source.name === 'local' ? `the folder 📂 ${ esc( source.folderName ) }`
-      : state.owner ? `<a href="https://github.com/${ esc( state.owner ) }/${ esc( state.repo ) }">${ esc( state.owner ) }/${ esc( state.repo ) }</a>${ state.branch ? ` (${ esc( state.branch ) })` : '' }`
-        : 'no repository yet';
-    const unknown = Config.unknownKeys();
     return `<button type="button" class="panel-close" data-action="close" aria-label="Close">✕</button>
-      <h2>${ esc( CONFIG.appName ) }</h2>
-      ${ CONFIG.subtitle ? `<p>${ esc( CONFIG.subtitle ) }</p>` : '' }
-      ${ Shell.description() ? `<p class="about-description">${ esc( Shell.description() ) }</p>` : '' }
-      <p>Showing ${ where }: ${ files.toLocaleString() } files.</p>
-      <p>TooToo release <strong>${ esc( Update.release() ) }</strong>${ esc( Shell.builtText( Shell.built() ) ) } · <a href="${ Shell.tootooUrl }">source and updates</a></p>
-      <p><button type="button" data-action="get">⬇ Get TooToo for your repo</button></p>
-      ${ Shell.linksHtml() ? `<p>Links: ${ Shell.linksHtml() }</p>` : '' }
-      <p>Keys: <kbd>/</kbd> filter · <kbd>\\</kbd> tree · arrows move · <kbd>Ctrl</kbd>+<kbd>B</kbd> files</p>
-      ${ unknown.length ? `<p>Settings this release ignores: ${ unknown.map( ( key ) => `<code>${ esc( key ) }</code>` ).join( ', ' ) }</p>` : '' }`;
+      <h2>${ Shell.escape( Shell.ownerName() ) }</h2>
+      ${ CONFIG.description ? `<p>${ Shell.escape( CONFIG.description ) }</p>` : '' }
+      ${ state.repo ? `<p>Showing ${ Shell.escape( `${ state.owner }/${ state.repo }` ) }: ${ files.toLocaleString() } files.</p>` : '' }
+      <h3>Look at someone else</h3>
+      <div class="names"></div>
+      ${ SETTINGS.trying ? `<p class="notice">You are trying GubGub as ${ Shell.escape( SETTINGS.trying ) }. <a href="${ Shell.escape( location.pathname ) }">Stop trying</a></p>` : '' }
+      ${ SETTINGS.known ? '' : '<p class="notice">Is this copy yours? Put your GitHub name in <code>owner</code>, in the settings near the top of index.html.</p>' }
+      <p>Made with GubGub ${ Shell.escape( Update.release() ) }, built ${ Shell.escape( Shell.built() ) } · <a href="${ Shell.escape( Shell.pageUrl( 'pushme-pullyou', 'gubgub', 'HEAD' ) ) }">see its files</a></p>
+      ${ state.repo ? '<p>Keys: <kbd>/</kbd> filter · <kbd>\\</kbd> tree · arrows move · <kbd>Ctrl</kbd>+<kbd>B</kbd> files</p>' : '' }`;
   },
 
   tokenHtml: ( reason ) => `<button type="button" class="panel-close" data-action="close" aria-label="Close">✕</button>
     <h2>⚙️ GitHub token</h2>
     ${ reason ? `<p class="notice">${ Shell.escape( reason ) }</p>` : '' }
+    <p><strong>${ Limits.text() }</strong></p>
     <p>Without a token, GitHub allows 60 requests an hour. A token raises that to 5,000, and reads the private repos it has access to.
-      It's saved in this browser only${ location.protocol === 'file:' ? ', where other local pages can read it too, so use a read-only token' : '' }.</p>
+      The token is saved in this browser only${ location.protocol === 'file:' ? ', where other local pages can read it too, so use a read-only token' : '' }.</p>
     <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub</a></p>
     <p><input type="password" class="token-input" autocomplete="off" aria-label="GitHub token"
       placeholder="${ GitHub.getToken() ? 'A token is saved. Paste a new one to replace it' : 'Paste a token' }">
@@ -1765,85 +1727,7 @@ const Shell = {
 
 };
 </script>
-<script>/* src/ui/get.js */
-// get.js: "Get TooToo for your repo" (SPEC.md §6). A pop-up reached from About.
-// It asks for a name and a description, then offers the latest release as a download,
-// with those written into its settings block, its <title> and its description tag.
-// The page never writes files: it only offers the download.
-
-const Get = {
-
-  // Typed text as JavaScript: quotes and backslashes are escaped, and '<' is written
-  // as a code, so nothing typed can end the block's <script> early.
-  quote: ( text ) => JSON.stringify( String( text ) ).replace( /</g, '\\u003c' ),
-
-  // A storagePrefix from a name: 'My Repo!' → 'my-repo'.
-  prefix: ( name ) => String( name || '' ).toLowerCase().replace( /[^a-z0-9]+/g, '-' ).replace( /^-|-$/g, '' ),
-
-  // The settings as lines of the block. An answer left empty is left out.
-  settingsLines: ( answers ) => {
-    const settings = { ...answers, storagePrefix: Get.prefix( answers.repo || answers.appName ) };
-    return [ 'owner', 'repo', 'appName', 'description', 'storagePrefix' ]
-      .filter( ( key ) => settings[ key ] )
-      .map( ( key ) => `  ${ key }: ${ Get.quote( settings[ key ] ) },` );
-  },
-
-  // The release's text with the answers in its block and its head. The markers stay as they are.
-  build: ( releaseText, answers ) => {
-    const fresh = Update.blockOf( releaseText, 'The release' );
-    const newline = fresh.block.includes( '\r\n' ) ? '\r\n' : '\n';
-    const lines = [ '{', ...Get.settingsLines( answers ), '', `  // More settings: ${ Shell.tootooUrl }#settings`, '}' ];
-    const block = fresh.block.replace( /\{[\s\S]*\}/, () => lines.join( newline ) );
-    return Update.withHead( releaseText.slice( 0, fresh.start ) + block + releaseText.slice( fresh.end ), answers );
-  },
-
-  // ── The pop-up ──
-
-  field: ( name, label, value, hint = '' ) => `<p><label>${ label }<br>
-    <input type="text" class="get-input" name="${ name }" value="${ Shell.escape( value ) }" placeholder="${ Shell.escape( hint ) }"></label></p>`,
-
-  html: () => `<button type="button" class="panel-close" data-action="close" aria-label="Close">✕</button>
-    <h2>⬇ Get TooToo for your repo</h2>
-    <p>One file turns a GitHub repo into a site like this one. Name yours, then download it.</p>
-    ${ Get.field( 'appName', 'Name', state.repo || '' ) }
-    ${ Get.field( 'description', 'Description', '', 'One sentence about this repo' ) }
-    <p>The repo the file will go in. Change these if it isn't the one shown here.
-      Left empty, the copy works them out from its GitHub Pages address.</p>
-    ${ Get.field( 'owner', 'Owner', state.owner || '' ) }
-    ${ Get.field( 'repo', 'Repo', state.repo || '' ) }
-    <p><button type="button" class="primary" data-action="get-download">⬇ Download index.html</button>
-      <span class="update-status" role="status"></span></p>
-    <ol>
-      <li>Put the file in the top folder of your repo.</li>
-      <li>Commit and push.</li>
-      <li>Turn on GitHub Pages for the repo, if it is off.</li>
-    </ol>`,
-
-  // What was typed: { appName, description, owner, repo }.
-  answers: ( panel ) => Object.fromEntries( [ ...panel.querySelectorAll( '.get-input' ) ]
-    .map( ( input ) => [ input.name, input.value.trim() ] ) ),
-
-  // Fetches the latest release, builds the file and offers it. Says what happened under the button.
-  onDownload: async ( panel ) => {
-    const status = panel.querySelector( '.update-status' );
-    status.textContent = 'Building it…';
-    try {
-      const latest = await Update.fetchLatest( CONFIG.updateUrl );
-      if ( ! latest ) { throw new Error( 'no release was found' ); }
-      const response = await Update.request( latest.url );
-      if ( ! response.ok ) { throw new Error( `${ latest.url } gave ${ response.status }` ); }
-      const page = Get.build( await response.text(), Get.answers( panel ) );
-      Update.save( new Blob( [ page ], { type: 'text/html' } ), 'index.html' );
-      status.textContent = `Downloaded TooToo ${ latest.release }, with your settings.`;
-    } catch ( error ) {
-      status.innerHTML = `Couldn't build it here (${ Shell.escape( error.message ) }). Instead, download it from
-        <a href="${ Shell.tootooUrl }/releases/latest">the latest release</a> and edit its settings block.`;
-    }
-  },
-
-};
-</script>
-<script>/* src/ui/tree.js */
+<script>/* src/shared/ui/tree.js */
 // tree.js: the sidebar file tree, from state.tree.
 //
 // Order: folders, then README files, then other files, A to Z. A folder named "blog" with
@@ -2135,7 +2019,7 @@ const Tree = {
 
 };
 </script>
-<script>/* src/ui/content.js */
+<script>/* src/shared/ui/content.js */
 // content.js: the open file. A header with breadcrumbs and actions (raw ↔ rendered, copy,
 // new tab, download), then the file itself, drawn by Loaders.render.
 // Owns state.currentPath. Emits file-selected, then file-rendered.
@@ -2310,33 +2194,33 @@ const Content = {
 
 };
 </script>
-<script>/* src/views/browser.js */
-// browser.js: the Browser view (v1): the header, the file tree, the open file and the footer.
-// It picks the source, loads the tree, and opens the deep link or the root README.
+<script>/* src/repo.js */
+// repo.js: the Repo page: the header, the file tree, the open file and the footer.
 
-const BrowserView = {
+// Adapted from TooToo's views/browser.js, without local folders and update notices.
 
-  name: 'browser',
+const RepoView = {
 
-  // The ↑ that floats at the bottom of a scrolling panel (SPEC §6 Back to top).
   toTop: '<div class="to-top-holder"><button type="button" class="to-top" title="Back to top" aria-label="Back to top" hidden>↑</button></div>',
 
+  // The class names are the ones the shared tree, content and styles expect.
   layout: () => `
     <header class="app-header"></header>
     <div class="app-body">
       <nav class="sidebar" aria-label="Files">
+        <div class="repo-links"></div>
         <div class="sidebar-top">
           <input class="tree-filter" type="search" placeholder="Filter files  ( / )" aria-label="Filter files">
           <span class="tree-count"></span>
         </div>
         <div class="tree"></div>
-        ${ BrowserView.toTop }
+        ${ RepoView.toTop }
       </nav>
       <div class="resizer" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
       <main class="content">
         <section class="update-notice" hidden></section>
         <div class="file-view"></div>
-        ${ BrowserView.toTop }
+        ${ RepoView.toTop }
       </main>
     </div>
     <footer class="app-footer"></footer>
@@ -2349,64 +2233,39 @@ const BrowserView = {
     button.addEventListener( 'click', () => panel.scrollTo( { top: 0, behavior: 'smooth' } ) );
   },
 
-  // options.source and options.repo skip the choice (the tests use the mock this way).
-  mount: async ( element, options = {} ) => {
+  // The repo comes from the address. The tests pass a mock source and repo.
+  mount: async ( element, { source = GitHub, repo = Settings.pageFor() } = {} ) => {
     const find = ( selector ) => element.querySelector( selector );
     element.classList.add( 'browser-view' );
-    element.innerHTML = BrowserView.layout();
-    BrowserView.element = element;
-    [ find( '.sidebar' ), find( '.content' ) ].forEach( BrowserView.addToTop );
-    state.tree = null;   // no files until this mount's source lists them
-    BrowserView.unmounts = [
-      Shell.mount( { header: find( '.app-header' ), footer: find( '.app-footer' ), panel: find( '.panel' ) } ),
+    element.innerHTML = RepoView.layout();
+    RepoView.element = element;
+    [ find( '.sidebar' ), find( '.content' ) ].forEach( RepoView.addToTop );
+    state.source = source;
+    state.tree = null;   // no files until the source lists them
+    RepoView.unmounts = [
+      Shell.mount( { header: find( '.app-header' ), footer: find( '.app-footer' ), panel: find( '.panel' ), notice: find( '.update-notice' ), where: find( '.repo-links' ) } ),
       Tree.mount( element ),
       Content.mount( find( '.file-view' ) ),
-      Update.mount( find( '.update-notice' ) ),
     ];
-    // The start panel goes inside content's own body, so the first message after it replaces it
-    // (drawn over the whole .file-view, it would wipe out content's header and body).
-    const { source, repo } = options.source ? options : await BrowserView.chooseSource( find( '.file-body' ) );
-    state.source = source;   // the view picks the source, so it owns state.source and state.tree
     Router.start( repo );
-    await BrowserView.loadTree();
+    await RepoView.loadTree();
   },
 
   unmount: () => {
-    BrowserView.unmounts.forEach( ( unmount ) => unmount() );
-    BrowserView.element.innerHTML = '';
-    BrowserView.element.classList.remove( 'browser-view', 'sidebar-hidden' );
+    RepoView.unmounts.forEach( ( unmount ) => unmount() );
+    RepoView.element.innerHTML = '';
+    RepoView.element.classList.remove( 'browser-view', 'sidebar-hidden' );
   },
 
-  // → { source, repo }. On file:// the start panel asks first (decision 32).
-  chooseSource: async ( element ) => {
-    // The one debug hook: src/index.html?source=mock. In the release build config.js is
-    // inlined, so no script tag points to it, and the hook is ignored.
-    const isSourcePage = Boolean( document.querySelector( 'script[src="core/config.js"]' ) );
-    if ( isSourcePage && new URLSearchParams( location.search ).get( 'source' ) === 'mock' ) {
-      await Loaders.loadLibrary( '../tests/mock-source.js' );
-      return { source: MockSource, repo: { owner: 'mock', repo: 'mock-repo', branch: '' } };
-    }
-    if ( location.protocol === 'file:' ) {
-      const choice = await Local.showStartPanel( element );
-      if ( choice.choice === 'local' ) {
-        return { source: choice.source, repo: ( await Local.readGitRepo( choice.source ) ) || { owner: '', repo: '', branch: '' } };
-      }
-      return { source: GitHub, repo: choice.repo || GitHub.detectRepo() };
-    }
-    return { source: GitHub, repo: GitHub.detectRepo() };
-  },
-
+  // Lists the files, then opens the file in the address, or the README.
   loadTree: async () => {
-    if ( state.source === GitHub && ! ( state.owner && state.repo ) ) {
-      Content.showMessage( 'No repository chosen. Set owner and repo in the config block, or add ?owner=…&repo=… to the address.' );
-      return;
-    }
     Content.showMessage( 'Loading files…' );
     try {
       state.tree = await state.source.listTree();
     } catch ( error ) {
-      Content.showMessage( error.message );
-      if ( error.needsToken ) { Shell.openPanel( 'token', error.message ); }
+      const wait = error.kind === 'rate-limit' ? ` ${ await AccountApi.hourlyWait() }` : '';
+      Content.showMessage( error.message + wait );
+      if ( error.needsToken ) { Shell.openPanel( 'token', error.message + wait ); }
       return;
     }
     Events.emit( 'tree-loaded', { tree: state.tree } );
@@ -2416,10 +2275,969 @@ const BrowserView = {
 
 };
 </script>
+<script>/* src/account/saved.js */
+// saved.js: copies of GitHub's answers, kept in this browser, so seeing an account again is quick and free.
+//
+//   gubgub:saved → { 'profile:nasa': { at: 1797454000000, data: { … } }, 'repos:nasa': { … } }
+
+const Saved = {
+
+  minute: 60 * 1000,
+  most: 60,   // about three copies for each of the newest 20 accounts
+
+  storage: () => window.localStorage,   // tests swap in a fake
+  now: () => Date.now(),                // tests set the clock
+  key: () => `${ CONFIG.storagePrefix }:saved`,
+
+  all: () => {
+    try { return JSON.parse( Saved.storage().getItem( Saved.key() ) ) || {}; } catch ( error ) { return {}; }
+  },
+
+  // → { at, data }, or null when there is no copy.
+  read: ( name ) => Saved.all()[ name.toLowerCase() ] || null,
+
+  // Keeps the newest copies. Storage can be full or blocked: then nothing is saved, and nothing breaks.
+  write: ( name, data ) => {
+    const copy = { at: Saved.now(), data };
+    const entries = Object.entries( { ...Saved.all(), [ name.toLowerCase() ]: copy } )
+      .sort( ( a, b ) => b[ 1 ].at - a[ 1 ].at ).slice( 0, Saved.most );
+    try { Saved.storage().setItem( Saved.key(), JSON.stringify( Object.fromEntries( entries ) ) ); } catch ( error ) { /* not saved */ }
+    return copy;
+  },
+
+  isOlderThan: ( copy, minutes ) => ! copy || Saved.now() - copy.at > minutes * Saved.minute,
+
+  // After the token changes: the copies may name private repos the next reader shouldn't see.
+  clear: () => {
+    try { Saved.storage().removeItem( Saved.key() ); } catch ( error ) { /* storage blocked: nothing was saved */ }
+  },
+
+};
+</script>
+<script>/* src/account/api.js */
+// api.js: what the Account page asks GitHub (SPEC.md §5).
+// Two limits apply without a token: 60 requests an hour, and a separate 10 searches a minute.
+
+const AccountApi = {
+
+  // Letters, digits, - and _ only, so a name can't add anything to a search.
+  isName: ( name ) => /^[\w-]+$/.test( name ),
+
+  messages: {
+    'not-found': 'GitHub has no account called "{name}", or it can\'t be searched.',
+    'search-limit': 'GitHub allows 10 searches a minute without a token, and they are used up. {wait}',
+    'rate-limit': 'GitHub\'s limit of 60 requests an hour without a token is used up. {wait}',
+    'token-limit': 'GitHub has had enough requests from this token for now. {wait}',
+    'bad-token': 'GitHub refused the saved token. Replace it or remove it.',
+  },
+
+  error: ( kind, blanks = {} ) => Object.assign(
+    new Error( AccountApi.messages[ kind ].replace( /\{(\w+)\}/g, ( blank, key ) => blanks[ key ] || '' ).trim() ),
+    { kind, needsToken: [ 'search-limit', 'rate-limit', 'bad-token' ].includes( kind ) } ),
+
+  // 'Try again in 12 minutes.' reset: when the limit starts afresh, in seconds, as GitHub gives it.
+  waitText: ( reset ) => {
+    if ( ! reset ) { return 'Try again in a while.'; }
+    const minutes = Math.max( 1, Math.ceil( ( reset * 1000 - Saved.now() ) / Saved.minute ) );
+    return `Try again in ${ minutes } minute${ minutes === 1 ? '' : 's' }.`;
+  },
+
+  // withToken: false asks as a stranger would, even when a token is saved.
+  get: async ( path, name, withToken = Boolean( GitHub.getToken() ) ) => {
+    const headers = withToken ? GitHub.headers() : { Accept: 'application/vnd.github+json' };
+    const response = await GitHub.request( `https://api.github.com${ path }`, { headers } );
+    if ( response.ok ) { return response.json(); }
+    if ( response.status === 401 ) { throw AccountApi.error( 'bad-token' ); }
+    if ( response.status === 403 || response.status === 429 ) {
+      const kind = withToken ? 'token-limit' : path.startsWith( '/search/' ) ? 'search-limit' : 'rate-limit';
+      throw AccountApi.error( kind, { wait: AccountApi.waitText( Number( response.headers.get( 'x-ratelimit-reset' ) ) ) } );
+    }
+    // A search for an unknown account gives 422, not 404.
+    if ( response.status === 404 || response.status === 422 ) { throw AccountApi.error( 'not-found', { name } ); }
+    throw new Error( `GitHub error ${ response.status }` );
+  },
+
+  // A token without the 'project' permission gets 'not found' even for public projects, which anyone can see without one.
+  projects: async ( name ) => {
+    const path = `/users/${ encodeURIComponent( name ) }/projectsV2?per_page=100`;
+    try { return await AccountApi.get( path, name ); } catch ( error ) {
+      if ( error.kind !== 'not-found' || ! GitHub.getToken() ) { throw error; }
+      return AccountApi.get( path, name, false );
+    }
+  },
+
+  // When the hourly limit starts afresh, for the Repo page. Asking this is free.
+  hourlyWait: async () => {
+    try { return AccountApi.waitText( ( await AccountApi.get( '/rate_limit' ) ).resources.core.reset ); } catch ( error ) { return ''; }
+  },
+
+  // Only what the page shows, so the saved copies stay small.
+  profile: async ( name ) => {
+    const user = await AccountApi.get( `/users/${ encodeURIComponent( name ) }`, name );
+    return { login: user.login, type: user.type, avatar: user.avatar_url, name: user.name, about: user.bio,
+      website: user.blog, location: user.location, repos: user.public_repos, followers: user.followers };
+  },
+
+};
+</script>
+<script>/* src/account/narrow.js */
+// narrow.js: the buttons above a list that narrow it, such as [Python 29] [C 25].
+// A type offers them with narrows: [ { label, of, tuckSingles } ]. of( item ) gives the item's values, e.g. [ 'Python' ].
+// tuckSingles: a value that only one item has goes behind '+12 more'.
+
+const Narrow = {
+
+  most: 8,   // buttons in a row, before '+12 more'
+
+  mount: ( list, element ) => {
+    Object.assign( list, { narrow: element, chosen: {}, opened: {} } );
+    element.addEventListener( 'click', ( event ) => {
+      const button = event.target.closest( 'button' );
+      if ( ! button ) { return; }
+      const { label, value } = button.dataset;
+      if ( value === undefined ) { list.opened[ label ] = ! list.opened[ label ]; }
+      else { list.chosen[ label ] = list.chosen[ label ] === value ? '' : value; }   // a second click undoes it
+      List.draw( list );
+      // The buttons were drawn again, so the keyboard goes back to the same one.
+      [ ...element.querySelectorAll( 'button' ) ].find( ( each ) => each.dataset.label === label && each.dataset.value === value )?.focus();
+    } );
+  },
+
+  // Does the item have every chosen value? except: a row to leave out of it.
+  passes: ( list, item, except ) => ( list.type.narrows || [] ).every( ( row ) => row === except || ! list.chosen[ row.label ] || row.of( item ).includes( list.chosen[ row.label ] ) ),
+
+  // [ [ 'Python', 29 ], [ 'C', 25 ] … ], counted among the items the other rows let through, so no button leads to nothing.
+  count: ( list, row, items ) => {
+    const counts = new Map( list.chosen[ row.label ] ? [ [ list.chosen[ row.label ], 0 ] ] : [] );
+    items.filter( ( item ) => Narrow.passes( list, item, row ) )
+      .forEach( ( item ) => row.of( item ).forEach( ( value ) => counts.set( value, ( counts.get( value ) || 0 ) + 1 ) ) );
+    return [ ...counts ].sort( ( a, b ) => b[ 1 ] - a[ 1 ] || a[ 0 ].localeCompare( b[ 0 ] ) );
+  },
+
+  rowHtml: ( list, row, items ) => {
+    const esc = Shell.escape;
+    const chosen = list.chosen[ row.label ];
+    const counts = Narrow.count( list, row, items );
+    // No row when it can't narrow anything: no values, or one that everything has.
+    if ( ! chosen && counts.every( ( [ , count ] ) => count === items.length ) ) { return ''; }
+    const shown = counts.filter( ( [ value, count ], i ) => list.opened[ row.label ] || value === chosen || ( i < Narrow.most && ! ( row.tuckSingles && count === 1 ) ) );
+    const hidden = counts.length - shown.length;
+    const buttons = shown.map( ( [ value, count ] ) => `<button type="button" data-label="${ row.label }" data-value="${ esc( value ) }" aria-pressed="${ value === chosen }">${ esc( value ) } <small>${ count }</small></button>` );
+    if ( hidden || list.opened[ row.label ] ) { buttons.push( `<button type="button" data-label="${ row.label }">${ hidden ? `+${ hidden } more` : 'fewer' }</button>` ); }
+    return `<p role="group" aria-label="${ row.label }"><span class="facts">${ row.label }</span> ${ buttons.join( ' ' ) }</p>`;
+  },
+
+  draw: ( list, items ) => {
+    const rows = ( list.type.narrows || [] ).map( ( row ) => Narrow.rowHtml( list, row, items ) ).join( '' );
+    const { length } = list.found.items;
+    const partly = rows && length < list.found.total ? `<p class="facts">Counted in the first ${ length } of ${ list.found.total }.</p>` : '';
+    list.narrow.innerHTML = rows + partly;
+  },
+
+};
+</script>
+<script>/* src/account/list.js */
+// list.js: one list on the Account page: filter, sort, saved copy, refresh, load more.
+// Activity and Collections each hold one. What is in it comes from its type (SPEC.md §7 "Types").
+
+const List = {
+
+  html: ( type ) => `
+    <div class="list-tools">
+      <h2>${ type.label }</h2>
+      <input class="list-filter" type="search" placeholder="Filter" aria-label="Filter ${ type.label.toLowerCase() }">
+      ${ type.sorts ? `<label>Sort <select class="list-sort">${ type.sorts.map( ( sort, i ) => `<option value="${ i }">${ sort.label }</option>` ).join( '' ) }</select></label>` : '' }
+      <span class="list-count"></span>
+    </div>
+    <p class="list-status message" role="status"></p>
+    <div class="narrow"></div>
+    <div class="list"></div>
+    <button type="button" class="list-more" hidden></button>
+    ${ type.note ? `<p class="facts">${ type.note }</p>` : '' }`,
+
+  // accountType: a function giving a promise of 'User' or 'Organization', for a type that needs it.
+  // onFound: called each time the list has something new to show.
+  mount: ( element, { type, owner, accountType, onFound = () => {} } ) => {
+    element.innerHTML = List.html( type );
+    const find = ( selector ) => element.querySelector( selector );
+    const list = { type, owner, accountType, onFound, found: null, error: null,
+      filter: find( '.list-filter' ), sort: find( '.list-sort' ), count: find( '.list-count' ),
+      status: find( '.list-status' ), body: find( '.list' ), more: find( '.list-more' ) };
+    Narrow.mount( list, find( '.narrow' ) );
+    list.filter.addEventListener( 'input', () => List.draw( list ) );
+    if ( list.sort ) { list.sort.addEventListener( 'change', () => List.draw( list ) ); }
+    list.more.addEventListener( 'click', () => List.loadMore( list ) );
+    list.status.addEventListener( 'click', ( event ) => { if ( event.target.closest( '.refresh' ) ) { List.load( list, true ); } } );
+    return list;
+  },
+
+  say: ( list, text, offerToken = false ) => {
+    list.status.innerHTML = `${ Shell.escape( text ) }${ offerToken ? ' <button type="button" class="open-token">⚙️ Add a token</button>' : '' }`;
+  },
+
+  savedName: ( list ) => `${ list.type.name }:${ list.owner }`,
+
+  // Shows the saved copy at once, and asks GitHub again when it is over 10 minutes old.
+  load: async ( list, refresh = false ) => {
+    const copy = Saved.read( List.savedName( list ) );
+    if ( copy ) { List.show( list, copy ); }
+    if ( ! refresh && ! Saved.isOlderThan( copy, 10 ) ) { return; }
+    List.say( list, copy ? 'Checking for changes…' : 'Loading…' );
+    list.error = null;
+    try {
+      List.show( list, Saved.write( List.savedName( list ), await list.type.load( list ) ) );
+    } catch ( error ) {
+      list.error = error;
+      List.say( list, copy ? `${ error.message } Showing the copy from ${ List.timeOf( copy.at ) }.` : error.message, error.needsToken );
+    }
+  },
+
+  show: ( list, { at, data } ) => {
+    list.found = data;
+    list.status.innerHTML = `As of ${ Shell.escape( List.timeOf( at ) ) } <button type="button" class="refresh">↻ Refresh</button>`;
+    List.draw( list );
+    list.onFound();
+  },
+
+  // The next 100, added to the saved copy.
+  loadMore: async ( list ) => {
+    list.more.disabled = true;
+    try {
+      const next = await list.type.load( list, Math.floor( list.found.items.length / 100 ) + 1 );
+      const data = { ...next, items: [ ...list.found.items, ...next.items ] };
+      List.show( list, Saved.write( List.savedName( list ), data ) );
+    } catch ( error ) {
+      List.say( list, error.message, error.needsToken );
+    }
+    list.more.disabled = false;
+  },
+
+  // Every word typed must be found somewhere in the item.
+  matches: ( text, typed ) => typed.toLowerCase().split( /\s+/ ).every( ( word ) => text.toLowerCase().includes( word ) ),
+
+  draw: ( list ) => {
+    const { type, found } = list;
+    if ( ! found ) { return; }
+    const added = type.adds?.( list.owner, found.items ) || [];
+    const items = [ ...found.items, ...added ].filter( ( item ) => ! type.hides?.( item ) );
+    const total = found.total - ( found.items.length - items.length );
+    Narrow.draw( list, items );
+    const shown = items.filter( ( item ) => Narrow.passes( list, item ) && List.matches( type.text( item ), list.filter.value.trim() ) );
+    if ( list.sort ) { shown.sort( type.sorts[ Number( list.sort.value ) ].compare ); }
+    const { length } = found.items;
+    list.body.innerHTML = shown.length ? type.draw( shown ) : `<p class="message">${ items.length ? 'Nothing matches the filter.' : found.none }</p>`;
+    const all = `${ total }${ found.maybeMore ? '+' : '' }`;
+    list.count.textContent = shown.length === total ? all : `${ shown.length } of ${ all }`;
+    list.more.hidden = length >= found.total && ! found.maybeMore;
+    list.more.textContent = found.maybeMore ? `Load more (${ length } so far)` : `Load more (${ length } of ${ found.total } so far)`;
+  },
+
+  // ── Dates, by this computer's calendar ──
+
+  timeOf: ( at ) => new Date( at ).toLocaleString( [], { month: 'short', day: 'numeric', hour: 'numeric', minute: '2-digit' } ),
+
+  // How many midnights ago: 0 is today, 1 is yesterday.
+  daysAgo: ( date, now = new Date( Saved.now() ) ) => {
+    const midnight = ( day ) => new Date( day.getFullYear(), day.getMonth(), day.getDate() );
+    return Math.max( 0, Math.round( ( midnight( now ) - midnight( new Date( date ) ) ) / ( 24 * 60 * Saved.minute ) ) );
+  },
+
+};
+</script>
+<script>/* src/account/orgs.js */
+// orgs.js: a Collections type: the organizations a person belongs to.
+// The parts of a type are listed in SPEC.md §7.
+
+const Orgs = {
+
+  name: 'orgs',
+  label: 'Organizations',
+  only: 'User',   // an organization doesn't belong to organizations
+  note: 'Memberships that this person keeps private may be missing.',
+
+  // This one counts against the 60 an hour, so it is asked for only when chosen.
+  load: async ( { owner } ) => {
+    const found = await AccountApi.get( `/users/${ encodeURIComponent( owner ) }/orgs?per_page=100`, owner );
+    const items = found.map( ( org ) => ( { login: org.login, avatar: org.avatar_url, about: org.description || '' } ) );
+    return { items, total: items.length, none: 'No public organizations.' };
+  },
+
+  // The owner can name the ones GitHub doesn't show. Their pictures don't count against any limit.
+  adds: ( owner, found ) => ( Settings.isHome( owner ) ? SETTINGS.organizations : [] )
+    .filter( ( name ) => AccountApi.isName( name ) && ! found.some( ( org ) => Settings.same( org.login, name ) ) )
+    .map( ( name ) => ( { login: name, avatar: `https://github.com/${ name }.png?size=100`, about: '' } ) ),
+
+  text: ( org ) => `${ org.login } ${ org.about }`,
+
+  draw: ( orgs ) => `<ul>${ orgs.sort( ( a, b ) => a.login.localeCompare( b.login ) ).map( ( org ) => `<li class="item org">
+    <img class="avatar" src="${ Shell.escape( org.avatar ) }" alt="">
+    <div><a class="item-name" href="${ Shell.escape( Shell.pageUrl( org.login ) ) }">${ Shell.escape( org.login ) }</a>
+      ${ org.about ? `<p>${ Shell.escape( org.about ) }</p>` : '' }</div>
+  </li>` ).join( '' ) }</ul>`,
+
+};
+</script>
+<script>/* src/account/people.js */
+// people.js: a Collections type: the people in an organization. Each is drawn like an organization (orgs.js).
+
+const People = {
+
+  ...Orgs,
+  adds: undefined,   // the setting is for organizations
+  name: 'people',
+  label: 'People',
+  only: 'Organization',
+  note: 'Only the members GitHub shows. People can keep a membership private.',
+
+  // This one counts against the 60 an hour, so it is asked for only when chosen.
+  // GitHub doesn't say how many there are: a full page means there may be more.
+  load: async ( { owner }, page = 1 ) => {
+    const found = await AccountApi.get( `/orgs/${ encodeURIComponent( owner ) }/members?per_page=100&page=${ page }`, owner );
+    const items = found.map( ( person ) => ( { login: person.login, avatar: person.avatar_url, about: '' } ) );
+    return { items, total: ( page - 1 ) * 100 + items.length, maybeMore: items.length === 100, none: 'No public members.' };
+  },
+
+};
+</script>
+<script>/* src/account/repos.js */
+// repos.js: a Collections type: the account's repos. The parts of a type are listed in SPEC.md §7.
+
+const Repos = {
+
+  name: 'repos',
+  label: 'Repos',
+
+  // Repo search doesn't count against the 60 an hour, and with a token it includes private repos.
+  // fork:true means "forks as well".
+  load: async ( { owner }, page = 1 ) => {
+    const query = `q=user:${ encodeURIComponent( owner ) }+fork:true&sort=updated&per_page=100&page=${ page }`;
+    const found = await AccountApi.get( `/search/repositories?${ query }`, owner );
+    const items = found.items.map( ( repo ) => ( {
+      owner: repo.owner.login, type: repo.owner.type, avatar: repo.owner.avatar_url,
+      name: repo.name, branch: repo.default_branch, about: repo.description || '', language: repo.language || '', topics: repo.topics || [],
+      stars: repo.stargazers_count, pushed: repo.pushed_at || '', fork: repo.fork, archived: repo.archived, private: repo.private,
+    } ) );
+    return { items, total: Math.min( found.total_count, 1000 ), none: 'No public repos.' };   // a search stops at 1,000
+  },
+
+  // ── The owner's settings apply to their own repos only ──
+
+  hides: ( repo ) => Settings.isHome( repo.owner ) && Settings.position( SETTINGS.hiddenRepos, repo.name ) !== -1,
+  isFeatured: ( repo ) => Settings.isHome( repo.owner ) && Settings.position( SETTINGS.featured, repo.name ) !== -1,
+
+  // Featured repos first, in the owner's order, then the last pushed.
+  rank: ( repo ) => ( Repos.isFeatured( repo ) ? Settings.position( SETTINGS.featured, repo.name ) : SETTINGS.featured.length ),
+
+  sorts: [
+    { label: 'Last push', compare: ( a, b ) => Repos.rank( a ) - Repos.rank( b ) || b.pushed.localeCompare( a.pushed ) },
+    { label: 'Name', compare: ( a, b ) => a.name.localeCompare( b.name ) },
+    { label: 'Stars', compare: ( a, b ) => b.stars - a.stars || a.name.localeCompare( b.name ) },
+  ],
+
+  // A copy saved before topics were kept has none.
+  narrows: [
+    { label: 'Languages', of: ( repo ) => [ repo.language ].filter( Boolean ) },
+    { label: 'Topics', of: ( repo ) => repo.topics || [], tuckSingles: true },
+  ],
+
+  text: ( repo ) => `${ repo.name } ${ repo.about } ${ repo.language } ${ ( repo.topics || [] ).join( ' ' ) }`,
+
+  // 'today', 'yesterday', '5 days ago', '3 months ago', '2 years ago'.
+  ago: ( date, now ) => {
+    if ( ! date ) { return 'never pushed'; }
+    const days = List.daysAgo( date, now );
+    if ( days < 2 ) { return days === 0 ? 'today' : 'yesterday'; }
+    if ( days < 60 ) { return `${ days } days ago`; }
+    return days < 730 ? `${ Math.floor( days / 30.4 ) } months ago` : `${ Math.floor( days / 365 ) } years ago`;
+  },
+
+  draw: ( repos ) => `<ul>${ repos.map( Repos.row ).join( '' ) }</ul>`,
+
+  // The link names the branch, which saves a request when the repo opens. A plain click shows the README first (preview.js).
+  row: ( repo ) => {
+    const esc = Shell.escape;
+    const marks = [ Repos.isFeatured( repo ) && 'featured', repo.private && '🔒 private', repo.fork && 'fork', repo.archived && 'archived' ].filter( Boolean );
+    const facts = [ esc( repo.language ), repo.stars ? `★ ${ repo.stars.toLocaleString() }` : '',
+      `<time datetime="${ esc( repo.pushed ) }" title="${ esc( repo.pushed ) }">${ Repos.ago( repo.pushed ) }</time>` ];
+    const fullName = `${ repo.owner }/${ repo.name }`;
+    return `<li class="item">
+      <a class="item-name" data-repo="${ esc( fullName ) }"${ repo.private ? ' data-private' : '' }${ fullName === Preview.shown ? ' aria-current' : '' } href="${ esc( Shell.pageUrl( repo.owner, repo.name, repo.branch ) ) }">${ esc( repo.name ) }</a>
+      ${ marks.map( ( mark ) => `<span class="mark">${ mark }</span>` ).join( ' ' ) }
+      <span class="facts">${ facts.filter( Boolean ).join( ' · ' ) }</span>
+      ${ repo.about ? `<p>${ esc( repo.about ) }</p>` : '' }
+    </li>`;
+  },
+
+};
+</script>
+<script>/* src/account/projects.js */
+// projects.js: a Collections type: the account's GitHub projects (its planning boards). Each opens on GitHub.
+
+const Projects = {
+
+  name: 'projects',
+  label: 'Projects',
+  note: 'The newest 100 at most.',
+
+  // One request, against the 60 an hour, so it is asked for only when chosen. It works for organizations too.
+  load: async ( { owner } ) => {
+    const found = await AccountApi.projects( owner );
+    const items = found.map( ( project ) => ( {
+      title: project.title, number: project.number, updated: project.updated_at, closed: project.state === 'closed',
+      owner: project.owner.login, type: project.owner.type,
+      about: ( project.short_description || project.description || '' ).split( /\r?\n/ )[ 0 ].slice( 0, 200 ),
+    } ) );
+    return { items, total: items.length, none: 'No public projects.' };
+  },
+
+  sorts: [
+    { label: 'Last update', compare: ( a, b ) => b.updated.localeCompare( a.updated ) },
+    { label: 'Name', compare: ( a, b ) => a.title.localeCompare( b.title ) },
+  ],
+
+  text: ( project ) => `${ project.title } ${ project.about }`,
+
+  url: ( { owner, type, number } ) => `https://github.com/${ type === 'Organization' ? 'orgs' : 'users' }/${ encodeURIComponent( owner ) }/projects/${ number }`,
+
+  draw: ( projects ) => `<ul>${ projects.map( ( project ) => `<li class="item">
+    <a class="item-name" href="${ Shell.escape( Projects.url( project ) ) }">${ Shell.escape( project.title ) }</a>
+    ${ project.closed ? '<span class="mark">closed</span>' : '' }
+    <span class="facts">${ Repos.ago( project.updated ) }</span>
+    ${ project.about ? `<p>${ Shell.escape( project.about ) }</p>` : '' }
+  </li>` ).join( '' ) }</ul>`,
+
+};
+</script>
+<script>/* src/account/packages.js */
+// packages.js: a button that leads to the account's packages on GitHub.
+// GitHub won't list them without a token, so there is no list here: only a link.
+
+const Packages = {
+
+  name: 'packages',
+  label: 'Packages ↗',
+
+  link: ( owner, accountType ) => ( accountType === 'Organization'
+    ? `https://github.com/orgs/${ encodeURIComponent( owner ) }/packages`
+    : `https://github.com/${ encodeURIComponent( owner ) }?tab=packages` ),
+
+};
+</script>
+<script>/* src/account/commits.js */
+// commits.js: an Activity type: the account's latest 100 commits, by day and then by repo.
+// The parts of a type are listed in SPEC.md §7.
+
+const Commits = {
+
+  name: 'commits',
+  label: 'Commits',
+  note: 'Not shown: commits outside a repo\'s default branch, and commits made with an email address GitHub can\'t match to an account.',
+
+  // A person's commits are found by author, in anyone's repos. An organization's are found
+  // by its repos, and GitHub insists on a date with that, so it is the last 30 days.
+  query: ( owner, accountType ) => {
+    if ( accountType !== 'Organization' ) { return `author:${ owner }`; }
+    return `org:${ owner }+committer-date:>${ new Date( Saved.now() - 30 * 24 * 60 * Saved.minute ).toISOString().slice( 0, 10 ) }`;
+  },
+
+  load: async ( { owner, accountType } ) => {
+    const kind = await accountType();
+    const found = await AccountApi.get( `/search/commits?q=${ Commits.query( owner, kind ) }&sort=committer-date&order=desc&per_page=100`, owner );
+    const items = found.items.map( ( { sha, commit, author, repository } ) => {
+      const by = author ? author.login : commit.author.name;
+      return { sha, repo: repository.full_name, private: repository.private, date: commit.committer.date,
+        message: commit.message.split( '\n' )[ 0 ].slice( 0, 200 ), by: by.toLowerCase() === owner.toLowerCase() ? '' : by };
+    } );
+    // Older commits are for later, so these are all there is to load.
+    return { items, total: items.length, none: kind === 'Organization' ? 'No public commits in the last 30 days.' : 'No public commits found.' };
+  },
+
+  text: ( commit ) => `${ commit.repo } ${ commit.message } ${ commit.by }`,
+
+  // [ a, b, … ] → Map( key → [ items ] ), keeping the order they come in.
+  groupBy: ( items, keyOf ) => {
+    const groups = new Map();
+    items.forEach( ( item ) => groups.set( keyOf( item ), [ ...( groups.get( keyOf( item ) ) || [] ), item ] ) );
+    return groups;
+  },
+
+  dayLabel: ( date ) => {
+    const days = List.daysAgo( date );
+    const thisYear = new Date( date ).getFullYear() === new Date( Saved.now() ).getFullYear();
+    const full = new Date( date ).toLocaleDateString( [], { weekday: 'long', month: 'long', day: 'numeric', ...( thisYear ? {} : { year: 'numeric' } ) } );
+    return days === 0 ? 'Today' : days === 1 ? 'Yesterday' : full;
+  },
+
+  draw: ( commits ) => [ ...Commits.groupBy( commits, ( commit ) => Commits.dayLabel( commit.date ) ) ].map( ( [ day, ofDay ] ) => `
+    <h3>${ Shell.escape( day ) }</h3>
+    ${ [ ...Commits.groupBy( ofDay, ( commit ) => commit.repo ) ].map( ( [ repo, ofRepo ] ) => Commits.repoHtml( repo, ofRepo ) ).join( '' ) }` ).join( '' ),
+
+  // Commits in a row with the same message and person → one group: [ [ newest, …, oldest ], … ].
+  foldRepeats: ( commits ) => commits.reduce( ( groups, commit ) => {
+    const last = groups[ groups.length - 1 ];
+    if ( last && last[ 0 ].message === commit.message && last[ 0 ].by === commit.by ) { last.push( commit ); } else { groups.push( [ commit ] ); }
+    return groups;
+  }, [] ),
+
+  // One line for a group: the message links to its newest commit. '× 10 · 6:45 PM – 7:22 PM'
+  lineHtml: ( fullName, group ) => {
+    const esc = Shell.escape;
+    const time = ( { date } ) => new Date( date ).toLocaleTimeString( [], { hour: 'numeric', minute: '2-digit' } );
+    const newest = group[ 0 ];
+    const times = [ ...new Set( [ time( group[ group.length - 1 ] ), time( newest ) ] ) ].join( ' – ' );
+    const facts = [ group.length > 1 ? `× ${ group.length }` : '', esc( newest.by ), times ].filter( Boolean ).join( ' · ' );
+    return `<li><a href="https://github.com/${ esc( Router.encodePath( fullName ) ) }/commit/${ esc( newest.sha ) }">${ esc( newest.message.trim() || '(no message)' ) }</a>
+      <span class="facts">${ facts }</span></li>`;
+  },
+
+  // HEAD is the default branch, whatever its name: naming it saves a request when the repo opens.
+  repoHtml: ( fullName, commits ) => {
+    const esc = Shell.escape;
+    const [ owner, repo ] = fullName.split( '/' );
+    return `<div class="item">
+      <a class="item-name" href="${ esc( Shell.pageUrl( owner, repo, 'HEAD' ) ) }">${ esc( fullName ) }</a>
+      ${ commits[ 0 ].private ? '<span class="mark">🔒 private</span>' : '' }
+      <ul class="commits">${ Commits.foldRepeats( commits ).map( ( group ) => Commits.lineHtml( fullName, group ) ).join( '' ) }</ul>
+    </div>`;
+  },
+
+};
+</script>
+<script>/* src/account/readme.js */
+// readme.js: draws a repo's README on the Account page, for the welcome and the preview.
+
+const Readme = {
+
+  names: [ 'README.md', 'readme.md', 'README.rst' ],   // tried in this order
+
+  // Reads one repo's files from GitHub's raw site, which doesn't count against any limit.
+  // A private repo needs the token, so it goes through the API. TooToo's own source can't be used:
+  // it reads the repo that is open, and here none is.
+  source: ( owner, repo, isPrivate = false ) => {
+    const rawUrl = ( path ) => `https://raw.githubusercontent.com/${ Router.encodePath( `${ owner }/${ repo }/HEAD/${ path }` ) }`;
+    const apiUrl = ( path ) => `https://api.github.com/repos/${ Router.encodePath( `${ owner }/${ repo }/contents/${ path }` ) }`;
+    const read = async ( path ) => {
+      const response = await ( isPrivate
+        ? GitHub.request( apiUrl( path ), { headers: { ...GitHub.headers(), Accept: 'application/vnd.github.raw+json' } } )
+        : GitHub.request( rawUrl( path ) ) );
+      if ( ! response.ok ) { throw new Error( `Not found: ${ path }` ); }
+      return response;
+    };
+    const readBlob = async ( path ) => ( await read( path ) ).blob();
+    return { name: 'github', readBlob, readText: async ( path ) => ( await read( path ) ).text(),
+      fileUrl: async ( path ) => ( isPrivate ? URL.createObjectURL( await readBlob( path ) ) : rawUrl( path ) ) };
+  },
+
+  // Draws the README into the element. False when there is none.
+  draw: async ( element, { owner, name, private: isPrivate, paths = Readme.names } ) => {
+    const source = Readme.source( owner, name, isPrivate );
+    for ( const path of paths ) {
+      try {
+        await ( path.endsWith( '.md' ) ? MarkdownLoader : TextLoader ).render( { path, name: path, source }, element );
+        element.querySelectorAll( 'a[href]' ).forEach( ( link ) => Readme.fixLink( link, element, path, Shell.pageUrl( owner, name, 'HEAD' ) ) );
+        return true;
+      } catch ( error ) { /* try the next name */ }
+    }
+    return false;
+  },
+
+  // A link to a file opens it on the Repo page. A link to a heading scrolls to it.
+  fixLink: ( link, element, readme, repoUrl ) => {
+    const href = link.getAttribute( 'href' );
+    if ( Loaders.isExternal( href ) ) { return; }
+    const [ path, heading = '' ] = ( href.startsWith( `#${ readme }#` ) ? href.slice( readme.length + 1 ) : href ).split( '#' );
+    if ( path ) {
+      link.href = Router.build( { ...Router.parse( repoUrl ), path: Loaders.resolvePath( readme, path.split( '?' )[ 0 ] ), heading: Router.decode( heading ) }, repoUrl );
+    } else {
+      link.addEventListener( 'click', ( event ) => {
+        event.preventDefault();
+        element.querySelector( `#${ CSS.escape( Router.decode( heading ) ) }` )?.scrollIntoView();
+      } );
+    }
+  },
+
+};
+</script>
+<script>/* src/account/welcome.js */
+// welcome.js: an Activity type: the README of the account's home repo, name.github.io.
+// Without one, it is the README that GitHub shows on the account's own page.
+// It is a page, not a list, so it has show() instead of the parts List uses (SPEC.md §7).
+
+const Welcome = {
+
+  name: 'welcome',
+  label: 'Welcome',
+
+  homeRepo: ( owner ) => ( Settings.isHome( owner ) ? SETTINGS.repo : `${ owner }.github.io` ),
+
+  // GitHub keeps it in a repo called '.github' for an organization, and in one named after the person.
+  profileReadme: ( owner, accountType ) => ( accountType === 'Organization'
+    ? { owner, name: '.github', paths: [ 'profile/README.md' ] } : { owner, name: owner } ),
+
+  // False when there is no README. accountType: a function giving a promise of 'User' or 'Organization'.
+  show: async ( element, owner, accountType ) => {
+    element.innerHTML = '<p class="message">Loading…</p>';
+    if ( await Readme.draw( element, { owner, name: Welcome.homeRepo( owner ) } ) ) { return true; }
+    try {
+      return await Readme.draw( element, Welcome.profileReadme( owner, await accountType() ) );
+    } catch ( error ) { return false; }   // an unknown account: the lists say so
+  },
+
+};
+</script>
+<script>/* src/account/columns.js */
+// columns.js: the bar between the two panels of the Account page. Drag it to resize them, as in TooToo.
+
+const Columns = {
+
+  isNarrow: () => window.matchMedia( '(max-width: 800px)' ).matches,   // one panel above the other: no bar
+
+  mount: ( columns ) => {
+    const setWidth = ( width ) => columns.style.setProperty( '--list-width', width );
+    const bar = columns.querySelector( '.resizer' );
+    if ( Shell.load( 'listWidth' ) ) { setWidth( Shell.load( 'listWidth' ) ); }
+    const move = ( event ) => {
+      const { left, width } = columns.getBoundingClientRect();
+      setWidth( `${ Math.round( Math.min( 85, Math.max( 15, 100 * ( event.clientX - left ) / width ) ) * 10 ) / 10 }%` );
+    };
+    bar.addEventListener( 'pointerdown', ( event ) => {
+      event.preventDefault();
+      bar.setPointerCapture( event.pointerId );
+      bar.addEventListener( 'pointermove', move );
+    } );
+    bar.addEventListener( 'lostpointercapture', () => {
+      bar.removeEventListener( 'pointermove', move );
+      Shell.save( 'listWidth', columns.style.getPropertyValue( '--list-width' ) );
+    } );
+  },
+
+};
+</script>
+<script>/* src/account/preview.js */
+// preview.js: a click on a repo in the list shows its README in the panel beside it,
+// so many repos can be looked through quickly. ↑ and ↓ go to the repo above or below.
+
+const Preview = {
+
+  shown: '',    // 'owner/name' of the repo on show
+  ticket: 0,    // counts clicks, so a slow README can't replace a newer one
+
+  mount: ( page ) => {
+    Preview.shown = '';
+    const list = page.element.querySelector( '.collections' );
+    list.addEventListener( 'click', ( event ) => Preview.onClick( page, event ) );
+    list.addEventListener( 'keydown', ( event ) => Preview.onKey( page, event ) );
+  },
+
+  // A Ctrl, Shift or middle click still opens the repo in a new tab or window.
+  onClick: ( page, event ) => {
+    const link = event.target.closest( '[data-repo]' );
+    if ( ! link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ) { return; }
+    event.preventDefault();
+    Preview.show( page, link );
+  },
+
+  // Holding an arrow key down moves fast, so the README waits until it rests.
+  onKey: ( page, event ) => {
+    const step = { ArrowDown: 1, ArrowUp: -1 }[ event.key ];
+    if ( ! step || ! event.target.matches( '[data-repo]' ) ) { return; }
+    event.preventDefault();
+    const links = [ ...page.element.querySelectorAll( '[data-repo]' ) ];
+    const next = links[ links.indexOf( event.target ) + step ];
+    if ( ! next ) { return; }
+    next.focus();
+    clearTimeout( Preview.timer );
+    Preview.timer = setTimeout( () => Preview.show( page, next ), 150 );
+  },
+
+  show: async ( page, link ) => {
+    const esc = Shell.escape;
+    const [ owner, name ] = link.dataset.repo.split( '/' );
+    Preview.ticket += 1;
+    const ticket = Preview.ticket;
+    Preview.shown = link.dataset.repo;
+    page.element.querySelectorAll( '[data-repo]' ).forEach( ( each ) => each.toggleAttribute( 'aria-current', each === link ) );
+    const body = document.createElement( 'div' );   // drawn off the page, then put in
+    const found = await Readme.draw( body, { owner, name, private: 'private' in link.dataset } );
+    if ( ticket !== Preview.ticket ) { return; }
+    if ( ! found ) { body.innerHTML = '<p class="message">This repo has no README.</p>'; }
+    // A new pane, so a welcome or commits still on their way can't land on top.
+    const pane = document.createElement( 'section' );
+    pane.className = 'pane';
+    pane.innerHTML = `<div class="list-tools"><h2>${ esc( name ) }</h2>
+      <a class="button primary" href="${ esc( link.href ) }">Open all files</a>
+      <a class="button" href="https://github.com/${ esc( Router.encodePath( link.dataset.repo ) ) }">On GitHub</a></div>`;
+    pane.append( body );
+    const panel = page.element.querySelector( '.activity' );
+    panel.querySelector( '.pane' ).replaceWith( pane );
+    panel.querySelectorAll( '.types [aria-current]' ).forEach( ( each ) => each.removeAttribute( 'aria-current' ) );
+    panel.scrollTop = 0;
+    if ( Columns.isNarrow() ) { panel.scrollIntoView(); }
+  },
+
+};
+</script>
+<script>/* src/account/name-box.js */
+// name-box.js: "show me someone else": a box for a GitHub name, with a drop-down list of recent accounts.
+
+const NameBox = {
+
+  html: () => `
+    <form class="name-form">
+      <label for="name-input">Show me</label>
+      <span class="name-box">
+        <input id="name-input" list="recent-accounts" autocomplete="off" autocapitalize="none" spellcheck="false" placeholder="anyone on GitHub, e.g. mrdoob">
+        <button type="button" class="name-clear" title="Delete this entry" aria-label="Delete this entry" hidden>✕</button>
+      </span>
+      <button class="primary">Go</button>
+      <datalist id="recent-accounts">${ NameBox.recent().map( ( name ) => `<option value="${ Shell.escape( name ) }"></option>` ).join( '' ) }</datalist>
+      <p class="name-message" role="alert"></p>
+    </form>`,
+
+  mount: ( element ) => {
+    element.innerHTML = NameBox.html();
+    const find = ( selector ) => element.querySelector( selector );
+    const box = { input: find( '#name-input' ), clear: find( '.name-clear' ), message: find( '.name-message' ) };
+    box.input.addEventListener( 'input', () => { box.clear.hidden = ! box.input.value; } );
+    box.clear.addEventListener( 'click', () => NameBox.clearName( box ) );
+    find( 'form' ).addEventListener( 'submit', ( event ) => { event.preventDefault(); NameBox.open( box ); } );
+  },
+
+  go: ( url ) => { location.href = url; },   // tests swap this
+
+  // The browser lists only the recent names that match the box, so an empty box shows them all.
+  clearName: ( { input, clear } ) => {
+    input.value = '';
+    clear.hidden = true;
+    input.focus();
+    try { input.showPicker(); } catch ( error ) { /* an older browser: the list opens on a click or ↓ */ }
+  },
+
+  // 'nasa', '@nasa', 'nasa/fprime' or 'https://github.com/nasa/fprime' → { owner, repo }.
+  parseName: ( text ) => {
+    const [ owner = '', repo = '' ] = text.trim().replace( /^(https?:\/\/)?(www\.)?github\.com\//i, '' ).replace( /^@/, '' ).split( /[/?#]/ );
+    return { owner, repo };
+  },
+
+  open: ( { input, message } ) => {
+    const { owner, repo } = NameBox.parseName( input.value );
+    if ( AccountApi.isName( owner ) ) { NameBox.go( Shell.pageUrl( owner, repo ) ); return; }
+    message.textContent = owner ? `"${ owner }" can't be a GitHub name: they have only letters, digits and hyphens.` : 'Type a name first.';
+  },
+
+  // ── Recent accounts: the last 10 that opened, newest first ──
+
+  recent: () => Shell.load( 'recent' ) || [],
+  remember: ( login ) => {
+    const others = NameBox.recent().filter( ( name ) => name.toLowerCase() !== login.toLowerCase() );
+    Shell.save( 'recent', [ login, ...others ].slice( 0, 10 ) );
+  },
+
+};
+</script>
+<script>/* src/account/view.js */
+// view.js: the Account page: who this is, what they have (Collections), and what
+// they have been doing (Activity). It knows nothing about any one type: see SPEC.md §7 "Types".
+
+const AccountView = {
+
+  // On the page, and within each list, big comes before small: organizations or people, repos, gists, then commits, issues.
+  collections: [ Orgs, People, Repos, Projects, Packages ],   // add a type of thing that exists here
+  activity: [ Welcome, Commits ],   // add a type of thing that happened here
+
+  // A side's types. The 'show' setting can choose and order them; a side it doesn't mention keeps all of its own.
+  typesOf: ( side ) => {
+    const chosen = SETTINGS.show.map( ( name ) => AccountView[ side ].find( ( type ) => type.name === name ) ).filter( Boolean );
+    return chosen.length ? chosen : AccountView[ side ];
+  },
+
+  // The ones that can show here: not those that only link to GitHub.
+  pagesOf: ( side ) => AccountView.typesOf( side ).filter( ( type ) => ! type.link ),
+
+  // What a side shows when the address doesn't say. Repos, because organizations and people cost a request.
+  startOf: ( side ) => AccountView.pagesOf( side ).find( ( type ) => type === Repos ) || AccountView.pagesOf( side )[ 0 ] || Repos,
+
+  // show: the names in the address, one for each side that isn't at its start, e.g. 'orgs commits'.
+  typeFor: ( side, show ) => AccountView.pagesOf( side ).find( ( type ) => ( show || '' ).split( ' ' ).includes( type.name ) ) || AccountView.startOf( side ),
+
+  layout: () => `
+    <header class="app-header"></header>
+    <main class="account">
+      <section class="update-notice" hidden></section>
+      <section class="profile"></section>
+      <nav class="jump" aria-label="On this page">
+        <button type="button" data-jump="collections">Collections</button>
+        <button type="button" data-jump="activity">Activity</button>
+      </nav>
+      <div class="columns">
+        <div class="collections"><nav class="types" aria-label="Collections"></nav><section class="pane"></section></div>
+        <div class="resizer" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
+        <div class="activity"><nav class="types" aria-label="Activity"></nav><section class="pane"></section></div>
+      </div>
+    </main>
+    <footer class="app-footer"></footer>
+    <section class="panel" role="dialog" aria-label="About and the GitHub token" hidden></section>`,
+
+  // Draws the saved copies at once, then asks GitHub for what is missing or old.
+  mount: async ( element, { owner = Settings.pageFor().owner, show = new URLSearchParams( location.search ).get( 'show' ) } = {} ) => {
+    const find = ( selector ) => element.querySelector( selector );
+    element.classList.add( 'account-view' );
+    element.innerHTML = AccountView.layout();
+    const page = { owner, element, box: find( '.profile' ), profile: null, profileError: null };
+    AccountView.page = page;
+    AccountView.unmountShell = Shell.mount( { header: find( '.app-header' ), footer: find( '.app-footer' ), panel: find( '.panel' ), notice: find( '.update-notice' ) } );
+    Router.setRepo( { owner } );
+
+    find( '.jump' ).addEventListener( 'click', ( event ) => {
+      if ( event.target.dataset.jump ) { find( `.${ event.target.dataset.jump }` ).scrollIntoView( { behavior: 'smooth' } ); }
+    } );
+    document.addEventListener( 'keydown', AccountView.onKey );
+    if ( ! AccountApi.isName( owner ) ) {
+      find( '.columns' ).innerHTML = `<p class="message">${ Shell.escape( AccountApi.error( 'not-found', { name: owner } ).message ) }</p>`;
+      return;
+    }
+    page.collections = List.mount( find( '.collections .pane' ), { owner, type: AccountView.typeFor( 'collections', show ), onFound: () => AccountView.drawProfile( page ) } );
+    page.activity = { type: AccountView.typeFor( 'activity', show ) };
+    Columns.mount( find( '.columns' ) );
+    Preview.mount( page );
+    page.profileLoaded = AccountView.loadProfile( page );
+    page.collectionsLoaded = List.load( page.collections );
+    await Promise.all( [ page.profileLoaded, page.collectionsLoaded, AccountView.openActivity( page ) ] );
+    if ( AccountView.who( page ).type ) { NameBox.remember( AccountView.who( page ).login ); }
+  },
+
+  // The welcome is a page, the other types are lists. Without a README there is no welcome, and the next type takes its place.
+  openActivity: async ( page ) => {
+    const accountType = () => AccountView.accountType( page );
+    const pane = page.element.querySelector( '.activity .pane' );
+    if ( page.activity.type === Welcome ) {
+      if ( await Welcome.show( pane, page.owner, accountType ) ) { return; }
+      page.noWelcome = true;
+      page.activity.type = AccountView.typesOf( 'activity' ).find( ( type ) => type !== Welcome ) || Commits;
+    }
+    page.activity = List.mount( pane, { owner: page.owner, type: page.activity.type, accountType } );
+    AccountView.drawProfile( page );   // the type buttons depend on whether there is a welcome
+    await List.load( page.activity );
+  },
+
+  unmount: () => {
+    const { element } = AccountView.page;
+    AccountView.unmountShell();
+    document.removeEventListener( 'keydown', AccountView.onKey );
+    element.innerHTML = '';
+    element.classList.remove( 'account-view' );
+  },
+
+  // '/' goes to the Collections filter box, as it does to the files on the Repo page.
+  onKey: ( event ) => {
+    if ( event.key !== '/' || event.target.closest?.( 'input, textarea, select' ) || ! AccountView.page.collections ) { return; }
+    event.preventDefault();
+    AccountView.page.collections.filter.focus();
+  },
+
+  // ── Who this is ──
+
+  // The repos known so far, here or in the saved copy.
+  reposOf: ( page ) => ( ( page.collections.type === Repos ? page.collections.found : ( Saved.read( `repos:${ page.owner }` ) || {} ).data ) || { items: [] } ).items,
+
+  // What is known so far: the profile, else what the first repo (here or in the saved copy) says about its owner.
+  who: ( page ) => {
+    const first = AccountView.reposOf( page )[ 0 ];
+    return page.profile || ( first ? { login: first.owner, type: first.type, avatar: first.avatar } : { login: page.owner } );
+  },
+
+  // 'User' or 'Organization', as soon as the profile or the repo list tells.
+  accountType: async ( page ) => {
+    const typeAfter = async ( loaded ) => {
+      await loaded;
+      return AccountView.who( page ).type || Promise.reject( new Error( 'not known from this one' ) );
+    };
+    try {
+      return await Promise.any( [ typeAfter( page.profileLoaded ), typeAfter( page.collectionsLoaded ) ] );
+    } catch ( error ) {
+      throw page.collections.error || page.profileError || AccountApi.error( 'not-found', { name: page.owner } );
+    }
+  },
+
+  // The profile is kept for a day. Without it, the header makes do with what the repo list knows.
+  loadProfile: async ( page ) => {
+    const name = `profile:${ page.owner }`;
+    const copy = Saved.read( name );
+    page.profile = copy && copy.data;
+    AccountView.drawProfile( page );
+    if ( ! Saved.isOlderThan( copy, 24 * 60 ) ) { return; }
+    try {
+      page.profile = Saved.write( name, await AccountApi.profile( page.owner ) ).data;
+    } catch ( error ) {
+      page.profileError = error;
+    }
+    AccountView.drawProfile( page );
+  },
+
+  // The row of type buttons: ordinary links, so each choice has an address. None until a side has two types to offer.
+  drawTypes: ( page, side ) => {
+    const kind = AccountView.who( page ).type;
+    const types = AccountView.typesOf( side ).filter( ( type ) => ( ! type.only || type.only === kind ) && ! ( type === Welcome && page.noWelcome ) );
+    // Choosing on one side leaves the other side as it is.
+    const link = ( type ) => {
+      if ( type.link ) { return `<a class="button" href="${ Shell.escape( type.link( page.owner, kind ) ) }" title="On GitHub">${ type.label }</a>`; }
+      const url = new URL( Shell.pageUrl( page.owner ) );
+      const show = [ 'collections', 'activity' ].map( ( each ) => [ each, each === side ? type : page[ each ].type ] )
+        .filter( ( [ each, shown ] ) => shown !== AccountView.startOf( each ) && ! ( each === 'activity' && page.noWelcome ) ).map( ( [ , shown ] ) => shown.name );
+      if ( show.length ) { url.searchParams.set( 'show', show.join( ' ' ) ); }
+      return `<a class="button" href="${ Shell.escape( url.href ) }"${ type === page[ side ].type && ! ( side === 'activity' && Preview.shown ) ? ' aria-current="page"' : '' }>${ type.label }</a>`;
+    };
+    page.element.querySelector( `.${ side } .types` ).innerHTML = types.length > 1 ? types.map( link ).join( ' ' ) : '';
+  },
+
+  // Only web addresses become links. 'example.com' gets https://.
+  websiteUrl: ( website ) => {
+    const url = /^https?:\/\//i.test( website ) ? website : `https://${ website }`;
+    return website && URL.canParse( url ) ? url : '';
+  },
+
+  // The account's website, else its Pages address when it has a home repo, else ''.
+  siteOf: ( page, who ) => AccountView.websiteUrl( who.website || '' )
+    || ( AccountView.reposOf( page ).some( ( repo ) => Settings.same( repo.name, `${ who.login }.github.io` ) ) ? `https://${ who.login }.github.io/` : '' ),
+
+  // The profile introduces a guest: the picture leads to their GitHub page, and the name to their site.
+  // The owner has the header instead.
+  drawProfile: ( page ) => {
+    const esc = Shell.escape;
+    const who = AccountView.who( page );
+    const name = esc( who.name || who.login );
+    const github = `https://github.com/${ esc( encodeURIComponent( who.login ) ) }`;
+    const site = esc( AccountView.siteOf( page, who ) );
+    const facts = [
+      who.type === 'Organization' ? 'Organization' : '',
+      who.repos === undefined ? '' : `${ who.repos.toLocaleString() } public repos`,
+      who.followers === undefined ? '' : `${ who.followers.toLocaleString() } followers`,
+      esc( who.location || '' ),
+    ];
+    // An unknown account is reported by the lists, so the header says nothing more about it.
+    const missing = page.profileError && page.profileError.kind !== 'not-found' ? page.profileError.message : '';
+    page.box.hidden = Settings.isHome( page.owner );
+    Shell.showRepo();   // the owner's name may have just arrived
+    page.box.innerHTML = `
+      ${ who.avatar ? `<a href="${ github }" title="${ esc( who.login ) } on GitHub"><img class="avatar" src="${ esc( who.avatar ) }" alt="${ esc( who.login ) } on GitHub"></a>` : '' }
+      <div>
+        <h1>${ site ? `<a href="${ site }" title="${ site }">${ name }</a>` : name }</h1>
+        ${ who.about ? `<p>${ esc( who.about ) }</p>` : '' }
+        <p class="facts">${ facts.filter( Boolean ).join( ' · ' ) }</p>
+        ${ missing ? `<p class="facts">The full profile is missing: ${ esc( missing ) }</p>` : '' }
+      </div>`;
+    if ( page.activity ) { [ 'collections', 'activity' ].forEach( ( side ) => AccountView.drawTypes( page, side ) ); }
+  },
+
+};
+</script>
 
 <script>
-// Startup: mount the one view there is. A setting to choose returns when a second view exists.
-BrowserView.mount( document.getElementById( 'app' ) );
+// Startup: the Repo page when the address leads to a repo, else the Account page (SPEC.md §4).
+window.addEventListener( 'hashchange', Settings.onHashChange );
+Settings.applyLooks();
+Limits.start();
+( Settings.pageFor().repo ? RepoView : AccountView ).mount( document.getElementById( 'app' ) );
 </script>
 
 </body>

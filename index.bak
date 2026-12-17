@@ -1,13 +1,13 @@
 <!doctype html>
-<!-- TooToo r8, built 2026-12-12 15:57. Generated from https://github.com/pushme-pullyou/tootoo. Edit only the settings block below: updates replace everything else. -->
+<!-- TooToo r9, built 2026-12-13 23:01. Generated from https://github.com/pushme-pullyou/tootoo. Edit only the settings block below: updates replace everything else. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Theo Armour</title>
 <meta name="description" content="Former architect, perpetual software developer, budding ancestor and lifelong learner.">
-<meta name="tootoo-release" content="r8">
-<meta name="tootoo-built" content="2026-12-12 15:57">
+<meta name="tootoo-release" content="r9">
+<meta name="tootoo-built" content="2026-12-13 23:01">
 
 <!-- TOOTOO-CONFIG-START: your settings. Updates carry this block forward unchanged. -->
 <script>
@@ -192,6 +192,7 @@ button.primary, .button.primary { color: var(--color-on-accent); background: var
 .update-status { display: block; }
 .panel .notice, .start-message:not(:empty) { padding: 0.5em; border-left: 3px solid var(--color-accent); background: var(--color-background); }
 .token-input { font: inherit; padding: 0.25em 0.5em; width: min(100%, 24em); }
+.get-input { font: inherit; padding: 0.25em 0.5em; width: 100%; box-sizing: border-box; }
 
 .app-footer {
   padding: 0.3em 0.75em;
@@ -1073,7 +1074,7 @@ const MarkdownLoader = {
     if ( ! pathPart ) { return { path: file.path, heading }; }
     const path = Loaders.resolvePath( file.path, pathPart );
     const item = ( state.tree || [] ).find( ( entry ) => entry.path === path );
-    const opens = item && ( item.type === 'folder' ? Tree.readmeIn( path ) : path );
+    const opens = item && ( item.type === 'folder' ? Tree.opensIn( path ) : path );
     return opens ? { path: opens, heading } : null;
   },
 
@@ -1472,7 +1473,7 @@ const Loaders = {
 };
 </script>
 <script>/* src/ui/shell.js */
-// shell.js: the header, the footer, and the panels (About, GitHub token).
+// shell.js: the header, the footer, and the panels (About, GitHub token; get.js fills the third).
 // Also the branding from CONFIG (theme color, heading font, icon, title) and the
 // per-page preferences (dark mode, text size), saved in localStorage.
 
@@ -1696,7 +1697,8 @@ const Shell = {
     if ( action === 'theme' ) { Shell.setDark( ! document.body.classList.contains( 'dark-mode' ) ); }
     if ( action === 'smaller' ) { Shell.setFontSize( Shell.fontSize - 1 ); }
     if ( action === 'larger' ) { Shell.setFontSize( Shell.fontSize + 1 ); }
-    if ( action === 'about' || action === 'token' ) { Shell.togglePanel( action ); }
+    if ( action === 'about' || action === 'token' || action === 'get' ) { Shell.togglePanel( action ); }
+    if ( action === 'get-download' ) { Get.onDownload( Shell.el.panel ); }
     if ( action === 'close' ) { Shell.closePanel(); }
     if ( action === 'save-token' || action === 'remove-token' ) {
       const input = Shell.el.panel.querySelector( '.token-input' );
@@ -1709,17 +1711,18 @@ const Shell = {
 
   openPanel: ( name, reason = '' ) => {
     const panel = Shell.el.panel;
-    panel.innerHTML = name === 'about' ? Shell.aboutHtml() : Shell.tokenHtml( reason );
+    panel.innerHTML = name === 'about' ? Shell.aboutHtml() : name === 'get' ? Get.html() : Shell.tokenHtml( reason );
     panel.dataset.open = name;
     panel.hidden = false;
-    ( panel.querySelector( '.token-input' ) || panel.querySelector( '.panel-close' ) ).focus();
+    ( panel.querySelector( 'input' ) || panel.querySelector( '.panel-close' ) ).focus();
   },
 
   // Escape closes the pop-up, and so does a click outside it (the header's own buttons toggle it themselves).
   onPanelKey: ( event ) => { if ( event.key === 'Escape' && ! Shell.el.panel.hidden ) { Shell.closePanel(); } },
   onOutsideClick: ( event ) => {
     const { panel, header } = Shell.el;
-    if ( ! panel.hidden && ! panel.contains( event.target ) && ! header.contains( event.target ) ) { Shell.closePanel(); }
+    // The path, not contains(): a button that swapped the pop-up's contents is no longer inside it.
+    if ( ! panel.hidden && ! event.composedPath().includes( panel ) && ! header.contains( event.target ) ) { Shell.closePanel(); }
   },
 
   closePanel: () => {
@@ -1743,6 +1746,7 @@ const Shell = {
       ${ Shell.description() ? `<p class="about-description">${ esc( Shell.description() ) }</p>` : '' }
       <p>Showing ${ where }: ${ files.toLocaleString() } files.</p>
       <p>TooToo release <strong>${ esc( Update.release() ) }</strong>${ esc( Shell.builtText( Shell.built() ) ) } · <a href="${ Shell.tootooUrl }">source and updates</a></p>
+      <p><button type="button" data-action="get">⬇ Get TooToo for your repo</button></p>
       ${ Shell.linksHtml() ? `<p>Links: ${ Shell.linksHtml() }</p>` : '' }
       <p>Keys: <kbd>/</kbd> filter · <kbd>\\</kbd> tree · arrows move · <kbd>Ctrl</kbd>+<kbd>B</kbd> files</p>
       ${ unknown.length ? `<p>Settings this release ignores: ${ unknown.map( ( key ) => `<code>${ esc( key ) }</code>` ).join( ', ' ) }</p>` : '' }`;
@@ -1758,6 +1762,84 @@ const Shell = {
       placeholder="${ GitHub.getToken() ? 'A token is saved. Paste a new one to replace it' : 'Paste a token' }">
       <button type="button" data-action="save-token" class="primary">Save</button>
       <button type="button" data-action="remove-token">Remove</button></p>`,
+
+};
+</script>
+<script>/* src/ui/get.js */
+// get.js: "Get TooToo for your repo" (SPEC.md §6). A pop-up reached from About.
+// It asks for a name and a description, then offers the latest release as a download,
+// with those written into its settings block, its <title> and its description tag.
+// The page never writes files: it only offers the download.
+
+const Get = {
+
+  // Typed text as JavaScript: quotes and backslashes are escaped, and '<' is written
+  // as a code, so nothing typed can end the block's <script> early.
+  quote: ( text ) => JSON.stringify( String( text ) ).replace( /</g, '\\u003c' ),
+
+  // A storagePrefix from a name: 'My Repo!' → 'my-repo'.
+  prefix: ( name ) => String( name || '' ).toLowerCase().replace( /[^a-z0-9]+/g, '-' ).replace( /^-|-$/g, '' ),
+
+  // The settings as lines of the block. An answer left empty is left out.
+  settingsLines: ( answers ) => {
+    const settings = { ...answers, storagePrefix: Get.prefix( answers.repo || answers.appName ) };
+    return [ 'owner', 'repo', 'appName', 'description', 'storagePrefix' ]
+      .filter( ( key ) => settings[ key ] )
+      .map( ( key ) => `  ${ key }: ${ Get.quote( settings[ key ] ) },` );
+  },
+
+  // The release's text with the answers in its block and its head. The markers stay as they are.
+  build: ( releaseText, answers ) => {
+    const fresh = Update.blockOf( releaseText, 'The release' );
+    const newline = fresh.block.includes( '\r\n' ) ? '\r\n' : '\n';
+    const lines = [ '{', ...Get.settingsLines( answers ), '', `  // More settings: ${ Shell.tootooUrl }#settings`, '}' ];
+    const block = fresh.block.replace( /\{[\s\S]*\}/, () => lines.join( newline ) );
+    return Update.withHead( releaseText.slice( 0, fresh.start ) + block + releaseText.slice( fresh.end ), answers );
+  },
+
+  // ── The pop-up ──
+
+  field: ( name, label, value, hint = '' ) => `<p><label>${ label }<br>
+    <input type="text" class="get-input" name="${ name }" value="${ Shell.escape( value ) }" placeholder="${ Shell.escape( hint ) }"></label></p>`,
+
+  html: () => `<button type="button" class="panel-close" data-action="close" aria-label="Close">✕</button>
+    <h2>⬇ Get TooToo for your repo</h2>
+    <p>One file turns a GitHub repo into a site like this one. Name yours, then download it.</p>
+    ${ Get.field( 'appName', 'Name', state.repo || '' ) }
+    ${ Get.field( 'description', 'Description', '', 'One sentence about this repo' ) }
+    <p>The repo the file will go in. Change these if it isn't the one shown here.
+      Left empty, the copy works them out from its GitHub Pages address.</p>
+    ${ Get.field( 'owner', 'Owner', state.owner || '' ) }
+    ${ Get.field( 'repo', 'Repo', state.repo || '' ) }
+    <p><button type="button" class="primary" data-action="get-download">⬇ Download index.html</button>
+      <span class="update-status" role="status"></span></p>
+    <ol>
+      <li>Put the file in the top folder of your repo.</li>
+      <li>Commit and push.</li>
+      <li>Turn on GitHub Pages for the repo, if it is off.</li>
+    </ol>`,
+
+  // What was typed: { appName, description, owner, repo }.
+  answers: ( panel ) => Object.fromEntries( [ ...panel.querySelectorAll( '.get-input' ) ]
+    .map( ( input ) => [ input.name, input.value.trim() ] ) ),
+
+  // Fetches the latest release, builds the file and offers it. Says what happened under the button.
+  onDownload: async ( panel ) => {
+    const status = panel.querySelector( '.update-status' );
+    status.textContent = 'Building it…';
+    try {
+      const latest = await Update.fetchLatest( CONFIG.updateUrl );
+      if ( ! latest ) { throw new Error( 'no release was found' ); }
+      const response = await Update.request( latest.url );
+      if ( ! response.ok ) { throw new Error( `${ latest.url } gave ${ response.status }` ); }
+      const page = Get.build( await response.text(), Get.answers( panel ) );
+      Update.save( new Blob( [ page ], { type: 'text/html' } ), 'index.html' );
+      status.textContent = `Downloaded TooToo ${ latest.release }, with your settings.`;
+    } catch ( error ) {
+      status.innerHTML = `Couldn't build it here (${ Shell.escape( error.message ) }). Instead, download it from
+        <a href="${ Shell.tootooUrl }/releases/latest">the latest release</a> and edit its settings block.`;
+    }
+  },
 
 };
 </script>
@@ -1866,6 +1948,12 @@ const Tree = {
     .map( ( item ) => item.path )
     .sort( ( a, b ) => a.length - b.length || a.localeCompare( b ) )[ 0 ] || '',
 
+  // What a folder opens: its own index.html, as on the web, else its README.
+  // The root keeps its README: its index.html is this app.
+  opensIn: ( folder, items = state.tree || [] ) => ( folder && ( items.find( ( item ) => item.type === 'file' && Tree.isVisible( item )
+    && item.path.startsWith( `${ folder }/` ) && /^index\.html?$/i.test( item.path.slice( folder.length + 1 ) ) ) || {} ).path )
+    || Tree.readmeIn( folder, items ),
+
   // ── Rendering ──
 
   icons: { md: '📝', png: '🖼️', jpg: '🖼️', jpeg: '🖼️', gif: '🖼️', webp: '🖼️', svg: '🖼️',
@@ -1907,14 +1995,14 @@ const Tree = {
     if ( Tree.isNarrow() ) { Tree.setCollapsed( true, false ); }
   },
 
-  // The first time a folder is opened by hand: a blog opens its latest post, any other folder its README.
+  // The first time a folder is opened by hand: a blog opens its latest post,
+  // any other folder its index.html, else its README (opensIn).
   onToggle: ( event ) => {
     const folder = event.target;
     if ( ! folder.open || folder.dataset.seen ) { return; }
     folder.dataset.seen = 'yes';
-    const readme = folder.querySelector( ':scope > .tree-item.readme' );
     const target = folder.dataset.latest
-      || ( CONFIG.autoOpenFolderReadme && ! folder.closest( '[data-blog]' ) && readme && readme.dataset.path );
+      || ( CONFIG.autoOpenFolderReadme && ! folder.closest( '[data-blog]' ) && Tree.opensIn( folder.dataset.path ) );
     if ( target ) { Tree.go( target ); }
   },
 
@@ -2080,7 +2168,7 @@ const Content = {
   startPath: ( config = CONFIG, items = state.tree || [] ) => {
     const start = String( config.startFile || '' ).replace( /^\/+|\/+$/g, '' );
     const isFile = start && items.some( ( item ) => item.type === 'file' && item.path === start );
-    return isFile ? start : ( start && Tree.readmeIn( start, items ) ) || Tree.readmeIn( '', items );
+    return isFile ? start : ( start && Tree.opensIn( start, items ) ) || Tree.readmeIn( '', items );
   },
 
   // An empty hash means the start (startPath). A heading in the open file just scrolls.
@@ -2099,9 +2187,9 @@ const Content = {
   // Raw or rendered, remembered per file type.
   isRaw: ( path ) => Shell.load( `raw:${ Loaders.extOf( path ) }` ) === true,
 
-  // A folder named in the address (e.g. from a GitHub folder link) opens its README.
+  // A folder named in the address (e.g. from a GitHub folder link) opens its index.html, else its README.
   fileFor: ( path, items = state.tree || [] ) => ( items.some( ( entry ) => entry.path === path && entry.type === 'folder' )
-    ? Tree.readmeIn( path, items ) || path : path ),
+    ? Tree.opensIn( path, items ) || path : path ),
 
   // What a loader is given: a tree item, plus its name, type and source.
   describe: ( item ) => ( { path: item.path, name: item.path.split( '/' ).pop(), ext: Loaders.extOf( item.path ), size: item.size, source: state.source } ),
@@ -2181,7 +2269,7 @@ const Content = {
     const mark = github ? `<a class="github-link" href="${ esc( github ) }" title="${ local ? 'On GitHub (may differ from your local copy)' : 'On GitHub' }">${ Shell.githubMark }</a> ` : '';
     const parts = path.split( '/' );
     const folders = parts.slice( 0, -1 ).map( ( part, i ) => {
-      const readme = Tree.readmeIn( parts.slice( 0, i + 1 ).join( '/' ) );
+      const readme = Tree.opensIn( parts.slice( 0, i + 1 ).join( '/' ) );
       return readme ? `<a href="#${ esc( Router.encodePath( readme ) ) }">${ esc( part ) }</a>` : `<span>${ esc( part ) }</span>`;
     } );
     Content.el.crumbs.innerHTML = mark + [ ...folders, `<strong>${ esc( parts[ parts.length - 1 ] ) }</strong>` ].join( ' / ' );
