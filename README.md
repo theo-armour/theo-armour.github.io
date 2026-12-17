@@ -163,4 +163,4 @@ Slowly moving content over here.
 
 ---
 
-How this site is built: [how this site works](how-this-site-works.md)
+How this site is built: [GubGub](https://github.com/pushme-pullyou/gubgub)
