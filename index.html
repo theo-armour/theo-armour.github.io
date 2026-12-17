@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- GubGub r2, built 2026-12-16 21:26. Generated from https://github.com/pushme-pullyou/gubgub. Edit only the settings block below: updates replace everything else. -->
+<!-- GubGub r3, built 2026-12-16 22:08. Generated from https://github.com/pushme-pullyou/gubgub. Edit only the settings block below: updates replace everything else. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -7,8 +7,8 @@
 <title>Theo Armour</title>
 <meta name="description" content="Former architect, perpetual software developer, budding ancestor and lifelong learner.">
 <link rel="icon" href="favicon.ico">
-<meta name="gubgub-release" content="r2">
-<meta name="gubgub-built" content="2026-12-16 21:26">
+<meta name="gubgub-release" content="r3">
+<meta name="gubgub-built" content="2026-12-16 22:08">
 
 <!-- GUBGUB-CONFIG-START: your settings, all optional. Updates carry this block forward unchanged. -->
 <script>
@@ -2335,12 +2335,13 @@ const AccountApi = {
     'search-limit': 'GitHub allows 10 searches a minute without a token, and they are used up. {wait}',
     'rate-limit': 'GitHub\'s limit of 60 requests an hour without a token is used up. {wait}',
     'token-limit': 'GitHub has had enough requests from this token for now. {wait}',
+    'project-limit': 'Your token can\'t see projects, so GubGub asked without it, and that limit of 60 an hour is used up. {wait}',
     'bad-token': 'GitHub refused the saved token. Replace it or remove it.',
   },
 
   error: ( kind, blanks = {} ) => Object.assign(
     new Error( AccountApi.messages[ kind ].replace( /\{(\w+)\}/g, ( blank, key ) => blanks[ key ] || '' ).trim() ),
-    { kind, needsToken: [ 'search-limit', 'rate-limit', 'bad-token' ].includes( kind ) } ),
+    { kind, wait: blanks.wait, needsToken: [ 'search-limit', 'rate-limit', 'bad-token' ].includes( kind ) } ),
 
   // 'Try again in 12 minutes.' reset: when the limit starts afresh, in seconds, as GitHub gives it.
   waitText: ( reset ) => {
@@ -2369,7 +2370,9 @@ const AccountApi = {
     const path = `/users/${ encodeURIComponent( name ) }/projectsV2?per_page=100`;
     try { return await AccountApi.get( path, name ); } catch ( error ) {
       if ( error.kind !== 'not-found' || ! GitHub.getToken() ) { throw error; }
-      return AccountApi.get( path, name, false );
+    }
+    try { return await AccountApi.get( path, name, false ); } catch ( error ) {
+      throw error.kind === 'rate-limit' ? AccountApi.error( 'project-limit', error ) : error;   // the same wait
     }
   },
 
@@ -3131,6 +3134,7 @@ const AccountView = {
 
   // Some types are often empty, and get a button only when there is something in them. Finding out costs a request
   // for each, so the answer is kept for a day. When GitHub doesn't answer, the button shows: there may be something.
+  // Not when only the token's missing permission is in the way ('project-limit'): that says nothing about the account.
   lookForMore: async ( page ) => {
     await Promise.all( [ page.profileLoaded, page.collectionsLoaded ] );
     const kind = AccountView.who( page ).type;
@@ -3142,7 +3146,7 @@ const AccountView = {
         const copy = Saved.read( name );
         const { items } = ( Saved.isOlderThan( copy, 24 * 60 ) ? Saved.write( name, await type.load( page ) ) : copy ).data;
         page.has[ type.name ] = items.length > 0 || Boolean( type.adds?.( page.owner, items ).length );
-      } catch ( error ) { page.has[ type.name ] = true; }
+      } catch ( error ) { page.has[ type.name ] = error.kind !== 'project-limit'; }
       AccountView.drawTypes( page, 'collections' );
     } ) );
   },
