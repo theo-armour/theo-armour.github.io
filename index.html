@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- GubGub r2, built 2026-12-16 21:00. Generated from https://github.com/pushme-pullyou/gubgub. Edit only the settings block below: updates replace everything else. -->
+<!-- GubGub r2, built 2026-12-16 21:26. Generated from https://github.com/pushme-pullyou/gubgub. Edit only the settings block below: updates replace everything else. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -8,7 +8,7 @@
 <meta name="description" content="Former architect, perpetual software developer, budding ancestor and lifelong learner.">
 <link rel="icon" href="favicon.ico">
 <meta name="gubgub-release" content="r2">
-<meta name="gubgub-built" content="2026-12-16 21:00">
+<meta name="gubgub-built" content="2026-12-16 21:26">
 
 <!-- GUBGUB-CONFIG-START: your settings, all optional. Updates carry this block forward unchanged. -->
 <script>
@@ -23,7 +23,7 @@ window.GUBGUB_CONFIG = {
   // hiddenRepos: [],            // repos to leave out of the list; they are still public on GitHub
   hiddenFolders: [ 'ignore', 'Images' ], // folders to leave out of your repos' file lists, e.g. [ 'Images' ]; also still public
   // organizations: [],          // your organizations that GitHub doesn't show, e.g. [ 'my-club' ]; everyone will see them here
-  // show: [],                   // which lists, in this order; empty = [ 'orgs', 'people', 'repos', 'projects', 'packages', 'welcome', 'commits' ]
+  // show: [],                   // which lists, in this order; empty = [ 'orgs', 'people', 'repos', 'projects', 'welcome', 'commits' ]; 'packages' adds a link to them
 
   // Looks
   appName: 'Theo Armour',       // name in the header; empty = the full name on GitHub
@@ -1601,6 +1601,13 @@ const Shell = {
   pageUrl: ( owner, repo = '', branch = '' ) => Router.build( { owner: repo || ! Settings.isHome( owner ) ? owner : '', repo, branch },
     location.href.split( /[?#]/ )[ 0 ] + ( SETTINGS.trying ? `?for=${ SETTINGS.trying }` : '' ) ),
 
+  // A guest with one repo opens on that repo (view.js), so a link back to their account page has to ask for it.
+  accountUrl: ( owner ) => {
+    const url = new URL( Shell.pageUrl( owner ) );
+    if ( ! Settings.isHome( owner ) ) { url.searchParams.set( 'show', 'repos' ); }
+    return url.href;
+  },
+
   // 'notes.txt · pages · Theo Armour', without empty parts or repeats.
   setTitle: ( ...parts ) => { document.title = [ ...new Set( [ ...parts, Shell.ownerName() ].filter( Boolean ) ) ].join( ' · ' ); },
 
@@ -1620,7 +1627,7 @@ const Shell = {
     const esc = Shell.escape;
     const { owner, repo, branch } = state;
     if ( Shell.el.where ) {
-      Shell.el.where.innerHTML = `<a href="${ esc( Shell.pageUrl( owner ) ) }" title="All of ${ esc( owner ) }'s repos">${ esc( owner ) }</a> /
+      Shell.el.where.innerHTML = `<a href="${ esc( Shell.accountUrl( owner ) ) }" title="All about ${ esc( owner ) }">${ esc( owner ) }</a> /
         <a href="${ esc( Shell.pageUrl( owner, repo, branch ) ) }" title="Back to the repo's README">${ esc( repo ) }</a>
         <a class="github-link" href="https://github.com/${ esc( Router.encodePath( `${ owner }/${ repo }` ) ) }" title="This repo on GitHub" aria-label="This repo on GitHub">${ Shell.githubMark }</a>`;
     }
@@ -2283,7 +2290,7 @@ const RepoView = {
 const Saved = {
 
   minute: 60 * 1000,
-  most: 60,   // about three copies for each of the newest 20 accounts
+  most: 100,   // about five copies for each of the newest 20 accounts
 
   storage: () => window.localStorage,   // tests swap in a fake
   now: () => Date.now(),                // tests set the clock
@@ -2553,9 +2560,10 @@ const Orgs = {
   name: 'orgs',
   label: 'Organizations',
   only: 'User',   // an organization doesn't belong to organizations
+  oftenEmpty: true,
   note: 'Memberships that this person keeps private may be missing.',
 
-  // This one counts against the 60 an hour, so it is asked for only when chosen.
+  // This one counts against the 60 an hour.
   load: async ( { owner } ) => {
     const found = await AccountApi.get( `/users/${ encodeURIComponent( owner ) }/orgs?per_page=100`, owner );
     const items = found.map( ( org ) => ( { login: org.login, avatar: org.avatar_url, about: org.description || '' } ) );
@@ -2589,7 +2597,7 @@ const People = {
   only: 'Organization',
   note: 'Only the members GitHub shows. People can keep a membership private.',
 
-  // This one counts against the 60 an hour, so it is asked for only when chosen.
+  // This one counts against the 60 an hour.
   // GitHub doesn't say how many there are: a full page means there may be more.
   load: async ( { owner }, page = 1 ) => {
     const found = await AccountApi.get( `/orgs/${ encodeURIComponent( owner ) }/members?per_page=100&page=${ page }`, owner );
@@ -2615,7 +2623,7 @@ const Repos = {
     const items = found.items.map( ( repo ) => ( {
       owner: repo.owner.login, type: repo.owner.type, avatar: repo.owner.avatar_url,
       name: repo.name, branch: repo.default_branch, about: repo.description || '', language: repo.language || '', topics: repo.topics || [],
-      stars: repo.stargazers_count, pushed: repo.pushed_at || '', fork: repo.fork, archived: repo.archived, private: repo.private,
+      stars: repo.stargazers_count, pushed: repo.pushed_at || '', fork: repo.fork, archived: repo.archived, private: repo.private, empty: repo.size === 0,
     } ) );
     return { items, total: Math.min( found.total_count, 1000 ), none: 'No public repos.' };   // a search stops at 1,000
   },
@@ -2677,9 +2685,10 @@ const Projects = {
 
   name: 'projects',
   label: 'Projects',
+  oftenEmpty: true,
   note: 'The newest 100 at most.',
 
-  // One request, against the 60 an hour, so it is asked for only when chosen. It works for organizations too.
+  // One request, against the 60 an hour. It works for organizations too.
   load: async ( { owner } ) => {
     const found = await AccountApi.projects( owner );
     const items = found.map( ( project ) => ( {
@@ -2711,11 +2720,13 @@ const Projects = {
 <script>/* src/account/packages.js */
 // packages.js: a button that leads to the account's packages on GitHub.
 // GitHub won't list them without a token, so there is no list here: only a link.
+// GubGub can't tell whether there are any, so the button shows only when the 'show' setting asks for it.
 
 const Packages = {
 
   name: 'packages',
   label: 'Packages ↗',
+  onRequest: true,
 
   link: ( owner, accountType ) => ( accountType === 'Organization'
     ? `https://github.com/orgs/${ encodeURIComponent( owner ) }/packages`
@@ -3045,10 +3056,10 @@ const AccountView = {
   collections: [ Orgs, People, Repos, Projects, Packages ],   // add a type of thing that exists here
   activity: [ Welcome, Commits ],   // add a type of thing that happened here
 
-  // A side's types. The 'show' setting can choose and order them; a side it doesn't mention keeps all of its own.
+  // A side's types. The 'show' setting can choose and order them; a side it doesn't mention keeps its own.
   typesOf: ( side ) => {
     const chosen = SETTINGS.show.map( ( name ) => AccountView[ side ].find( ( type ) => type.name === name ) ).filter( Boolean );
-    return chosen.length ? chosen : AccountView[ side ];
+    return chosen.length ? chosen : AccountView[ side ].filter( ( type ) => ! type.onRequest );
   },
 
   // The ones that can show here: not those that only link to GitHub.
@@ -3083,7 +3094,7 @@ const AccountView = {
     const find = ( selector ) => element.querySelector( selector );
     element.classList.add( 'account-view' );
     element.innerHTML = AccountView.layout();
-    const page = { owner, element, box: find( '.profile' ), profile: null, profileError: null };
+    const page = { owner, element, box: find( '.profile' ), profile: null, profileError: null, has: {} };
     AccountView.page = page;
     AccountView.unmountShell = Shell.mount( { header: find( '.app-header' ), footer: find( '.app-footer' ), panel: find( '.panel' ), notice: find( '.update-notice' ) } );
     Router.setRepo( { owner } );
@@ -3101,9 +3112,39 @@ const AccountView = {
     Columns.mount( find( '.columns' ) );
     Preview.mount( page );
     page.profileLoaded = AccountView.loadProfile( page );
-    page.collectionsLoaded = List.load( page.collections );
-    await Promise.all( [ page.profileLoaded, page.collectionsLoaded, AccountView.openActivity( page ) ] );
+    page.collectionsLoaded = List.load( page.collections ).then( () => {
+      page.leaving = ! show && AccountView.onlyRepo( page );
+      if ( page.leaving ) { AccountView.go( Shell.pageUrl( owner, page.leaving.name, page.leaving.branch ) ); }
+    } );
+    await Promise.all( [ page.profileLoaded, page.collectionsLoaded, AccountView.openActivity( page ), AccountView.lookForMore( page ) ] );
     if ( AccountView.who( page ).type ) { NameBox.remember( AccountView.who( page ).login ); }
+  },
+
+  // A guest with one repo: a list of one is no use, so the page goes straight to its files. An address with
+  // ?show= stays here. The owner's front page stays too, and so does an empty repo, which has no files to show.
+  onlyRepo: ( page ) => {
+    const { type, found } = page.collections;
+    const isOne = type === Repos && found?.total === 1 && ! Settings.isHome( page.owner );
+    return isOne && found.items[ 0 ] && ! found.items[ 0 ].empty ? found.items[ 0 ] : null;
+  },
+  go: ( url ) => location.replace( url ),   // replace: Back skips this page. Tests swap in a fake
+
+  // Some types are often empty, and get a button only when there is something in them. Finding out costs a request
+  // for each, so the answer is kept for a day. When GitHub doesn't answer, the button shows: there may be something.
+  lookForMore: async ( page ) => {
+    await Promise.all( [ page.profileLoaded, page.collectionsLoaded ] );
+    const kind = AccountView.who( page ).type;
+    const types = AccountView.typesOf( 'collections' ).filter( ( type ) => type.oftenEmpty && type !== page.collections.type && ( ! type.only || type.only === kind ) );
+    if ( ! kind || page.leaving ) { return; }
+    await Promise.all( types.map( async ( type ) => {
+      const name = `${ type.name }:${ page.owner }`;
+      try {
+        const copy = Saved.read( name );
+        const { items } = ( Saved.isOlderThan( copy, 24 * 60 ) ? Saved.write( name, await type.load( page ) ) : copy ).data;
+        page.has[ type.name ] = items.length > 0 || Boolean( type.adds?.( page.owner, items ).length );
+      } catch ( error ) { page.has[ type.name ] = true; }
+      AccountView.drawTypes( page, 'collections' );
+    } ) );
   },
 
   // The welcome is a page, the other types are lists. Without a README there is no welcome, and the next type takes its place.
@@ -3177,11 +3218,12 @@ const AccountView = {
   // The row of type buttons: ordinary links, so each choice has an address. None until a side has two types to offer.
   drawTypes: ( page, side ) => {
     const kind = AccountView.who( page ).type;
-    const types = AccountView.typesOf( side ).filter( ( type ) => ( ! type.only || type.only === kind ) && ! ( type === Welcome && page.noWelcome ) );
+    const types = AccountView.typesOf( side ).filter( ( type ) => ( ! type.only || type.only === kind ) && ! ( type === Welcome && page.noWelcome )
+      && ( ! type.oftenEmpty || type === page[ side ].type || page.has[ type.name ] ) );
     // Choosing on one side leaves the other side as it is.
     const link = ( type ) => {
       if ( type.link ) { return `<a class="button" href="${ Shell.escape( type.link( page.owner, kind ) ) }" title="On GitHub">${ type.label }</a>`; }
-      const url = new URL( Shell.pageUrl( page.owner ) );
+      const url = new URL( AccountView.reposOf( page ).length === 1 ? Shell.accountUrl( page.owner ) : Shell.pageUrl( page.owner ) );
       const show = [ 'collections', 'activity' ].map( ( each ) => [ each, each === side ? type : page[ each ].type ] )
         .filter( ( [ each, shown ] ) => shown !== AccountView.startOf( each ) && ! ( each === 'activity' && page.noWelcome ) ).map( ( [ , shown ] ) => shown.name );
       if ( show.length ) { url.searchParams.set( 'show', show.join( ' ' ) ); }
@@ -3208,10 +3250,11 @@ const AccountView = {
     const name = esc( who.name || who.login );
     const github = `https://github.com/${ esc( encodeURIComponent( who.login ) ) }`;
     const site = esc( AccountView.siteOf( page, who ) );
+    const count = ( number, word ) => ( number === undefined ? '' : `${ number.toLocaleString() } ${ word }${ number === 1 ? '' : 's' }` );
     const facts = [
       who.type === 'Organization' ? 'Organization' : '',
-      who.repos === undefined ? '' : `${ who.repos.toLocaleString() } public repos`,
-      who.followers === undefined ? '' : `${ who.followers.toLocaleString() } followers`,
+      count( who.repos, 'public repo' ),
+      count( who.followers, 'follower' ),
       esc( who.location || '' ),
     ];
     // An unknown account is reported by the lists, so the header says nothing more about it.
