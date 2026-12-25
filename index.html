@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- GubGub r6, built 2026-12-24 23:04. Generated from https://github.com/pushme-pullyou/gubgub. Edit only the settings block below: updates replace everything else. -->
+<!-- GubGub r7, built 2026-12-24 23:41. Generated from https://github.com/pushme-pullyou/gubgub. Edit only the settings block below: updates replace everything else. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -7,8 +7,8 @@
 <title>Theo Armour</title>
 <meta name="description" content="Former architect, perpetual software developer, budding ancestor and lifelong learner.">
 <link rel="icon" href="favicon.ico">
-<meta name="gubgub-release" content="r6">
-<meta name="gubgub-built" content="2026-12-24 23:04">
+<meta name="gubgub-release" content="r7">
+<meta name="gubgub-built" content="2026-12-24 23:41">
 
 <!-- GUBGUB-CONFIG-START: your settings, all optional. Updates carry this block forward unchanged. -->
 <script>
@@ -353,12 +353,11 @@ body.dark-mode { color-scheme: dark; }
 .account-view { display: grid; grid-template-rows: auto 1fr auto; grid-template-columns: minmax(0, 1fr); height: 100vh; height: 100dvh; }
 .account-view .sidebar-toggle { display: none; }   /* no file tree here */
 .account { display: flex; flex-direction: column; min-height: 0; }
-.profile { padding: var(--space) var(--space) 0; }
 .jump { padding: 0 var(--space); }
 
 /* Collections and Activity side by side, each scrolling by itself, with a bar to drag between them.
    On a narrow screen one after the other, scrolling together, with buttons to jump. */
-.columns { flex: 1; min-height: 0; margin-top: var(--space); border-top: 1px solid var(--color-border);
+.columns { flex: 1; min-height: 0; border-top: 1px solid var(--color-border);
   display: grid; grid-template: minmax(0, 1fr) / var(--list-width, 40%) auto minmax(0, 1fr); }
 .collections, .activity { overflow: auto; min-width: 0; padding: 0 var(--space) var(--space); }
 .jump { display: none; gap: 0.5em; margin-top: var(--space); }
@@ -371,31 +370,39 @@ body.dark-mode { color-scheme: dark; }
   .columns:has( .markdown-body ) .activity { order: -1; }   /* the welcome says who this is, so it comes first */
 }
 
-.profile { display: flex; gap: var(--space); align-items: flex-start; }
+/* One line, to leave the height to the panels. The description is cut short, and is whole in its tooltip. */
+.profile { display: flex; gap: 0.6em; align-items: center; padding: 0.3em var(--space); }
+.profile > div { flex: 1; min-width: 0; display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 0.75em; }
+.profile .avatar { display: block; width: 2em; height: 2em; }
+.profile .about { flex: 1 1 10em; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.profile .missing { flex-basis: 100%; }
 .profile[hidden] { display: none; }   /* on the front page */
-.profile[hidden] ~ .columns { margin-top: 0; border-top: 0; }
-.profile h1, .profile p { margin: 0 0 0.25em; overflow-wrap: anywhere; }
+.profile[hidden] ~ .columns { border-top: 0; }
+.profile h1, .profile p { margin: 0; overflow-wrap: anywhere; }
+.profile h1 { font-size: var(--font-size-title); line-height: 1.2; }
 .profile h1 a { text-decoration: none; }
 .profile h1 a:hover { text-decoration: underline; }
 .avatar { width: 5em; height: 5em; border-radius: var(--radius); flex: none; background: #fff; }   /* for see-through pictures in dark mode */
 .facts { color: var(--color-muted); font-size: 0.9em; }
 
-.list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; margin-top: var(--space); }
+.list-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5em; margin: 0.5em 0; }
 .list-tools h2 { margin: 0; }
 .list-tools input, .list-tools select { font: inherit; padding: 0.2em 0.4em; }
 .list-filter { flex: 1; min-width: 8em; }
 .list-count { color: var(--color-muted); }
-.list-status { margin: 0; padding: 0.5em 0; font-size: 0.9em; }
+.list-status { margin: 0; padding: 0; font-size: 0.9em; }
+.list-status:not(:empty) { padding-bottom: 0.5em; }
+.narrow-toggle { max-width: 10em; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .narrow p { display: flex; flex-wrap: wrap; align-items: center; gap: 0.25em; margin: 0 0 0.5em; }
 .narrow button { padding: 0.05em 0.5em; font-size: 0.85em; }
 .narrow small { color: inherit; opacity: 0.7; }
-.narrow [aria-pressed=true] { color: var(--color-on-accent); background: var(--color-accent); border-color: var(--color-accent); }
+.narrow [aria-pressed=true], .narrow-toggle.on { color: var(--color-on-accent); background: var(--color-accent); border-color: var(--color-accent); }
 .list ul { list-style: none; margin: 0; padding: 0; }
 .list h3 { margin: var(--space) 0 0.25em; }
 .list .commits { padding-left: 1em; }
 .commits a { color: var(--color-text); text-decoration: none; overflow-wrap: anywhere; }
 .commits a:hover { text-decoration: underline; }
-.item { padding: 0.5em 0; border-top: 1px solid var(--color-border); }
+.item { padding: 0.35em 0; border-top: 1px solid var(--color-border); }
 .item p { margin: 0.15em 0 0; overflow-wrap: anywhere; }
 .item-name { font-weight: bold; text-decoration: none; }
 .item-name:hover { text-decoration: underline; }
@@ -414,10 +421,38 @@ body.dark-mode { color-scheme: dark; }
 .name-message { flex-basis: 100%; margin: 0; }
 .name-message:empty { display: none; }
 
+/* ── The accordion in Collections: the headings stay in view, and the open list scrolls between them ── */
+
+.collections { display: flex; flex-direction: column; padding: 0; }
+.fold { flex: none; border-bottom: 1px solid var(--color-border); }
+.fold.open { flex: 1 0 12em; height: 12em; display: flex; flex-direction: column; }   /* it grows to fill the panel */
+.fold[hidden], .fold > .pane[hidden] { display: none; }
+.fold > .pane { flex: 1; min-height: 0; overflow: auto; padding: 0 var(--space) var(--space); }
+.fold > h2 { margin: 0; font-size: 1.15em; }
+.fold > h2 a { display: flex; gap: 0.5em; align-items: baseline; padding: 0.3em var(--space); color: var(--color-text); text-decoration: none; scroll-margin-top: 3em; }
+.fold > h2 a:hover { background: var(--color-active); }
+.fold > h2 a[aria-expanded]::before { content: '▸'; color: var(--color-muted); }
+.fold > h2 a[aria-expanded=true]::before { content: '▾'; }
+.fold-count { margin-left: auto; color: var(--color-muted); font-family: var(--font-body); font-weight: normal; }
+@media (max-width: 800px) {
+  .fold.open { display: block; height: auto; }
+  .fold > .pane { overflow: visible; }
+}
+
 /* ── Type buttons, organizations and people ── */
 
-.types:not(:empty) { margin-top: var(--space); }
+/* The buttons, then the title or the tools of what is below them, on one line when there is room. */
+.activity { display: flex; flex-wrap: wrap; align-content: flex-start; align-items: center; column-gap: 0.75em; }
+.activity > .pane { display: contents; }
+.activity > .pane > * { flex: 0 0 100%; min-width: 0; }
+.activity > .pane > .list-tools { flex: 1 1 16em; }
+.activity > .pane > .list-more { flex: none; }
+.types:not(:empty) { margin: 0.5em 0; }
+.types:not(:empty) + .pane h2:has( + .list-filter ) { display: none; }   /* the chosen button says it */
+.activity .markdown-body > :first-child { margin-top: 0.25em; }
 .types [aria-current] { color: var(--color-on-accent); background: var(--color-accent); border-color: var(--color-accent); }
+.gist-file { overflow-wrap: anywhere; }
+.narrow:has( + .gist-file ) { margin-top: 0.5em; }
 .org { display: flex; gap: 0.75em; align-items: flex-start; }
 .org .avatar { width: 2.5em; height: 2.5em; }
 </style>
@@ -2389,13 +2424,13 @@ const AccountApi = {
   profile: async ( name ) => {
     const user = await AccountApi.get( `/users/${ encodeURIComponent( name ) }`, name );
     return { login: user.login, type: user.type, avatar: user.avatar_url, name: user.name, about: user.bio,
-      website: user.blog, location: user.location, repos: user.public_repos, followers: user.followers };
+      website: user.blog, location: user.location, repos: user.public_repos, gists: user.public_gists, followers: user.followers };
   },
 
 };
 </script>
 <script>/* src/account/narrow.js */
-// narrow.js: the buttons above a list that narrow it, such as [Python 29] [C 25].
+// narrow.js: the buttons above a list that narrow it, such as [Python 29] [C 25]. They show when 'Narrow' is clicked.
 // A type offers them with narrows: [ { label, of, tuckSingles } ]. of( item ) gives the item's values, e.g. [ 'Python' ].
 // tuckSingles: a value that only one item has goes behind '+12 more'.
 
@@ -2403,8 +2438,11 @@ const Narrow = {
 
   most: 8,   // buttons in a row, before '+12 more'
 
-  mount: ( list, element ) => {
-    Object.assign( list, { narrow: element, chosen: {}, opened: {} } );
+  // toggle: the 'Narrow' button, for a type that has narrows.
+  mount: ( list, element, toggle ) => {
+    Object.assign( list, { narrow: element, toggle, chosen: {}, opened: {} } );
+    element.hidden = true;
+    toggle?.addEventListener( 'click', () => { element.hidden = ! element.hidden; Narrow.drawToggle( list ); } );
     element.addEventListener( 'click', ( event ) => {
       const button = event.target.closest( 'button' );
       if ( ! button ) { return; }
@@ -2441,11 +2479,22 @@ const Narrow = {
     return `<p role="group" aria-label="${ row.label }"><span class="facts">${ row.label }</span> ${ buttons.join( ' ' ) }</p>`;
   },
 
+  // 'Narrow', or 'Narrow: Python, space' so a choice still shows when the buttons don't.
+  drawToggle: ( { narrow, toggle, chosen } ) => {
+    const values = Object.values( chosen ).filter( Boolean );
+    toggle.textContent = values.length ? `Narrow: ${ values.join( ', ' ) }` : 'Narrow';
+    toggle.classList.toggle( 'on', values.length > 0 );
+    toggle.setAttribute( 'aria-expanded', ! narrow.hidden );
+  },
+
   draw: ( list, items ) => {
-    const rows = ( list.type.narrows || [] ).map( ( row ) => Narrow.rowHtml( list, row, items ) ).join( '' );
+    if ( ! list.toggle ) { return; }
+    const rows = list.type.narrows.map( ( row ) => Narrow.rowHtml( list, row, items ) ).join( '' );
     const { length } = list.found.items;
     const partly = rows && length < list.found.total ? `<p class="facts">Counted in the first ${ length } of ${ list.found.total }.</p>` : '';
     list.narrow.innerHTML = rows + partly;
+    list.toggle.hidden = ! rows;
+    Narrow.drawToggle( list );
   },
 
 };
@@ -2456,12 +2505,15 @@ const Narrow = {
 
 const List = {
 
-  html: ( type ) => `
+  // hasHeading: false in the accordion, where the heading and the count are above the list.
+  html: ( type, hasHeading ) => `
     <div class="list-tools">
-      <h2>${ type.label }</h2>
+      ${ hasHeading ? `<h2>${ type.label }</h2>` : '' }
       <input class="list-filter" type="search" placeholder="Filter" aria-label="Filter ${ type.label.toLowerCase() }">
-      ${ type.sorts ? `<label>Sort <select class="list-sort">${ type.sorts.map( ( sort, i ) => `<option value="${ i }">${ sort.label }</option>` ).join( '' ) }</select></label>` : '' }
-      <span class="list-count"></span>
+      ${ type.sorts ? `<select class="list-sort" title="Sort" aria-label="Sort">${ type.sorts.map( ( sort, i ) => `<option value="${ i }">${ sort.label }</option>` ).join( '' ) }</select>` : '' }
+      ${ type.narrows ? '<button type="button" class="narrow-toggle" hidden></button>' : '' }
+      <button type="button" class="refresh" aria-label="Refresh">↻</button>
+      ${ hasHeading ? '<span class="list-count"></span>' : '' }
     </div>
     <p class="list-status message" role="status"></p>
     <div class="narrow"></div>
@@ -2470,18 +2522,19 @@ const List = {
     ${ type.note ? `<p class="facts">${ type.note }</p>` : '' }`,
 
   // accountType: a function giving a promise of 'User' or 'Organization', for a type that needs it.
+  // count: where to write how many there are, when that isn't in the list itself.
   // onFound: called each time the list has something new to show.
-  mount: ( element, { type, owner, accountType, onFound = () => {} } ) => {
-    element.innerHTML = List.html( type );
+  mount: ( element, { type, owner, accountType, count, onFound = () => {} } ) => {
+    element.innerHTML = List.html( type, ! count );
     const find = ( selector ) => element.querySelector( selector );
     const list = { type, owner, accountType, onFound, found: null, error: null,
-      filter: find( '.list-filter' ), sort: find( '.list-sort' ), count: find( '.list-count' ),
-      status: find( '.list-status' ), body: find( '.list' ), more: find( '.list-more' ) };
-    Narrow.mount( list, find( '.narrow' ) );
+      filter: find( '.list-filter' ), sort: find( '.list-sort' ), count: count || find( '.list-count' ),
+      status: find( '.list-status' ), refresh: find( '.refresh' ), body: find( '.list' ), more: find( '.list-more' ) };
+    Narrow.mount( list, find( '.narrow' ), find( '.narrow-toggle' ) );
     list.filter.addEventListener( 'input', () => List.draw( list ) );
     if ( list.sort ) { list.sort.addEventListener( 'change', () => List.draw( list ) ); }
     list.more.addEventListener( 'click', () => List.loadMore( list ) );
-    list.status.addEventListener( 'click', ( event ) => { if ( event.target.closest( '.refresh' ) ) { List.load( list, true ); } } );
+    list.refresh.addEventListener( 'click', () => List.load( list, true ) );
     return list;
   },
 
@@ -2496,7 +2549,8 @@ const List = {
     const copy = Saved.read( List.savedName( list ) );
     if ( copy ) { List.show( list, copy ); }
     if ( ! refresh && ! Saved.isOlderThan( copy, 10 ) ) { return; }
-    List.say( list, copy ? 'Checking for changes…' : 'Loading…' );
+    if ( copy ) { list.refresh.title = 'Checking for changes…'; } else { List.say( list, 'Loading…' ); }
+    list.refresh.disabled = true;
     list.error = null;
     try {
       List.show( list, Saved.write( List.savedName( list ), await list.type.load( list ) ) );
@@ -2504,11 +2558,13 @@ const List = {
       list.error = error;
       List.say( list, copy ? `${ error.message } Showing the copy from ${ List.timeOf( copy.at ) }.` : error.message, error.needsToken );
     }
+    list.refresh.disabled = false;
   },
 
   show: ( list, { at, data } ) => {
     list.found = data;
-    list.status.innerHTML = `As of ${ Shell.escape( List.timeOf( at ) ) } <button type="button" class="refresh">↻ Refresh</button>`;
+    list.status.innerHTML = '';
+    list.refresh.title = `Refresh. This is as of ${ List.timeOf( at ) }`;
     List.draw( list );
     list.onFound();
   },
@@ -2529,19 +2585,23 @@ const List = {
   // Every word typed must be found somewhere in the item.
   matches: ( text, typed ) => typed.toLowerCase().split( /\s+/ ).every( ( word ) => text.toLowerCase().includes( word ) ),
 
+  // What GitHub gave and what the type adds, without what it hides.
+  itemsOf: ( type, owner, found ) => [ ...found.items, ...( type.adds?.( owner, found.items ) || [] ) ].filter( ( item ) => ! type.hides?.( item ) ),
+
+  // '36', or '100+' when there may be more.
+  totalText: ( type, owner, found ) => `${ found.total - found.items.length + List.itemsOf( type, owner, found ).length }${ found.maybeMore ? '+' : '' }`,
+
   draw: ( list ) => {
     const { type, found } = list;
     if ( ! found ) { return; }
-    const added = type.adds?.( list.owner, found.items ) || [];
-    const items = [ ...found.items, ...added ].filter( ( item ) => ! type.hides?.( item ) );
-    const total = found.total - ( found.items.length - items.length );
+    const items = List.itemsOf( type, list.owner, found );
     Narrow.draw( list, items );
     const shown = items.filter( ( item ) => Narrow.passes( list, item ) && List.matches( type.text( item ), list.filter.value.trim() ) );
     if ( list.sort ) { shown.sort( type.sorts[ Number( list.sort.value ) ].compare ); }
     const { length } = found.items;
     list.body.innerHTML = shown.length ? type.draw( shown ) : `<p class="message">${ items.length ? 'Nothing matches the filter.' : found.none }</p>`;
-    const all = `${ total }${ found.maybeMore ? '+' : '' }`;
-    list.count.textContent = shown.length === total ? all : `${ shown.length } of ${ all }`;
+    const all = List.totalText( type, list.owner, found );
+    list.count.textContent = shown.length === parseInt( all, 10 ) ? all : `${ shown.length } of ${ all }`;
     list.more.hidden = length >= found.total && ! found.maybeMore;
     list.more.textContent = found.maybeMore ? `Load more (${ length } so far)` : `Load more (${ length } of ${ found.total } so far)`;
   },
@@ -2625,6 +2685,7 @@ const Repos = {
 
   name: 'repos',
   label: 'Repos',
+  inProfile: 'repos',
 
   // Repo search doesn't count against the 60 an hour, and with a token it includes private repos.
   // fork:true means "forks as well".
@@ -2728,6 +2789,94 @@ const Projects = {
 
 };
 </script>
+<script>/* src/account/gists.js */
+// gists.js: a Collections type: a person's public gists. A click on one shows its files (preview.js).
+// The parts of a type are listed in SPEC.md §7.
+
+const Gists = {
+
+  name: 'gists',
+  label: 'Gists',
+  only: 'User',   // an organization can't have gists
+  oftenEmpty: true,
+  inProfile: 'gists',
+  note: 'Secret gists aren\'t listed.',
+
+  // One request, against the 60 an hour, when the section is opened. The profile knows how many there are.
+  load: async ( { owner }, page = 1 ) => {
+    const found = await AccountApi.get( `/users/${ encodeURIComponent( owner ) }/gists?per_page=100&page=${ page }`, owner );
+    const items = found.map( ( gist ) => {
+      const files = Object.values( gist.files ).map( ( file ) => ( { name: file.filename, url: file.raw_url, size: file.size,
+        ext: file.language === 'Markdown' ? 'md' : Loaders.extOf( file.filename ) } ) );   // a gist's file often has no extension
+      return { id: gist.id, title: ( gist.description || '' ).trim().slice( 0, 200 ) || files[ 0 ]?.name || gist.id, url: gist.html_url, updated: gist.updated_at, files };
+    } );
+    const seen = ( page - 1 ) * 100 + items.length;
+    const known = Saved.read( `profile:${ owner }` )?.data.gists || 0;
+    const isLast = items.length < 100;
+    return { items, total: isLast ? seen : Math.max( seen, known ), maybeMore: ! isLast && known <= seen, none: 'No public gists.' };
+  },
+
+  sorts: [
+    { label: 'Last update', compare: ( a, b ) => b.updated.localeCompare( a.updated ) },
+    { label: 'Name', compare: ( a, b ) => a.title.localeCompare( b.title ) },
+  ],
+
+  fileNames: ( gist ) => gist.files.map( ( file ) => file.name ).join( ', ' ),
+  text: ( gist ) => `${ gist.title } ${ Gists.fileNames( gist ) }`,
+
+  draw: ( gists ) => `<ul>${ gists.map( ( gist ) => {
+    const esc = Shell.escape;
+    const names = Gists.fileNames( gist );
+    return `<li class="item">
+      <a class="item-name" data-gist="${ esc( gist.id ) }"${ gist.id === Preview.shown ? ' aria-current' : '' } href="${ esc( gist.url ) }">${ esc( gist.title ) }</a>
+      <span class="facts">${ gist.files.length > 1 ? `${ gist.files.length } files · ` : '' }${ Repos.ago( gist.updated ) }</span>
+      ${ names === gist.title ? '' : `<p>${ esc( names.length > 200 ? `${ names.slice( 0, 200 ) }…` : names ) }</p>` }
+    </li>`;
+  } ).join( '' ) }</ul>`,
+
+  // ── One gist, in the right panel ──
+
+  // Its files, for the loaders. They come from GitHub's raw site, which doesn't count against any limit.
+  source: ( gist ) => {
+    const read = async ( name ) => {
+      const file = gist.files.find( ( each ) => each.name === name );
+      const response = file && await GitHub.request( file.url );
+      if ( ! response?.ok ) { throw new Error( `Not found: ${ name }` ); }
+      return response;
+    };
+    return { name: 'gist', readText: async ( name ) => ( await read( name ) ).text(), readBlob: async ( name ) => ( await read( name ) ).blob() };
+  },
+
+  // The first file, with a button for each when there are more.
+  show: async ( element, gist ) => {
+    const buttons = gist.files.map( ( file, i ) => `<button type="button" data-file="${ i }">${ Shell.escape( file.name ) }</button>` );
+    element.innerHTML = `<div class="narrow">${ buttons.length > 1 ? `<p role="group" aria-label="Files">${ buttons.join( ' ' ) }</p>` : '' }</div><div class="gist-file"></div>`;
+    element.querySelector( '.narrow' ).addEventListener( 'click', ( event ) => {
+      const { file } = event.target.dataset;
+      if ( file ) { Gists.showFile( element, gist, Number( file ) ); }
+    } );
+    await Gists.showFile( element, gist, 0 );
+  },
+
+  showFile: async ( element, gist, index ) => {
+    const isChosen = ( i ) => element.dataset.file === String( i );
+    element.dataset.file = index;
+    element.querySelectorAll( '[data-file]' ).forEach( ( button, i ) => button.setAttribute( 'aria-pressed', isChosen( i ) ) );
+    const box = document.createElement( 'div' );   // drawn off the page, then put in, unless another file was chosen meanwhile
+    const file = gist.files[ index ];
+    try {
+      if ( ! file ) { throw new Error( 'This gist has no files.' ); }
+      await Loaders.render( { ...file, path: file.name, source: Gists.source( gist ) }, box );
+    } catch ( error ) { box.innerHTML = `<p class="message">${ Shell.escape( error.message ) }</p>`; }
+    if ( ! isChosen( index ) ) { return; }
+    const message = box.querySelector( ':scope > .message' );
+    if ( message ) { message.textContent = message.textContent.replace( 'Use ⬇ Download above.', 'Open it on GitHub.' ); }   // TooToo's words
+    box.querySelectorAll( '.markdown-body a[href]' ).forEach( ( link ) => Readme.fixLink( link, box, Router.encodePath( file.name ), () => gist.url ) );
+    element.querySelector( '.gist-file' ).replaceChildren( ...box.childNodes );
+  },
+
+};
+</script>
 <script>/* src/account/packages.js */
 // packages.js: a button that leads to the account's packages on GitHub.
 // GitHub won't list them without a token, so there is no list here: only a link.
@@ -2790,9 +2939,12 @@ const Commits = {
     return days === 0 ? 'Today' : days === 1 ? 'Yesterday' : full;
   },
 
-  draw: ( commits ) => [ ...Commits.groupBy( commits, ( commit ) => Commits.dayLabel( commit.date ) ) ].map( ( [ day, ofDay ] ) => `
+  draw: ( commits ) => Commits.byDay( commits, ( repo, ofRepo ) => Commits.foldRepeats( ofRepo ).map( ( group ) => Commits.lineHtml( repo, group ) ).join( '' ) ),
+
+  // Anything with a date and a repo, by day and then by repo. linesHtml( repo, items ): the <li>s for one repo.
+  byDay: ( items, linesHtml ) => [ ...Commits.groupBy( items, ( item ) => Commits.dayLabel( item.date ) ) ].map( ( [ day, ofDay ] ) => `
     <h3>${ Shell.escape( day ) }</h3>
-    ${ [ ...Commits.groupBy( ofDay, ( commit ) => commit.repo ) ].map( ( [ repo, ofRepo ] ) => Commits.repoHtml( repo, ofRepo ) ).join( '' ) }` ).join( '' ),
+    ${ [ ...Commits.groupBy( ofDay, ( item ) => item.repo ) ].map( ( [ repo, ofRepo ] ) => Commits.repoHtml( repo, ofRepo[ 0 ].private, linesHtml( repo, ofRepo ) ) ).join( '' ) }` ).join( '' ),
 
   // Commits in a row with the same message and person → one group: [ [ newest, …, oldest ], … ].
   foldRepeats: ( commits ) => commits.reduce( ( groups, commit ) => {
@@ -2813,14 +2965,58 @@ const Commits = {
   },
 
   // HEAD is the default branch, whatever its name: naming it saves a request when the repo opens.
-  repoHtml: ( fullName, commits ) => {
+  repoHtml: ( fullName, isPrivate, lines ) => {
     const esc = Shell.escape;
     const [ owner, repo ] = fullName.split( '/' );
     return `<div class="item">
       <a class="item-name" href="${ esc( Shell.pageUrl( owner, repo, 'HEAD' ) ) }">${ esc( fullName ) }</a>
-      ${ commits[ 0 ].private ? '<span class="mark">🔒 private</span>' : '' }
-      <ul class="commits">${ Commits.foldRepeats( commits ).map( ( group ) => Commits.lineHtml( fullName, group ) ).join( '' ) }</ul>
+      ${ isPrivate ? '<span class="mark">🔒 private</span>' : '' }
+      <ul class="commits">${ lines }</ul>
     </div>`;
+  },
+
+};
+</script>
+<script>/* src/account/issues.js */
+// issues.js: an Activity type: issues and pull requests, by the day of their last change and then by repo.
+// The parts of a type are listed in SPEC.md §7.
+
+const Issues = {
+
+  name: 'issues',
+  label: 'Issues + PRs',   // short, so the filter and the count fit on its line
+  note: 'A person\'s are the ones they opened, in anyone\'s repos. An organization\'s are all those in its repos. GitHub gives the latest 1,000 at most.',
+
+  // A search, so it doesn't count against the 60 an hour. Without advanced_search, GitHub finds nothing for
+  // 'issues or pull requests' when there is a token.
+  load: async ( { owner, accountType }, page = 1 ) => {
+    const whose = await accountType() === 'Organization' ? 'org' : 'author';
+    const found = await AccountApi.get( `/search/issues?q=${ whose }:${ owner }+(is:issue+OR+is:pull-request)&advanced_search=true&sort=updated&order=desc&per_page=100&page=${ page }`, owner );
+    const items = found.items.map( ( issue ) => ( {
+      repo: issue.repository_url.split( '/' ).slice( -2 ).join( '/' ), number: issue.number, url: issue.html_url,
+      title: issue.title.slice( 0, 200 ), date: issue.updated_at, comments: issue.comments,
+      kind: issue.pull_request ? 'Pull request' : 'Issue',
+      state: issue.pull_request?.merged_at ? 'Merged' : issue.state === 'closed' ? 'Closed' : issue.draft ? 'Draft' : 'Open',
+      by: Settings.same( issue.user?.login || '', owner ) ? '' : issue.user?.login || '',
+    } ) );
+    return { items, total: Math.min( found.total_count, 1000 ), none: 'No public issues or pull requests.' };   // a search stops at 1,000
+  },
+
+  narrows: [
+    { label: 'Kind', of: ( issue ) => [ issue.kind ] },
+    { label: 'State', of: ( issue ) => [ issue.state ] },
+  ],
+
+  text: ( issue ) => `${ issue.repo } #${ issue.number } ${ issue.title } ${ issue.kind } ${ issue.state } ${ issue.by }`,
+
+  draw: ( issues ) => Commits.byDay( issues, ( repo, ofRepo ) => ofRepo.map( Issues.lineHtml ).join( '' ) ),
+
+  // 'Fix the roof  Merged pull request #12 · someone · 3 comments'
+  lineHtml: ( issue ) => {
+    const esc = Shell.escape;
+    const facts = [ `${ issue.state } ${ issue.kind.toLowerCase() } #${ issue.number }`, esc( issue.by ),
+      issue.comments ? `${ issue.comments } comment${ issue.comments === 1 ? '' : 's' }` : '' ].filter( Boolean ).join( ' · ' );
+    return `<li><a href="${ esc( issue.url ) }">${ esc( issue.title ) }</a> <span class="facts">${ facts }</span></li>`;
   },
 
 };
@@ -2856,20 +3052,20 @@ const Readme = {
     for ( const path of paths ) {
       try {
         await ( path.endsWith( '.md' ) ? MarkdownLoader : TextLoader ).render( { path, name: path, source }, element );
-        element.querySelectorAll( 'a[href]' ).forEach( ( link ) => Readme.fixLink( link, element, path, Shell.pageUrl( owner, name, 'HEAD' ) ) );
+        element.querySelectorAll( 'a[href]' ).forEach( ( link ) => Readme.fixLink( link, element, path, ( to, heading ) => Router.build( { owner, repo: name, branch: 'HEAD', path: Loaders.resolvePath( path, to ), heading }, Shell.pageUrl( owner, name, 'HEAD' ) ) ) );
         return true;
       } catch ( error ) { /* try the next name */ }
     }
     return false;
   },
 
-  // A link to a file opens it on the Repo page. A link to a heading scrolls to it.
-  fixLink: ( link, element, readme, repoUrl ) => {
+  // A link to a file goes where addressOf( path, heading ) says. A link to a heading scrolls to it.
+  fixLink: ( link, element, readme, addressOf ) => {
     const href = link.getAttribute( 'href' );
     if ( Loaders.isExternal( href ) ) { return; }
     const [ path, heading = '' ] = ( href.startsWith( `#${ readme }#` ) ? href.slice( readme.length + 1 ) : href ).split( '#' );
     if ( path ) {
-      link.href = Router.build( { ...Router.parse( repoUrl ), path: Loaders.resolvePath( readme, path.split( '?' )[ 0 ] ), heading: Router.decode( heading ) }, repoUrl );
+      link.href = addressOf( path.split( '?' )[ 0 ], Router.decode( heading ) );
     } else {
       link.addEventListener( 'click', ( event ) => {
         event.preventDefault();
@@ -2936,13 +3132,13 @@ const Columns = {
 };
 </script>
 <script>/* src/account/preview.js */
-// preview.js: a click on a repo, an organization or a person in the list shows its README in the panel beside it,
+// preview.js: a click on a repo, an organization, a person or a gist in the list shows its README or files in the panel beside it,
 // so many can be looked through quickly. ↑ and ↓ go to the one above or below.
 
 const Preview = {
 
-  links: '[data-repo], [data-org], [data-person]',   // the list's links that have a preview
-  shown: '',    // what is on show: 'owner/name' for a repo, 'name' for an account
+  links: '[data-repo], [data-org], [data-person], [data-gist]',   // the list's links that have a preview
+  shown: '',    // what is on show: 'owner/name' for a repo, 'name' for an account, or a gist's id
   ticket: 0,    // counts clicks, so a slow README can't replace a newer one
 
   mount: ( page ) => {
@@ -2965,7 +3161,7 @@ const Preview = {
     const step = { ArrowDown: 1, ArrowUp: -1 }[ event.key ];
     if ( ! step || ! event.target.matches( Preview.links ) ) { return; }
     event.preventDefault();
-    const links = [ ...page.element.querySelectorAll( Preview.links ) ];
+    const links = [ ...event.target.closest( '.list' ).querySelectorAll( Preview.links ) ];
     const next = links[ links.indexOf( event.target ) + step ];
     if ( ! next ) { return; }
     next.focus();
@@ -2975,25 +3171,26 @@ const Preview = {
 
   show: async ( page, link ) => {
     const esc = Shell.escape;
-    const { repo, org, person } = link.dataset;
+    const { repo, org, person, gist } = link.dataset;
     const account = org || person;
     const [ owner, name ] = ( repo || '' ).split( '/' );
     Preview.ticket += 1;
     const ticket = Preview.ticket;
-    Preview.shown = repo || account;
+    Preview.shown = repo || account || gist;
+    const item = gist && page.lists.gists.found.items.find( ( { id } ) => id === gist );
     page.element.querySelectorAll( Preview.links ).forEach( ( each ) => each.toggleAttribute( 'aria-current', each === link ) );
     const body = document.createElement( 'div' );   // drawn off the page, then put in
     // An account's is its Welcome, as on its own Account page.
-    const found = await ( account ? Welcome.show( body, account, async () => ( org ? 'Organization' : 'User' ) )
+    const found = gist ? await Gists.show( body, item ).then( () => true ) : await ( account ? Welcome.show( body, account, async () => ( org ? 'Organization' : 'User' ) )
       : Readme.draw( body, { owner, name, private: 'private' in link.dataset } ) );
     if ( ticket !== Preview.ticket ) { return; }
     if ( ! found ) { body.innerHTML = `<p class="message">This ${ org ? 'organization' : person ? 'person' : 'repo' } has no README.</p>`; }
     // A new pane, so a welcome or commits still on their way can't land on top.
     const pane = document.createElement( 'section' );
     pane.className = 'pane';
-    pane.innerHTML = `<div class="list-tools"><h2>${ esc( account || name ) }</h2>
-      <a class="button primary" href="${ esc( link.href ) }">${ account ? 'Open all repos' : 'Open all files' }</a>
-      <a class="button" href="https://github.com/${ esc( Router.encodePath( Preview.shown ) ) }">On GitHub</a></div>`;
+    pane.innerHTML = `<div class="list-tools"><h2>${ esc( item?.title || account || name ) }</h2>
+      ${ gist ? '' : `<a class="button primary" href="${ esc( link.href ) }">${ account ? 'Open all repos' : 'Open all files' }</a>` }
+      <a class="button" href="${ esc( gist ? link.href : `https://github.com/${ Router.encodePath( Preview.shown ) }` ) }">On GitHub</a></div>`;
     pane.append( body );
     const panel = page.element.querySelector( '.activity' );
     panel.querySelector( '.pane' ).replaceWith( pane );
@@ -3068,9 +3265,9 @@ const NameBox = {
 
 const AccountView = {
 
-  // On the page, and within each list, big comes before small: organizations or people, repos, gists, then commits, issues.
-  collections: [ Orgs, People, Repos, Projects, Packages ],   // add a type of thing that exists here
-  activity: [ Welcome, Commits ],   // add a type of thing that happened here
+  // On the page, and within each list, big comes before small: organizations or people, repos, projects, gists, then commits, issues.
+  collections: [ Orgs, People, Repos, Projects, Gists, Packages ],   // add a type of thing that exists here
+  activity: [ Welcome, Commits, Issues ],   // add a type of thing that happened here
 
   // A side's types. The 'show' setting can choose and order them; a side it doesn't mention keeps its own.
   typesOf: ( side ) => {
@@ -3087,6 +3284,13 @@ const AccountView = {
   // show: the names in the address, one for each side that isn't at its start, e.g. 'orgs commits'.
   typeFor: ( side, show ) => AccountView.pagesOf( side ).find( ( type ) => ( show || '' ).split( ' ' ).includes( type.name ) ) || AccountView.startOf( side ),
 
+  // Collections is an accordion: a heading for each type, and one of them open.
+  foldsHtml: () => [ ...new Set( [ ...AccountView.typesOf( 'collections' ), AccountView.startOf( 'collections' ) ] ) ].map( ( type ) => `
+    <section class="fold" data-type="${ type.name }" hidden>
+      <h2><a><span>${ type.label }</span> <small class="fold-count"></small></a></h2>
+      ${ type.link ? '' : '<div class="pane" hidden></div>' }
+    </section>` ).join( '' ),
+
   layout: () => `
     <header class="app-header"></header>
     <main class="account">
@@ -3097,7 +3301,7 @@ const AccountView = {
         <button type="button" data-jump="activity">Activity</button>
       </nav>
       <div class="columns">
-        <div class="collections"><nav class="types" aria-label="Collections"></nav><section class="pane"></section></div>
+        <div class="collections">${ AccountView.foldsHtml() }</div>
         <div class="resizer" role="separator" aria-orientation="vertical" title="Drag to resize"></div>
         <div class="activity"><nav class="types" aria-label="Activity"></nav><section class="pane"></section></div>
       </div>
@@ -3110,7 +3314,7 @@ const AccountView = {
     const find = ( selector ) => element.querySelector( selector );
     element.classList.add( 'account-view' );
     element.innerHTML = AccountView.layout();
-    const page = { owner, element, box: find( '.profile' ), profile: null, profileError: null, has: {} };
+    const page = { owner, element, box: find( '.profile' ), profile: null, profileError: null, has: {}, lists: {} };
     AccountView.page = page;
     AccountView.unmountShell = Shell.mount( { header: find( '.app-header' ), footer: find( '.app-footer' ), panel: find( '.panel' ), notice: find( '.update-notice' ) } );
     Router.setRepo( { owner } );
@@ -3123,7 +3327,8 @@ const AccountView = {
       find( '.columns' ).innerHTML = `<p class="message">${ Shell.escape( AccountApi.error( 'not-found', { name: owner } ).message ) }</p>`;
       return;
     }
-    page.collections = List.mount( find( '.collections .pane' ), { owner, type: AccountView.typeFor( 'collections', show ), onFound: () => AccountView.drawProfile( page ) } );
+    AccountView.openFold( page, AccountView.typeFor( 'collections', show ) );
+    find( '.collections' ).addEventListener( 'click', ( event ) => AccountView.onFoldClick( page, event ) );
     page.activity = { type: AccountView.typeFor( 'activity', show ) };
     Columns.mount( find( '.columns' ) );
     Preview.mount( page );
@@ -3144,14 +3349,45 @@ const AccountView = {
     return isOne && found.items[ 0 ] && ! found.items[ 0 ].empty ? found.items[ 0 ] : null;
   },
   go: ( url ) => location.replace( url ),   // replace: Back skips this page. Tests swap in a fake
+  setAddress: ( url ) => history.replaceState( null, '', url ),   // the same page, so nothing loads again. Also swapped
 
-  // Some types are often empty, and get a button only when there is something in them. Finding out costs a request
-  // for each, so the answer is kept for a day. When GitHub doesn't answer, the button shows: there may be something.
+  // ── The accordion ──
+
+  // Opens one type's list, which closes the one before. A list keeps its filter for when it is opened again.
+  openFold: ( page, type ) => {
+    const fold = page.element.querySelector( `.fold[data-type=${ type.name }]` );
+    page.lists[ type.name ] ||= List.mount( fold.querySelector( '.pane' ), { owner: page.owner, type,
+      count: fold.querySelector( '.fold-count' ), onFound: () => AccountView.drawProfile( page ) } );
+    page.collections = page.lists[ type.name ];
+  },
+
+  // A heading is a link, so a Ctrl, Shift or middle click still opens it in a new tab or window. One section is always open.
+  onFoldClick: ( page, event ) => {
+    const link = event.target.closest( '.fold > h2 a' );
+    const type = link && AccountView.pagesOf( 'collections' ).find( ( each ) => each.name === link.closest( '.fold' ).dataset.type );
+    if ( ! type || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ) { return; }
+    event.preventDefault();
+    if ( type === page.collections.type ) { return; }
+    AccountView.openFold( page, type );
+    AccountView.drawTypes( page );
+    AccountView.setAddress( link.href );
+    if ( Columns.isNarrow() ) { link.scrollIntoView( { block: 'nearest' } ); }   // the list above it has closed
+    List.load( page.collections );
+  },
+
+  // How many there are, from what is known already: a list, a saved copy or the profile. '' when nothing says.
+  countOf: ( page, type ) => {
+    const found = page.lists[ type.name ]?.found || Saved.read( `${ type.name }:${ page.owner }` )?.data;
+    return found ? List.totalText( type, page.owner, found ) : page.profile?.[ type.inProfile ] ?? '';
+  },
+
+  // Some types are often empty, and get a heading only when there is something in them. Finding out costs a request
+  // for each, so the answer is kept for a day. When GitHub doesn't answer, the heading shows: there may be something.
   // Not when only the token's missing permission is in the way ('project-limit'): that says nothing about the account.
   lookForMore: async ( page ) => {
     await Promise.all( [ page.profileLoaded, page.collectionsLoaded ] );
     const kind = AccountView.who( page ).type;
-    const types = AccountView.typesOf( 'collections' ).filter( ( type ) => type.oftenEmpty && type !== page.collections.type && ( ! type.only || type.only === kind ) );
+    const types = AccountView.typesOf( 'collections' ).filter( ( type ) => type.oftenEmpty && ! type.inProfile && type !== page.collections.type && ( ! type.only || type.only === kind ) );
     if ( ! kind || page.leaving ) { return; }
     await Promise.all( types.map( async ( type ) => {
       const name = `${ type.name }:${ page.owner }`;
@@ -3160,7 +3396,7 @@ const AccountView = {
         const { items } = ( Saved.isOlderThan( copy, 24 * 60 ) ? Saved.write( name, await type.load( page ) ) : copy ).data;
         page.has[ type.name ] = items.length > 0 || Boolean( type.adds?.( page.owner, items ).length );
       } catch ( error ) { page.has[ type.name ] = error.kind !== 'project-limit'; }
-      AccountView.drawTypes( page, 'collections' );
+      AccountView.drawTypes( page );
     } ) );
   },
 
@@ -3196,7 +3432,7 @@ const AccountView = {
   // ── Who this is ──
 
   // The repos known so far, here or in the saved copy.
-  reposOf: ( page ) => ( ( page.collections.type === Repos ? page.collections.found : ( Saved.read( `repos:${ page.owner }` ) || {} ).data ) || { items: [] } ).items,
+  reposOf: ( page ) => ( page.lists.repos?.found || Saved.read( `repos:${ page.owner }` )?.data || { items: [] } ).items,
 
   // What is known so far: the profile, else what the first repo (here or in the saved copy) says about its owner.
   who: ( page ) => {
@@ -3232,21 +3468,41 @@ const AccountView = {
     AccountView.drawProfile( page );
   },
 
-  // The row of type buttons: ordinary links, so each choice has an address. None until a side has two types to offer.
-  drawTypes: ( page, side ) => {
-    const kind = AccountView.who( page ).type;
-    const types = AccountView.typesOf( side ).filter( ( type ) => ( ! type.only || type.only === kind ) && ! ( type === Welcome && page.noWelcome )
-      && ( ! type.oftenEmpty || type === page[ side ].type || page.has[ type.name ] ) );
-    // Choosing on one side leaves the other side as it is.
-    const link = ( type ) => {
-      if ( type.link ) { return `<a class="button" href="${ Shell.escape( type.link( page.owner, kind ) ) }" title="On GitHub">${ type.label }</a>`; }
-      const url = new URL( AccountView.reposOf( page ).length === 1 ? Shell.accountUrl( page.owner ) : Shell.pageUrl( page.owner ) );
-      const show = [ 'collections', 'activity' ].map( ( each ) => [ each, each === side ? type : page[ each ].type ] )
-        .filter( ( [ each, shown ] ) => shown !== AccountView.startOf( each ) && ! ( each === 'activity' && page.noWelcome ) ).map( ( [ , shown ] ) => shown.name );
-      if ( show.length ) { url.searchParams.set( 'show', show.join( ' ' ) ); }
-      return `<a class="button" href="${ Shell.escape( url.href ) }"${ type === page[ side ].type && ! ( side === 'activity' && Preview.shown ) ? ' aria-current="page"' : '' }>${ type.label }</a>`;
-    };
-    page.element.querySelector( `.${ side } .types` ).innerHTML = types.length > 1 ? types.map( link ).join( ' ' ) : '';
+  // The types to offer: what this account can have, and anything already open.
+  offered: ( page, side ) => AccountView.typesOf( side ).filter( ( type ) => type === page[ side ].type || page.lists[ type.name ]
+    || ( ( ! type.only || type.only === AccountView.who( page ).type ) && ! ( type === Welcome && page.noWelcome ) && ( ! type.oftenEmpty || AccountView.hasSome( page, type ) ) ) ),
+
+  // The profile tells for some types. Without it, or in a copy from before it did, the heading shows: there may be something.
+  hasSome: ( page, type ) => ( type.inProfile ? page.profile ? page.profile[ type.inProfile ] !== 0 : Boolean( page.profileError ) : page.has[ type.name ] ),
+
+  // Each choice has an address. Choosing on one side leaves the other side as it is.
+  addressOf: ( page, side, type ) => {
+    if ( type.link ) { return type.link( page.owner, AccountView.who( page ).type ); }
+    const url = new URL( AccountView.reposOf( page ).length === 1 ? Shell.accountUrl( page.owner ) : Shell.pageUrl( page.owner ) );
+    const show = [ 'collections', 'activity' ].map( ( each ) => [ each, each === side ? type : page[ each ].type ] )
+      .filter( ( [ each, shown ] ) => shown !== AccountView.startOf( each ) && ! ( each === 'activity' && page.noWelcome ) ).map( ( [ , shown ] ) => shown.name );
+    if ( show.length ) { url.searchParams.set( 'show', show.join( ' ' ) ); }
+    return url.href;
+  },
+
+  // The accordion's headings, and Activity's row of buttons. No buttons until there are two types to offer.
+  drawTypes: ( page ) => {
+    const folds = AccountView.offered( page, 'collections' );
+    page.element.querySelectorAll( '.fold' ).forEach( ( fold ) => {
+      const type = AccountView.collections.find( ( each ) => each.name === fold.dataset.type );
+      const link = fold.querySelector( 'h2 a' );
+      const isOpen = type === page.collections.type;
+      fold.hidden = ! isOpen && ! folds.includes( type );
+      fold.classList.toggle( 'open', isOpen );
+      link.href = AccountView.addressOf( page, 'collections', type );
+      if ( type.link ) { link.title = 'On GitHub'; return; }
+      link.setAttribute( 'aria-expanded', isOpen );
+      fold.querySelector( '.pane' ).hidden = ! isOpen;
+      if ( ! isOpen ) { fold.querySelector( '.fold-count' ).textContent = AccountView.countOf( page, type ); }   // an open list writes its own
+    } );
+    const types = AccountView.offered( page, 'activity' );
+    page.element.querySelector( '.activity .types' ).innerHTML = types.length < 2 ? '' : types.map( ( type ) =>
+      `<a class="button" href="${ Shell.escape( AccountView.addressOf( page, 'activity', type ) ) }"${ type === page.activity.type && ! Preview.shown ? ' aria-current="page"' : '' }>${ type.label }</a>` ).join( ' ' );
   },
 
   // Only web addresses become links. 'example.com' gets https://.
@@ -3282,11 +3538,11 @@ const AccountView = {
       ${ who.avatar ? `<a href="${ github }" title="${ esc( who.login ) } on GitHub"><img class="avatar" src="${ esc( who.avatar ) }" alt="${ esc( who.login ) } on GitHub"></a>` : '' }
       <div>
         <h1>${ site ? `<a href="${ site }" title="${ site }">${ name }</a>` : name }</h1>
-        ${ who.about ? `<p>${ esc( who.about ) }</p>` : '' }
+        ${ who.about ? `<p class="about" title="${ esc( who.about ) }">${ esc( who.about ) }</p>` : '' }
         <p class="facts">${ facts.filter( Boolean ).join( ' · ' ) }</p>
-        ${ missing ? `<p class="facts">The full profile is missing: ${ esc( missing ) }</p>` : '' }
+        ${ missing ? `<p class="facts missing">The full profile is missing: ${ esc( missing ) }</p>` : '' }
       </div>`;
-    if ( page.activity ) { [ 'collections', 'activity' ].forEach( ( side ) => AccountView.drawTypes( page, side ) ); }
+    if ( page.activity ) { AccountView.drawTypes( page ); }
   },
 
 };
