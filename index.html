@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- GubGub r4, built 2026-12-16 22:16. Generated from https://github.com/pushme-pullyou/gubgub. Edit only the settings block below: updates replace everything else. -->
+<!-- GubGub r5, built 2026-12-24 22:40. Generated from https://github.com/pushme-pullyou/gubgub. Edit only the settings block below: updates replace everything else. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -7,8 +7,8 @@
 <title>Theo Armour</title>
 <meta name="description" content="Former architect, perpetual software developer, budding ancestor and lifelong learner.">
 <link rel="icon" href="favicon.ico">
-<meta name="gubgub-release" content="r4">
-<meta name="gubgub-built" content="2026-12-16 22:16">
+<meta name="gubgub-release" content="r5">
+<meta name="gubgub-built" content="2026-12-24 22:40">
 
 <!-- GUBGUB-CONFIG-START: your settings, all optional. Updates carry this block forward unchanged. -->
 <script>
@@ -1729,7 +1729,7 @@ const Shell = {
     ${ reason ? `<p class="notice">${ Shell.escape( reason ) }</p>` : '' }
     <p><strong>${ Limits.text() }</strong></p>
     <p>Without a token, GitHub allows 60 requests an hour. A token raises that to 5,000, and reads the private repos it has access to.
-      The token is saved in this browser only${ location.protocol === 'file:' ? ', where other local pages can read it too, so use a read-only token' : '' }.</p>
+      The token is saved in this browser only, where other ${ location.protocol === 'file:' ? 'local pages' : `pages on ${ Shell.escape( location.hostname ) }` } can read it too, so use a read-only token.</p>
     <p><a href="https://github.com/settings/personal-access-tokens/new" target="_blank" rel="noopener">Create a token on GitHub</a></p>
     <p><input type="password" class="token-input" autocomplete="off" aria-label="GitHub token"
       placeholder="${ GitHub.getToken() ? 'A token is saved. Paste a new one to replace it' : 'Paste a token' }">
