@@ -1,5 +1,5 @@
 <!doctype html>
-<!-- GubGub r5, built 2026-12-24 22:40. Generated from https://github.com/pushme-pullyou/gubgub. Edit only the settings block below: updates replace everything else. -->
+<!-- GubGub r6, built 2026-12-24 23:04. Generated from https://github.com/pushme-pullyou/gubgub. Edit only the settings block below: updates replace everything else. -->
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -7,8 +7,8 @@
 <title>Theo Armour</title>
 <meta name="description" content="Former architect, perpetual software developer, budding ancestor and lifelong learner.">
 <link rel="icon" href="favicon.ico">
-<meta name="gubgub-release" content="r5">
-<meta name="gubgub-built" content="2026-12-24 22:40">
+<meta name="gubgub-release" content="r6">
+<meta name="gubgub-built" content="2026-12-24 23:04">
 
 <!-- GUBGUB-CONFIG-START: your settings, all optional. Updates carry this block forward unchanged. -->
 <script>
@@ -399,7 +399,7 @@ body.dark-mode { color-scheme: dark; }
 .item p { margin: 0.15em 0 0; overflow-wrap: anywhere; }
 .item-name { font-weight: bold; text-decoration: none; }
 .item-name:hover { text-decoration: underline; }
-.item:has( [data-repo][aria-current] ) { background: var(--color-active); }
+.item:has( .item-name[aria-current] ) { background: var(--color-active); }
 .mark { padding: 0 0.4em; font-size: 0.8em; color: var(--color-muted); border: 1px solid var(--color-border); border-radius: var(--radius); }
 
 .activity .markdown-body { overflow-wrap: anywhere; }
@@ -2584,9 +2584,12 @@ const Orgs = {
 
   text: ( org ) => `${ org.login } ${ org.about }`,
 
-  draw: ( orgs ) => `<ul>${ orgs.sort( ( a, b ) => a.login.localeCompare( b.login ) ).map( ( org ) => `<li class="item org">
+  draw: ( orgs ) => Orgs.listHtml( orgs, 'org' ),
+
+  // kind: 'org' or 'person'. A plain click shows the README first (preview.js).
+  listHtml: ( orgs, kind ) => `<ul>${ orgs.sort( ( a, b ) => a.login.localeCompare( b.login ) ).map( ( org ) => `<li class="item org">
     <img class="avatar" src="${ Shell.escape( org.avatar ) }" alt="">
-    <div><a class="item-name" href="${ Shell.escape( Shell.pageUrl( org.login ) ) }">${ Shell.escape( org.login ) }</a>
+    <div><a class="item-name" data-${ kind }="${ Shell.escape( org.login ) }"${ org.login === Preview.shown ? ' aria-current' : '' } href="${ Shell.escape( Shell.pageUrl( org.login ) ) }">${ Shell.escape( org.login ) }</a>
       ${ org.about ? `<p>${ Shell.escape( org.about ) }</p>` : '' }</div>
   </li>` ).join( '' ) }</ul>`,
 
@@ -2599,6 +2602,7 @@ const People = {
 
   ...Orgs,
   adds: undefined,   // the setting is for organizations
+  draw: ( people ) => Orgs.listHtml( people, 'person' ),
   name: 'people',
   label: 'People',
   only: 'Organization',
@@ -2932,12 +2936,13 @@ const Columns = {
 };
 </script>
 <script>/* src/account/preview.js */
-// preview.js: a click on a repo in the list shows its README in the panel beside it,
-// so many repos can be looked through quickly. ↑ and ↓ go to the repo above or below.
+// preview.js: a click on a repo, an organization or a person in the list shows its README in the panel beside it,
+// so many can be looked through quickly. ↑ and ↓ go to the one above or below.
 
 const Preview = {
 
-  shown: '',    // 'owner/name' of the repo on show
+  links: '[data-repo], [data-org], [data-person]',   // the list's links that have a preview
+  shown: '',    // what is on show: 'owner/name' for a repo, 'name' for an account
   ticket: 0,    // counts clicks, so a slow README can't replace a newer one
 
   mount: ( page ) => {
@@ -2947,9 +2952,9 @@ const Preview = {
     list.addEventListener( 'keydown', ( event ) => Preview.onKey( page, event ) );
   },
 
-  // A Ctrl, Shift or middle click still opens the repo in a new tab or window.
+  // A Ctrl, Shift or middle click still opens the link in a new tab or window.
   onClick: ( page, event ) => {
-    const link = event.target.closest( '[data-repo]' );
+    const link = event.target.closest( Preview.links );
     if ( ! link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey ) { return; }
     event.preventDefault();
     Preview.show( page, link );
@@ -2958,9 +2963,9 @@ const Preview = {
   // Holding an arrow key down moves fast, so the README waits until it rests.
   onKey: ( page, event ) => {
     const step = { ArrowDown: 1, ArrowUp: -1 }[ event.key ];
-    if ( ! step || ! event.target.matches( '[data-repo]' ) ) { return; }
+    if ( ! step || ! event.target.matches( Preview.links ) ) { return; }
     event.preventDefault();
-    const links = [ ...page.element.querySelectorAll( '[data-repo]' ) ];
+    const links = [ ...page.element.querySelectorAll( Preview.links ) ];
     const next = links[ links.indexOf( event.target ) + step ];
     if ( ! next ) { return; }
     next.focus();
@@ -2970,21 +2975,25 @@ const Preview = {
 
   show: async ( page, link ) => {
     const esc = Shell.escape;
-    const [ owner, name ] = link.dataset.repo.split( '/' );
+    const { repo, org, person } = link.dataset;
+    const account = org || person;
+    const [ owner, name ] = ( repo || '' ).split( '/' );
     Preview.ticket += 1;
     const ticket = Preview.ticket;
-    Preview.shown = link.dataset.repo;
-    page.element.querySelectorAll( '[data-repo]' ).forEach( ( each ) => each.toggleAttribute( 'aria-current', each === link ) );
+    Preview.shown = repo || account;
+    page.element.querySelectorAll( Preview.links ).forEach( ( each ) => each.toggleAttribute( 'aria-current', each === link ) );
     const body = document.createElement( 'div' );   // drawn off the page, then put in
-    const found = await Readme.draw( body, { owner, name, private: 'private' in link.dataset } );
+    // An account's is its Welcome, as on its own Account page.
+    const found = await ( account ? Welcome.show( body, account, async () => ( org ? 'Organization' : 'User' ) )
+      : Readme.draw( body, { owner, name, private: 'private' in link.dataset } ) );
     if ( ticket !== Preview.ticket ) { return; }
-    if ( ! found ) { body.innerHTML = '<p class="message">This repo has no README.</p>'; }
+    if ( ! found ) { body.innerHTML = `<p class="message">This ${ org ? 'organization' : person ? 'person' : 'repo' } has no README.</p>`; }
     // A new pane, so a welcome or commits still on their way can't land on top.
     const pane = document.createElement( 'section' );
     pane.className = 'pane';
-    pane.innerHTML = `<div class="list-tools"><h2>${ esc( name ) }</h2>
-      <a class="button primary" href="${ esc( link.href ) }">Open all files</a>
-      <a class="button" href="https://github.com/${ esc( Router.encodePath( link.dataset.repo ) ) }">On GitHub</a></div>`;
+    pane.innerHTML = `<div class="list-tools"><h2>${ esc( account || name ) }</h2>
+      <a class="button primary" href="${ esc( link.href ) }">${ account ? 'Open all repos' : 'Open all files' }</a>
+      <a class="button" href="https://github.com/${ esc( Router.encodePath( Preview.shown ) ) }">On GitHub</a></div>`;
     pane.append( body );
     const panel = page.element.querySelector( '.activity' );
     panel.querySelector( '.pane' ).replaceWith( pane );
